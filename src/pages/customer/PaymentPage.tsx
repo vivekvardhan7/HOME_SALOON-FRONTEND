@@ -401,7 +401,7 @@ const PaymentPage = () => {
                     <RadioGroupItem value="wallet" id="wallet" />
                     <Label htmlFor="wallet" className="flex items-center gap-3 cursor-pointer flex-1">
                       <Smartphone className="w-5 h-5 text-[#4e342e]" />
-                      <span className="text-[#4e342e] font-medium">Digital Wallet / UPI</span>
+                      <span className="text-[#4e342e] font-medium">Mobile Money / Digital Wallet</span>
                     </Label>
                   </div>
                 </RadioGroup>

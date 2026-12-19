@@ -31,11 +31,11 @@ import {
   formatExpiryDate,
   formatCVV,
   formatName,
-  formatUPI,
+  formatMobileMoneyPhone,
   formatPhoneNumber,
   validateCustomerInfo,
   validateCard,
-  validateUPI,
+  validateMobileMoney,
   validateWallet
 } from '@/utils/paymentValidation';
 
@@ -57,7 +57,7 @@ const BookingCheckoutPage = () => {
 
   // Payment States
   const [cardDetails, setCardDetails] = useState({ number: '', expiry: '', cvv: '', name: '' });
-  const [upiId, setUpiId] = useState('');
+  const [mobileMoneyPhone, setMobileMoneyPhone] = useState('');
   const [walletDetails, setWalletDetails] = useState({ provider: '', phone: '' });
 
   // Customer Info State
@@ -114,9 +114,9 @@ const BookingCheckoutPage = () => {
     if (paymentMethod === 'card') {
       const cardErrors = validateCard(cardDetails.number, cardDetails.expiry, cardDetails.cvv, cardDetails.name);
       Object.assign(newErrors, cardErrors);
-    } else if (paymentMethod === 'upi') {
-      const upiErrors = validateUPI(upiId);
-      Object.assign(newErrors, upiErrors);
+    } else if (paymentMethod === 'mobile_money') {
+      const mobileMoneyErrors = validateMobileMoney(mobileMoneyPhone);
+      Object.assign(newErrors, mobileMoneyErrors);
     } else if (paymentMethod === 'wallet') {
       const walletErrors = validateWallet(walletDetails.provider, walletDetails.phone);
       Object.assign(newErrors, walletErrors);
@@ -138,14 +138,14 @@ const BookingCheckoutPage = () => {
     setPaymentMethod(value);
     setErrors({});
     if (value === 'card') {
-      setUpiId('');
+      setMobileMoneyPhone('');
       setWalletDetails({ provider: '', phone: '' });
-    } else if (value === 'upi') {
+    } else if (value === 'mobile_money') {
       setCardDetails({ number: '', expiry: '', cvv: '', name: '' });
       setWalletDetails({ provider: '', phone: '' });
     } else {
       setCardDetails({ number: '', expiry: '', cvv: '', name: '' });
-      setUpiId('');
+      setMobileMoneyPhone('');
     }
   };
 
@@ -459,11 +459,11 @@ const BookingCheckoutPage = () => {
                           </Label>
                         </div>
 
-                        <div className={`flex items-center space-x-3 p-4 border rounded-lg cursor-pointer transition-colors ${paymentMethod === 'upi' ? 'border-[#4e342e] bg-[#4e342e]/5' : 'border-[#f8d7da] hover:bg-[#f8d7da]/10'}`}>
-                          <RadioGroupItem value="upi" id="upi" />
-                          <Label htmlFor="upi" className="flex items-center space-x-3 cursor-pointer flex-1">
+                        <div className={`flex items-center space-x-3 p-4 border rounded-lg cursor-pointer transition-colors ${paymentMethod === 'mobile_money' ? 'border-[#4e342e] bg-[#4e342e]/5' : 'border-[#f8d7da] hover:bg-[#f8d7da]/10'}`}>
+                          <RadioGroupItem value="mobile_money" id="mobile_money" />
+                          <Label htmlFor="mobile_money" className="flex items-center space-x-3 cursor-pointer flex-1">
                             <Smartphone className="w-5 h-5 text-[#4e342e]" />
-                            <span className="text-[#4e342e] font-medium">UPI Payment</span>
+                            <span className="text-[#4e342e] font-medium">Mobile Money (Airtel Money, Orange Money)</span>
                           </Label>
                         </div>
 
@@ -535,17 +535,19 @@ const BookingCheckoutPage = () => {
                         </div>
                       )}
 
-                      {paymentMethod === 'upi' && (
+                      {paymentMethod === 'mobile_money' && (
                         <div className="space-y-4">
-                          <Label>UPI ID</Label>
+                          <Label>Mobile Money Number</Label>
                           <Input
-                            placeholder="username@bank"
-                            value={upiId}
-                            onChange={e => setUpiId(formatUPI(e.target.value))}
-                            className={errors.upiId ? 'border-red-500' : 'border-[#f8d7da] focus:border-[#4e342e]'}
+                            placeholder="10-digit number"
+                            value={mobileMoneyPhone}
+                            onChange={e => setMobileMoneyPhone(formatMobileMoneyPhone(e.target.value))}
+                            maxLength={10}
+                            inputMode="numeric"
+                            className={errors.mobileMoneyPhone ? 'border-red-500' : 'border-[#f8d7da] focus:border-[#4e342e]'}
                           />
-                          {errors.upiId && <span className="text-xs text-red-500">{errors.upiId}</span>}
-                          <p className="text-xs text-[#6d4c41]">Example: yourname@oksbi</p>
+                          {errors.mobileMoneyPhone && <span className="text-xs text-red-500">{errors.mobileMoneyPhone}</span>}
+                          <p className="text-xs text-[#6d4c41]">The Airtel Money or Orange Money number to charge, e.g. 0991234567</p>
                         </div>
                       )}
 
