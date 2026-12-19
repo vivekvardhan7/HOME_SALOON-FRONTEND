@@ -15,9 +15,7 @@ import {
   Download,
   Home,
   Building,
-  CreditCard,
-  Smartphone,
-  Wallet
+  Banknote
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
@@ -42,22 +40,7 @@ interface PaymentData {
     zipCode?: string;
     phone?: string;
   };
-  // New Structure
-  cardDetails?: {
-    number: string;
-    name: string;
-  };
-  walletDetails?: {
-    provider: string;
-    phone: string;
-  };
-  // Keeping paymentForm optional for backward compatibility cleanup or just ignore
-  paymentForm?: {
-    method: string;
-    cardNumber?: string;
-    mobileNumber?: string;
-    mobileProvider?: string;
-  };
+  paymentMethod?: string;
   transactionId: string;
   paymentStatus: string;
   booking?: any;
@@ -94,14 +77,7 @@ const PaymentSuccessPage = () => {
     }
   };
 
-  const getPaymentMethodDisplay = () => {
-    if (!paymentData) return 'Unknown';
-    if (paymentData.cardDetails) return 'Credit/Debit Card';
-    if (paymentData.walletDetails) return 'Digital Wallet';
-    if (paymentData.paymentForm?.method === 'card') return 'Credit/Debit Card';
-    if (paymentData.paymentForm?.method === 'mobile') return 'Mobile Money';
-    return 'Unknown';
-  };
+  const getPaymentMethodDisplay = () => 'Cash on Delivery';
 
   const downloadInvoice = () => {
     if (!paymentData) return;
@@ -190,7 +166,7 @@ Thank you for choosing Home Bonzenga!
         type: paymentData.bookingData.type,
         category: primaryService?.category || 'general',
         status: 'confirmed',
-        paymentStatus: 'paid',
+        paymentStatus: 'cod_pending',
         scheduledDate: paymentData.bookingData.date,
         scheduledTime: paymentData.bookingData.time,
         total: paymentData.bookingData.totalPrice,
@@ -249,9 +225,6 @@ Thank you for choosing Home Bonzenga!
     .filter(Boolean)
     .join(', ');
 
-  const isCard = !!paymentData.cardDetails || paymentData.paymentForm?.method === 'card';
-  const isWallet = !!paymentData.walletDetails || paymentData.paymentForm?.method === 'mobile';
-
   return (
     <DashboardLayout>
       <div className="container mx-auto py-8 px-4 max-w-4xl">
@@ -261,10 +234,10 @@ Thank you for choosing Home Bonzenga!
             <CheckCircle className="w-12 h-12 text-green-600" />
           </div>
           <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-4">
-            Payment Successful!
+            Booking Confirmed!
           </h1>
           <p className="text-lg text-[#6d4c41] mb-2">
-            Your booking has been confirmed and payment processed successfully.
+            Your booking is confirmed. Pay in cash when your service is completed.
           </p>
           <p className="text-sm text-[#6d4c41]">
             Transaction ID: <span className="font-mono font-medium">{paymentData.transactionId}</span>
@@ -351,11 +324,7 @@ Thank you for choosing Home Bonzenga!
           <Card className="border-0 shadow-lg">
             <CardHeader>
               <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
-                {isCard ? (
-                  <CreditCard className="w-5 h-5" />
-                ) : (
-                  <Wallet className="w-5 h-5" />
-                )}
+                <Banknote className="w-5 h-5" />
                 Payment Details
               </CardTitle>
             </CardHeader>
@@ -368,50 +337,20 @@ Thank you for choosing Home Bonzenga!
                   <p className="text-sm text-[#6d4c41]">Payment Method</p>
                 </div>
 
-                {isCard && (
-                  <div>
-                    <p className="font-medium text-[#4e342e]">
-                      {paymentData.cardDetails?.number
-                        ? `**** **** **** ${paymentData.cardDetails.number.slice(-4)}`
-                        : paymentData.paymentForm?.cardNumber
-                          ? `**** **** **** ${paymentData.paymentForm.cardNumber.slice(-4)}`
-                          : '****'}
-                    </p>
-                    <p className="text-sm text-[#6d4c41]">Card Number</p>
-                  </div>
-                )}
-
-                {isWallet && (
-                  <>
-                    <div>
-                      <p className="font-medium text-[#4e342e]">
-                        {paymentData.walletDetails?.provider || paymentData.paymentForm?.mobileProvider || 'Wallet'}
-                      </p>
-                      <p className="text-sm text-[#6d4c41]">Provider</p>
-                    </div>
-                    <div>
-                      <p className="font-medium text-[#4e342e]">
-                        {paymentData.walletDetails?.phone || paymentData.paymentForm?.mobileNumber}
-                      </p>
-                      <p className="text-sm text-[#6d4c41]">Mobile Number</p>
-                    </div>
-                  </>
-                )}
-
                 <div>
                   <p className="font-medium text-[#4e342e]">{paymentData.transactionId}</p>
-                  <p className="text-sm text-[#6d4c41]">Transaction ID</p>
+                  <p className="text-sm text-[#6d4c41]">Booking Reference</p>
                 </div>
 
                 <div>
                   <p className="font-medium text-[#4e342e]">
                     ${paymentData.bookingData.totalPrice.toLocaleString()}
                   </p>
-                  <p className="text-sm text-[#6d4c41]">Amount Paid</p>
+                  <p className="text-sm text-[#6d4c41]">Amount Due (Cash)</p>
                 </div>
 
                 <div>
-                  <p className="font-medium text-green-600">PAID</p>
+                  <p className="font-medium text-amber-600">PENDING — PAY ON COMPLETION</p>
                   <p className="text-sm text-[#6d4c41]">Payment Status</p>
                 </div>
               </div>
