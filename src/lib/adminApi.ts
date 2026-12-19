@@ -122,6 +122,41 @@ export const adminApi = {
   },
 
   /**
+   * Generic PATCH request
+   */
+  async patch<T>(endpoint: string, data?: any) {
+    return apiRequest<T>(endpoint, {
+      method: 'PATCH',
+      body: data !== undefined ? JSON.stringify(data) : undefined,
+    });
+  },
+
+  /**
+   * Mark a COD at-home booking as collected
+   */
+  async markAtHomeCodCollected(bookingId: string) {
+    return apiRequest<any>(`/admin/athome-bookings/${bookingId}/mark-cod-collected`, {
+      method: 'PATCH',
+    });
+  },
+
+  /**
+   * Mark a COD at-salon booking as collected
+   */
+  async markSalonCodCollected(bookingId: string) {
+    return apiRequest<any>(`/admin/at-salon-services/${bookingId}/mark-cod-collected`, {
+      method: 'PATCH',
+    });
+  },
+
+  /**
+   * Get COD pending/collected summary
+   */
+  async getCodSummary() {
+    return apiRequest<any>('/admin/finance/cod-summary');
+  },
+
+  /**
    * Get admin dashboard data
    */
   async getDashboard() {

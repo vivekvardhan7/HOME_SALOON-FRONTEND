@@ -10,14 +10,12 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import DashboardLayout from '@/components/DashboardLayout';
 import {
   CreditCard,
-  Smartphone,
+  Banknote,
   ArrowLeft,
-  Lock,
   CheckCircle,
   Calendar,
   Clock,
-  MapPin,
-  DollarSign
+  MapPin
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
@@ -68,26 +66,10 @@ interface BookingData {
   flow?: string;
 }
 
-interface PaymentForm {
-  method: string;
-  cardNumber: string;
-  expiryDate: string;
-  cvv: string;
-  cardName: string;
-  mobileNumber: string;
-  mobileProvider: string;
-}
-
 // ... imports ...
 import {
   MESSAGES,
-  formatCardNumber,
-  formatExpiryDate,
-  formatCVV,
-  formatName,
   formatPhoneNumber,
-  validateCard,
-  validateWallet,
 } from '@/utils/paymentValidation';
 
 // ... interfaces ...
@@ -98,10 +80,8 @@ const PaymentPage = () => {
   const { user } = useSupabaseAuth();
   const [bookingData, setBookingData] = useState<BookingData | null>(null);
 
-  // Refactored State
-  const [method, setMethod] = useState('card');
-  const [cardDetails, setCardDetails] = useState({ number: '', expiry: '', cvv: '', name: '' });
-  const [walletDetails, setWalletDetails] = useState({ provider: '', phone: '' });
+  // Payment method is COD-only for now
+  const method = 'cod';
 
   const [contactDetails, setContactDetails] = useState({
     street: '',
@@ -145,12 +125,6 @@ const PaymentPage = () => {
     }
   };
 
-  const handleMethodChange = (val: string) => {
-    setMethod(val);
-    setErrors({});
-    // Reset inputs if needed, or keep for UX
-  };
-
   // Validation
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -164,15 +138,6 @@ const PaymentPage = () => {
     // Strict Phone Validation for Contact
     if (!/^[0-9]{10}$/.test(contactDetails.phone.replace(/\D/g, ''))) {
       newErrors.contactPhone = MESSAGES.PHONE;
-    }
-
-    // Validate Payment
-    if (method === 'card') {
-      const cardErrors = validateCard(cardDetails.number, cardDetails.expiry, cardDetails.cvv, cardDetails.name);
-      Object.assign(newErrors, cardErrors);
-    } else {
-      const walletErrors = validateWallet(walletDetails.provider, walletDetails.phone);
-      Object.assign(newErrors, walletErrors);
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -202,9 +167,6 @@ const PaymentPage = () => {
         return;
       }
 
-      await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate processing delay
-
-      // ... (Rest of payload construction logic remains largely same, just using new state variables)
       const fullAddress = [
         contactDetails.street,
         contactDetails.city,
@@ -250,7 +212,8 @@ const PaymentPage = () => {
         },
         address: fullAddress,
         services: servicesPayload,
-        products: productsPayload
+        products: productsPayload,
+        paymentMethod: 'cod'
       };
 
       const { session } = await import('@/lib/supabase').then(m => m.supabase.auth.getSession()).then(r => r.data);
@@ -288,10 +251,8 @@ const PaymentPage = () => {
       const paymentData = {
         bookingData,
         contactDetails,
-        cardDetails: method === 'card' ? cardDetails : undefined, // Store safe details? Maybe just last 4?
-        walletDetails: method === 'wallet' ? walletDetails : undefined,
-        transactionId: `TXN-MOCK-${Date.now()}`,
-        paymentStatus: 'COMPLETED',
+        paymentMethod: 'COD',
+        paymentStatus: 'COD_PENDING',
         booking: completeBooking,
         bookingId: bookingId
       };
@@ -299,7 +260,7 @@ const PaymentPage = () => {
       sessionStorage.setItem('paymentData', JSON.stringify(paymentData));
       sessionStorage.removeItem('bookingData');
 
-      toast.success('Booking created successfully! Payment completed.');
+      toast.success('Booking confirmed! Pay in cash when your service is completed.');
       navigate('/customer/payment-success', { state: { booking: completeBooking } });
 
     } catch (error: any) {
@@ -307,27 +268,6 @@ const PaymentPage = () => {
       toast.error(error.message || 'Payment/Booking failed. Please try again.');
     } finally {
       setProcessing(false);
-    }
-  };
-
-  // Handlers
-  const handleCardChange = (field: string, value: string) => {
-    let formatted = value;
-    if (field === 'number') formatted = formatCardNumber(value);
-    if (field === 'expiry') formatted = formatExpiryDate(value);
-    if (field === 'cvv') formatted = formatCVV(value);
-    if (field === 'name') formatted = formatName(value);
-
-    setCardDetails(prev => ({ ...prev, [field]: formatted }));
-
-    // Clear specific error
-    const errField = field === 'name' ? 'cardName' : field === 'number' ? 'cardNumber' : field === 'expiry' ? 'expiryDate' : 'cvv';
-    if (errors[errField]) {
-      setErrors(prev => {
-        const newErr = { ...prev };
-        delete newErr[errField];
-        return newErr;
-      });
     }
   };
 
@@ -375,8 +315,8 @@ const PaymentPage = () => {
           <Button variant="ghost" onClick={() => navigate(-1)} className="mb-4 text-[#4e342e] hover:text-[#3b2c26]">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Booking
           </Button>
-          <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-4">Complete Your Payment</h1>
-          <p className="text-lg text-[#6d4c41]">Secure payment for your beauty service booking</p>
+          <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-4">Confirm Your Booking</h1>
+          <p className="text-lg text-[#6d4c41]">Cash on Delivery — pay when your beauty service is completed</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -388,20 +328,20 @@ const PaymentPage = () => {
                 <CardTitle className="text-xl font-serif text-[#4e342e]">Choose Payment Method</CardTitle>
               </CardHeader>
               <CardContent>
-                <RadioGroup value={method} onValueChange={handleMethodChange} className="space-y-4">
-                  <div className={`flex items-center space-x-2 p-4 border rounded-lg transition-colors cursor-pointer ${method === 'card' ? 'border-[#4e342e] bg-[#4e342e]/5' : 'border-[#fdf6f0] hover:bg-[#fdf6f0]'}`}>
-                    <RadioGroupItem value="card" id="card" />
-                    <Label htmlFor="card" className="flex items-center gap-3 cursor-pointer flex-1">
-                      <CreditCard className="w-5 h-5 text-[#4e342e]" />
-                      <span className="text-[#4e342e] font-medium">Credit/Debit Card</span>
+                <RadioGroup value={method} className="space-y-4">
+                  <div className="flex items-center space-x-2 p-4 border rounded-lg border-[#4e342e] bg-[#4e342e]/5">
+                    <RadioGroupItem value="cod" id="cod" />
+                    <Label htmlFor="cod" className="flex items-center gap-3 cursor-pointer flex-1">
+                      <Banknote className="w-5 h-5 text-[#4e342e]" />
+                      <span className="text-[#4e342e] font-medium">Cash on Delivery (Pay at service)</span>
                     </Label>
                   </div>
 
-                  <div className={`flex items-center space-x-2 p-4 border rounded-lg transition-colors cursor-pointer ${method === 'wallet' ? 'border-[#4e342e] bg-[#4e342e]/5' : 'border-[#fdf6f0] hover:bg-[#fdf6f0]'}`}>
-                    <RadioGroupItem value="wallet" id="wallet" />
-                    <Label htmlFor="wallet" className="flex items-center gap-3 cursor-pointer flex-1">
-                      <Smartphone className="w-5 h-5 text-[#4e342e]" />
-                      <span className="text-[#4e342e] font-medium">Mobile Money / Digital Wallet</span>
+                  <div className="flex items-center space-x-2 p-4 border rounded-lg border-[#fdf6f0] opacity-60 cursor-not-allowed">
+                    <RadioGroupItem value="online" id="online" disabled />
+                    <Label htmlFor="online" className="flex items-center gap-3 flex-1 cursor-not-allowed">
+                      <CreditCard className="w-5 h-5 text-[#6d4c41]" />
+                      <span className="text-[#6d4c41] font-medium">Online Payment — Coming Soon</span>
                     </Label>
                   </div>
                 </RadioGroup>
@@ -475,116 +415,10 @@ const PaymentPage = () => {
               </CardContent>
             </Card>
 
-            {/* Payment Details */}
-            {method === 'card' ? (
-              <Card className="border-0 shadow-lg">
-                <CardHeader>
-                  <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
-                    <CreditCard className="w-5 h-5" /> Card Details
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="p-3 bg-yellow-50 text-yellow-800 text-sm rounded mb-2">
-                    <span className="font-bold">Demo Mode:</span> Use any 16-digit number.
-                  </div>
-                  <div>
-                    <Label htmlFor="cardName">Cardholder Name *</Label>
-                    <Input
-                      id="cardName"
-                      value={cardDetails.name}
-                      onChange={(e) => handleCardChange('name', e.target.value)}
-                      className={errors.cardName ? 'border-red-500' : 'border-[#4e342e] text-[#4e342e]'}
-                    />
-                    {errors.cardName && <span className="text-xs text-red-500">{errors.cardName}</span>}
-                  </div>
-                  <div>
-                    <Label htmlFor="cardNumber">Card Number *</Label>
-                    <Input
-                      id="cardNumber"
-                      value={cardDetails.number}
-                      onChange={(e) => handleCardChange('number', e.target.value)}
-                      placeholder="XXXX XXXX XXXX XXXX"
-                      maxLength={19}
-                      inputMode="numeric"
-                      className={errors.cardNumber ? 'border-red-500' : 'border-[#4e342e] text-[#4e342e]'}
-                    />
-                    {errors.cardNumber && <span className="text-xs text-red-500">{errors.cardNumber}</span>}
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="expiryDate">Expiry Date *</Label>
-                      <Input
-                        id="expiryDate"
-                        value={cardDetails.expiry}
-                        onChange={(e) => handleCardChange('expiry', e.target.value)}
-                        placeholder="MM/YY"
-                        maxLength={5}
-                        className={errors.expiryDate ? 'border-red-500' : 'border-[#4e342e] text-[#4e342e]'}
-                      />
-                      {errors.expiryDate && <span className="text-xs text-red-500">{errors.expiryDate}</span>}
-                    </div>
-                    <div>
-                      <Label htmlFor="cvv">CVV *</Label>
-                      <Input
-                        id="cvv"
-                        value={cardDetails.cvv}
-                        onChange={(e) => handleCardChange('cvv', e.target.value)}
-                        placeholder="•••"
-                        type="password"
-                        maxLength={3}
-                        inputMode="numeric"
-                        className={errors.cvv ? 'border-red-500' : 'border-[#4e342e] text-[#4e342e]'}
-                      />
-                      {errors.cvv && <span className="text-xs text-red-500">{errors.cvv}</span>}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ) : (
-              <Card className="border-0 shadow-lg">
-                <CardHeader>
-                  <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
-                    <Smartphone className="w-5 h-5" /> Digital Wallet Details
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div>
-                    <Label>Select Wallet Provider</Label>
-                    <div className="flex gap-4 mt-2">
-                      {['PhonePe', 'Google Pay', 'Paytm'].map(provider => (
-                        <div
-                          key={provider}
-                          onClick={() => setWalletDetails(prev => ({ ...prev, provider }))}
-                          className={`flex-1 text-center border p-3 rounded-md cursor-pointer text-sm font-medium transition-all ${walletDetails.provider === provider ? 'bg-[#4e342e] text-white border-[#4e342e]' : 'bg-white text-[#4e342e] hover:bg-[#f8d7da]/20'}`}
-                        >
-                          {provider}
-                        </div>
-                      ))}
-                    </div>
-                    {errors.walletProvider && <span className="text-xs text-red-500 mt-1 block">{errors.walletProvider}</span>}
-                  </div>
-
-                  <div>
-                    <Label htmlFor="walletPhone">Wallet Mobile Number *</Label>
-                    <Input
-                      id="walletPhone"
-                      value={walletDetails.phone}
-                      onChange={(e) => setWalletDetails(prev => ({ ...prev, phone: formatPhoneNumber(e.target.value) }))}
-                      placeholder="10-digit number"
-                      maxLength={10}
-                      inputMode="numeric"
-                      className={errors.walletPhone ? 'border-red-500' : 'border-[#4e342e] text-[#4e342e]'}
-                    />
-                    {errors.walletPhone && <span className="text-xs text-red-500">{errors.walletPhone}</span>}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
             {/* Security */}
             <Card className="border-0 shadow-lg bg-[#fdf6f0]">
               <CardContent className="p-4 flex items-center gap-2 text-[#4e342e]">
-                <Lock className="w-4 h-4" /> <span className="text-sm font-medium">Your payment information is secure and encrypted</span>
+                <Banknote className="w-4 h-4" /> <span className="text-sm font-medium">Pay in cash when your service is completed. No card or online details needed.</span>
               </CardContent>
             </Card>
           </div>
@@ -595,7 +429,7 @@ const PaymentPage = () => {
             <Card className="border-0 shadow-lg sticky top-8">
               <CardHeader>
                 <CardTitle className="text-xl font-serif text-[#4e342e]">
-                  Payment Summary
+                  Booking Summary
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -689,7 +523,7 @@ const PaymentPage = () => {
                     onClick={handlePayment}
                     disabled={processing}
                   >
-                    {processing ? 'Processing Payment...' : 'Complete Payment'}
+                    {processing ? 'Confirming Booking...' : 'Confirm Booking'}
                     <CheckCircle className="w-4 h-4 ml-2" />
                   </Button>
                 </div>

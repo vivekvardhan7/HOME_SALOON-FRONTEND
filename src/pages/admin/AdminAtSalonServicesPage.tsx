@@ -26,7 +26,8 @@ import {
     MapPin,
     User,
     ChevronLeft,
-    ChevronRight
+    ChevronRight,
+    Banknote
 } from 'lucide-react';
 import DashboardLayout from '@/components/DashboardLayout';
 import { motion } from 'framer-motion';
@@ -42,6 +43,7 @@ interface SalonOrder {
     services: any[];
     totalAmount: number;
     paymentStatus: string;
+    paymentMethod: string;
     bookingStatus: string;
     createdAt: string;
 }
@@ -90,8 +92,11 @@ const AdminAtSalonServicesPage = () => {
 
     const getPaymentBadge = (status: string) => {
         switch (status?.toUpperCase()) {
+            case 'COD_COLLECTED':
             case 'PAID':
-                return <Badge className="bg-blue-100 text-blue-800 border-blue-200">Paid</Badge>;
+                return <Badge className="bg-blue-100 text-blue-800 border-blue-200">COD Collected</Badge>;
+            case 'COD_PENDING':
+                return <Badge className="bg-amber-100 text-amber-800 border-amber-200">COD Pending</Badge>;
             case 'PENDING':
                 return <Badge className="bg-gray-100 text-gray-800 border-gray-200">Pending</Badge>;
             case 'FAILED':
@@ -100,6 +105,30 @@ const AdminAtSalonServicesPage = () => {
                 return <Badge className="bg-purple-100 text-purple-800 border-purple-200">Refunded</Badge>;
             default:
                 return <Badge variant="outline">{status}</Badge>;
+        }
+    };
+
+    const isCodPending = (order: SalonOrder) =>
+        order.paymentMethod === 'COD' && order.paymentStatus !== 'COD_COLLECTED' && order.paymentStatus !== 'PAID';
+
+    const [markingCollectedId, setMarkingCollectedId] = useState<string | null>(null);
+
+    const handleMarkCollected = async (order: SalonOrder) => {
+        if (!confirm(`Confirm cash of $${order.totalAmount} was received from ${order.customerName || 'the customer'}?`)) return;
+        setMarkingCollectedId(order.id);
+        try {
+            const res = await adminApi.markSalonCodCollected(order.id);
+            if (res.success) {
+                toast.success('COD marked as collected');
+                setOrders(prev => prev.map(o => o.id === order.id ? { ...o, paymentStatus: 'COD_COLLECTED' } : o));
+                setSelectedOrder(prev => prev && prev.id === order.id ? { ...prev, paymentStatus: 'COD_COLLECTED' } : prev);
+            } else {
+                toast.error(res.message || 'Failed to mark as collected');
+            }
+        } catch (error) {
+            toast.error('Failed to mark as collected');
+        } finally {
+            setMarkingCollectedId(null);
         }
     };
 
@@ -269,14 +298,27 @@ const AdminAtSalonServicesPage = () => {
                                                     {formatDateTime(order.createdAt)}
                                                 </TableCell>
                                                 <TableCell className="text-right">
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="sm"
-                                                        onClick={() => setSelectedOrder(order)}
-                                                        className="hover:bg-[#f8d7da] text-[#4e342e]"
-                                                    >
-                                                        <Eye className="w-4 h-4" />
-                                                    </Button>
+                                                    <div className="flex items-center justify-end gap-2">
+                                                        {isCodPending(order) && (
+                                                            <Button
+                                                                size="sm"
+                                                                onClick={() => handleMarkCollected(order)}
+                                                                disabled={markingCollectedId === order.id}
+                                                                className="h-8 bg-green-600 hover:bg-green-700 text-white text-xs"
+                                                            >
+                                                                <Banknote className="w-3.5 h-3.5 mr-1" />
+                                                                Mark Collected
+                                                            </Button>
+                                                        )}
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            onClick={() => setSelectedOrder(order)}
+                                                            className="hover:bg-[#f8d7da] text-[#4e342e]"
+                                                        >
+                                                            <Eye className="w-4 h-4" />
+                                                        </Button>
+                                                    </div>
                                                 </TableCell>
                                             </TableRow>
                                         ))
@@ -432,7 +474,17 @@ const AdminAtSalonServicesPage = () => {
                                 </div>
 
                                 {/* Footer Actions */}
-                                <div className="flex justify-end pt-4 border-t">
+                                <div className="flex justify-end gap-2 pt-4 border-t">
+                                    {isCodPending(selectedOrder) && (
+                                        <Button
+                                            onClick={() => handleMarkCollected(selectedOrder)}
+                                            disabled={markingCollectedId === selectedOrder.id}
+                                            className="bg-green-600 hover:bg-green-700 text-white"
+                                        >
+                                            <Banknote className="w-4 h-4 mr-2" />
+                                            Mark COD Collected
+                                        </Button>
+                                    )}
                                     <Button onClick={() => setSelectedOrder(null)}>Close</Button>
                                 </div>
                             </div>

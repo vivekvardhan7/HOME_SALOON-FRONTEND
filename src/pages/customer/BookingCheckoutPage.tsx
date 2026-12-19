@@ -15,9 +15,8 @@ import { toast } from 'sonner';
 import {
   Calendar,
   MapPin,
+  Banknote,
   CreditCard,
-  Smartphone,
-  Wallet,
   ArrowLeft,
   CheckCircle,
   User,
@@ -27,16 +26,9 @@ import {
 } from 'lucide-react';
 import {
   MESSAGES,
-  formatCardNumber,
-  formatExpiryDate,
-  formatCVV,
   formatName,
-  formatMobileMoneyPhone,
   formatPhoneNumber,
   validateCustomerInfo,
-  validateCard,
-  validateMobileMoney,
-  validateWallet
 } from '@/utils/paymentValidation';
 
 interface BookingData {
@@ -53,12 +45,7 @@ const BookingCheckoutPage = () => {
   const [bookingData, setBookingData] = useState<BookingData | null>(null);
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('card');
-
-  // Payment States
-  const [cardDetails, setCardDetails] = useState({ number: '', expiry: '', cvv: '', name: '' });
-  const [mobileMoneyPhone, setMobileMoneyPhone] = useState('');
-  const [walletDetails, setWalletDetails] = useState({ provider: '', phone: '' });
+  const paymentMethod = 'cod';
 
   // Customer Info State
   const [customerInfo, setCustomerInfo] = useState({
@@ -110,18 +97,6 @@ const BookingCheckoutPage = () => {
     Object.assign(newErrors, infoErrors);
     if (customerInfo.address.length > 250) newErrors.address = MESSAGES.ADDRESS_LENGTH;
 
-    // Validate Payment
-    if (paymentMethod === 'card') {
-      const cardErrors = validateCard(cardDetails.number, cardDetails.expiry, cardDetails.cvv, cardDetails.name);
-      Object.assign(newErrors, cardErrors);
-    } else if (paymentMethod === 'mobile_money') {
-      const mobileMoneyErrors = validateMobileMoney(mobileMoneyPhone);
-      Object.assign(newErrors, mobileMoneyErrors);
-    } else if (paymentMethod === 'wallet') {
-      const walletErrors = validateWallet(walletDetails.provider, walletDetails.phone);
-      Object.assign(newErrors, walletErrors);
-    }
-
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       isValid = false;
@@ -133,21 +108,6 @@ const BookingCheckoutPage = () => {
     return isValid;
   };
 
-
-  const handlePaymentMethodChange = (value: string) => {
-    setPaymentMethod(value);
-    setErrors({});
-    if (value === 'card') {
-      setMobileMoneyPhone('');
-      setWalletDetails({ provider: '', phone: '' });
-    } else if (value === 'mobile_money') {
-      setCardDetails({ number: '', expiry: '', cvv: '', name: '' });
-      setWalletDetails({ provider: '', phone: '' });
-    } else {
-      setCardDetails({ number: '', expiry: '', cvv: '', name: '' });
-      setMobileMoneyPhone('');
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -184,7 +144,8 @@ const BookingCheckoutPage = () => {
           notes: customerInfo.notes || ''
         },
         services: transformedServices,
-        totalAmount: getTotalPrice()
+        totalAmount: getTotalPrice(),
+        paymentMethod: 'cod'
       };
 
       console.log('Sending At-Salon Booking Payload:', bookingPayload);
@@ -228,27 +189,6 @@ const BookingCheckoutPage = () => {
       toast.error(error.message || 'Failed to create booking. Please try again.');
     } finally {
       setLoading(false);
-    }
-  };
-
-  // Input Handlers
-  const handleCardChange = (field: string, value: string) => {
-    let formatted = value;
-    if (field === 'number') formatted = formatCardNumber(value);
-    if (field === 'expiry') formatted = formatExpiryDate(value);
-    if (field === 'cvv') formatted = formatCVV(value);
-    if (field === 'name') formatted = formatName(value);
-
-    setCardDetails(prev => ({ ...prev, [field]: formatted }));
-
-    // Clear specific error
-    const errField = field === 'name' ? 'cardName' : field === 'number' ? 'cardNumber' : field === 'expiry' ? 'expiryDate' : 'cvv';
-    if (errors[errField]) {
-      setErrors(prev => {
-        const newErr = { ...prev };
-        delete newErr[errField];
-        return newErr;
-      });
     }
   };
 
@@ -449,138 +389,31 @@ const BookingCheckoutPage = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <RadioGroup value={paymentMethod} onValueChange={handlePaymentMethodChange}>
+                    <RadioGroup value={paymentMethod}>
                       <div className="space-y-4">
-                        <div className={`flex items-center space-x-3 p-4 border rounded-lg cursor-pointer transition-colors ${paymentMethod === 'card' ? 'border-[#4e342e] bg-[#4e342e]/5' : 'border-[#f8d7da] hover:bg-[#f8d7da]/10'}`}>
-                          <RadioGroupItem value="card" id="card" />
-                          <Label htmlFor="card" className="flex items-center space-x-3 cursor-pointer flex-1">
-                            <CreditCard className="w-5 h-5 text-[#4e342e]" />
-                            <span className="text-[#4e342e] font-medium">Credit/Debit Card</span>
+                        <div className="flex items-center space-x-3 p-4 border rounded-lg border-[#4e342e] bg-[#4e342e]/5">
+                          <RadioGroupItem value="cod" id="cod" />
+                          <Label htmlFor="cod" className="flex items-center space-x-3 cursor-pointer flex-1">
+                            <Banknote className="w-5 h-5 text-[#4e342e]" />
+                            <span className="text-[#4e342e] font-medium">Cash on Delivery (Pay at service)</span>
                           </Label>
                         </div>
 
-                        <div className={`flex items-center space-x-3 p-4 border rounded-lg cursor-pointer transition-colors ${paymentMethod === 'mobile_money' ? 'border-[#4e342e] bg-[#4e342e]/5' : 'border-[#f8d7da] hover:bg-[#f8d7da]/10'}`}>
-                          <RadioGroupItem value="mobile_money" id="mobile_money" />
-                          <Label htmlFor="mobile_money" className="flex items-center space-x-3 cursor-pointer flex-1">
-                            <Smartphone className="w-5 h-5 text-[#4e342e]" />
-                            <span className="text-[#4e342e] font-medium">Mobile Money (Airtel Money, Orange Money)</span>
-                          </Label>
-                        </div>
-
-                        <div className={`flex items-center space-x-3 p-4 border rounded-lg cursor-pointer transition-colors ${paymentMethod === 'wallet' ? 'border-[#4e342e] bg-[#4e342e]/5' : 'border-[#f8d7da] hover:bg-[#f8d7da]/10'}`}>
-                          <RadioGroupItem value="wallet" id="wallet" />
-                          <Label htmlFor="wallet" className="flex items-center space-x-3 cursor-pointer flex-1">
-                            <Wallet className="w-5 h-5 text-[#4e342e]" />
-                            <span className="text-[#4e342e] font-medium">Digital Wallet</span>
+                        <div className="flex items-center space-x-3 p-4 border rounded-lg border-[#f8d7da] opacity-60 cursor-not-allowed">
+                          <RadioGroupItem value="online" id="online" disabled />
+                          <Label htmlFor="online" className="flex items-center space-x-3 flex-1 cursor-not-allowed">
+                            <CreditCard className="w-5 h-5 text-[#6d4c41]" />
+                            <span className="text-[#6d4c41] font-medium">Online Payment — Coming Soon</span>
                           </Label>
                         </div>
                       </div>
                     </RadioGroup>
 
                     <div className="mt-6 p-4 bg-[#fdf6f0] rounded-lg border border-[#f8d7da]">
-                      {paymentMethod === 'card' && (
-                        <div className="space-y-4">
-                          <div className="flex items-center gap-2 text-[#6d4c41] text-sm font-medium">
-                            <Shield className='w-4 h-4' />
-                            Demo Payment - No real transaction
-                          </div>
-                          <div className="space-y-2">
-                            <Label>Card Number</Label>
-                            <Input
-                              placeholder="XXXX XXXX XXXX XXXX"
-                              value={cardDetails.number}
-                              onChange={e => handleCardChange('number', e.target.value)}
-                              maxLength={19}
-                              inputMode="numeric"
-                              className={errors.cardNumber ? 'border-red-500' : 'border-[#f8d7da] focus:border-[#4e342e]'}
-                            />
-                            {errors.cardNumber && <span className="text-xs text-red-500">{errors.cardNumber}</span>}
-                          </div>
-                          <div className="grid grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label>Expiry Date</Label>
-                              <Input
-                                placeholder="MM/YY"
-                                value={cardDetails.expiry}
-                                onChange={e => handleCardChange('expiry', e.target.value)}
-                                maxLength={5}
-                                className={errors.expiryDate ? 'border-red-500' : 'border-[#f8d7da] focus:border-[#4e342e]'}
-                              />
-                              {errors.expiryDate && <span className="text-xs text-red-500">{errors.expiryDate}</span>}
-                            </div>
-                            <div className="space-y-2">
-                              <Label>CVV</Label>
-                              <Input
-                                placeholder="•••"
-                                type="password"
-                                value={cardDetails.cvv}
-                                onChange={e => handleCardChange('cvv', e.target.value)}
-                                maxLength={3}
-                                inputMode="numeric"
-                                className={errors.cvv ? 'border-red-500' : 'border-[#f8d7da] focus:border-[#4e342e]'}
-                              />
-                              {errors.cvv && <span className="text-xs text-red-500">{errors.cvv}</span>}
-                            </div>
-                          </div>
-                          <div className="space-y-2">
-                            <Label>Cardholder Name</Label>
-                            <Input
-                              placeholder="Name on card"
-                              value={cardDetails.name}
-                              onChange={e => handleCardChange('name', e.target.value)}
-                              className={errors.cardName ? 'border-red-500' : 'border-[#f8d7da] focus:border-[#4e342e]'}
-                            />
-                            {errors.cardName && <span className="text-xs text-red-500">{errors.cardName}</span>}
-                          </div>
-                        </div>
-                      )}
-
-                      {paymentMethod === 'mobile_money' && (
-                        <div className="space-y-4">
-                          <Label>Mobile Money Number</Label>
-                          <Input
-                            placeholder="10-digit number"
-                            value={mobileMoneyPhone}
-                            onChange={e => setMobileMoneyPhone(formatMobileMoneyPhone(e.target.value))}
-                            maxLength={10}
-                            inputMode="numeric"
-                            className={errors.mobileMoneyPhone ? 'border-red-500' : 'border-[#f8d7da] focus:border-[#4e342e]'}
-                          />
-                          {errors.mobileMoneyPhone && <span className="text-xs text-red-500">{errors.mobileMoneyPhone}</span>}
-                          <p className="text-xs text-[#6d4c41]">The Airtel Money or Orange Money number to charge, e.g. 0991234567</p>
-                        </div>
-                      )}
-
-                      {paymentMethod === 'wallet' && (
-                        <div className="space-y-4">
-                          <Label>Select Wallet</Label>
-                          <div className="flex gap-4">
-                            {['PhonePe', 'Google Pay', 'Paytm'].map(provider => (
-                              <div
-                                key={provider}
-                                onClick={() => setWalletDetails(prev => ({ ...prev, provider }))}
-                                className={`flex-1 text-center border p-3 rounded-md cursor-pointer text-sm font-medium transition-all ${walletDetails.provider === provider ? 'bg-[#4e342e] text-white border-[#4e342e]' : 'bg-white text-[#4e342e] hover:bg-[#f8d7da]/20'}`}
-                              >
-                                {provider}
-                              </div>
-                            ))}
-                          </div>
-                          {errors.walletProvider && <span className="text-xs text-red-500">{errors.walletProvider}</span>}
-
-                          <div className="space-y-2">
-                            <Label>Wallet Mobile Number</Label>
-                            <Input
-                              placeholder="10-digit number"
-                              value={walletDetails.phone}
-                              onChange={e => setWalletDetails(prev => ({ ...prev, phone: formatPhoneNumber(e.target.value) }))}
-                              maxLength={10}
-                              inputMode="numeric"
-                              className={errors.walletPhone ? 'border-red-500' : 'border-[#f8d7da] focus:border-[#4e342e]'}
-                            />
-                            {errors.walletPhone && <span className="text-xs text-red-500">{errors.walletPhone}</span>}
-                          </div>
-                        </div>
-                      )}
+                      <div className="flex items-center gap-2 text-[#6d4c41] text-sm font-medium">
+                        <Shield className='w-4 h-4' />
+                        Pay in cash when your service is completed. No card or online details needed.
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -635,8 +468,8 @@ const BookingCheckoutPage = () => {
                       </div>
 
                       <div className="flex items-center space-x-2 text-sm text-[#6d4c41]">
-                        <Shield className="w-4 h-4" />
-                        <span>Secure payment processing</span>
+                        <Banknote className="w-4 h-4" />
+                        <span>Pay with cash on delivery</span>
                       </div>
 
                       <Button
@@ -674,10 +507,10 @@ const BookingCheckoutPage = () => {
             className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl"
           >
             <h3 className="text-2xl font-serif font-bold text-[#4e342e] mb-4">
-              Confirm Payment
+              Confirm Booking
             </h3>
             <p className="text-[#6d4c41] mb-6">
-              You will be charged <span className="font-bold text-[#4e342e]">${getTotalPrice()}</span> for this booking.
+              You will pay <span className="font-bold text-[#4e342e]">${getTotalPrice()}</span> in cash when your service is completed.
             </p>
             <div className="flex space-x-4">
               <Button
@@ -693,7 +526,7 @@ const BookingCheckoutPage = () => {
                 onClick={confirmBooking}
                 disabled={loading}
               >
-                {loading ? 'Processing...' : 'Confirm & Pay'}
+                {loading ? 'Processing...' : 'Confirm Booking'}
               </Button>
             </div>
           </motion.div>
