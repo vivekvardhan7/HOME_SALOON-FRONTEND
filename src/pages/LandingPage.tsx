@@ -5,6 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Link } from "react-router-dom";
 import { motion } from 'framer-motion';
+import { toast } from 'sonner';
+import { getApiUrl } from '@/config/env';
 import Navigation from '@/components/Navigation';
 import LanguageToggle from '@/components/LanguageToggle';
 import HeroCarousel from '@/components/HeroCarousel';
@@ -50,6 +52,29 @@ import {
 const LandingPage = () => {
   const { t, ready } = useTranslation();
   const [email, setEmail] = useState('');
+  const [subscribing, setSubscribing] = useState(false);
+
+  const handleNewsletterSubscribe = async () => {
+    if (!email) {
+      toast.error('Please enter your email address');
+      return;
+    }
+    setSubscribing(true);
+    try {
+      const response = await fetch(getApiUrl('/newsletter/subscribe'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      if (!response.ok) throw new Error('Failed to subscribe');
+      toast.success('Subscribed! Keep an eye on your inbox for beauty tips and offers.');
+      setEmail('');
+    } catch (err) {
+      toast.error('Failed to subscribe. Please try again later.');
+    } finally {
+      setSubscribing(false);
+    }
+  };
 
   // Wait for i18n to be ready
   if (!ready) {
@@ -430,8 +455,12 @@ const LandingPage = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 className="bg-white/10 border-white/20 text-white placeholder:text-white/60 rounded-xl font-sans"
               />
-              <Button className="bg-[#4e342e] hover:bg-[#3b2c26] px-8 py-3 rounded-xl font-semibold transition-all duration-300 font-sans">
-                {t('home.newsletter.button')}
+              <Button
+                onClick={handleNewsletterSubscribe}
+                disabled={subscribing}
+                className="bg-[#4e342e] hover:bg-[#3b2c26] px-8 py-3 rounded-xl font-semibold transition-all duration-300 font-sans"
+              >
+                {subscribing ? '...' : t('home.newsletter.button')}
               </Button>
             </div>
           </motion.div>

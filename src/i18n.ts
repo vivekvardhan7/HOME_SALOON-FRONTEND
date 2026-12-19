@@ -32,7 +32,10 @@ i18n
     },
 
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      // No 'navigator': a visitor's browser/OS language must never silently
+      // switch the site away from English. Only an explicit choice via the
+      // language toggle (saved to localStorage) should change it.
+      order: ['localStorage', 'htmlTag'],
       caches: ['localStorage'],
     },
   });

@@ -5,18 +5,34 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { getApiUrl } from '@/config/env';
+import { toast } from 'sonner';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Add form submission logic here (e.g., Supabase insert or API call)
-    console.log('Form submitted:', formData);
+    setSubmitting(true);
+    try {
+      const response = await fetch(getApiUrl('/contact'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      if (!response.ok) throw new Error('Failed to send message');
+      toast.success('Your message has been sent. We\'ll get back to you soon.');
+      setFormData({ name: '', email: '', message: '' });
+    } catch (err) {
+      toast.error('Failed to send your message. Please try again later.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const contactMethods = [
@@ -123,9 +139,10 @@ const Contact: React.FC = () => {
             />
             <Button
               type="submit"
+              disabled={submitting}
               className="bg-[#4e342e] hover:bg-[#3b2c26] text-white px-6 py-4 rounded-xl font-semibold transition-all duration-300 w-full"
             >
-              Send Message
+              {submitting ? 'Sending...' : 'Send Message'}
             </Button>
           </form>
         </div>
@@ -138,7 +155,7 @@ const Contact: React.FC = () => {
             Need Immediate Assistance?
           </h2>
           <p className="text-white/90 mb-6">
-            Call our support team or use live chat for instant help.
+            Call our support team for instant help.
           </p>
           <Button className="bg-white text-[#4e342e] hover:bg-white/90 px-6 py-3 rounded-xl font-semibold transition-all duration-300">
             Contact Support
