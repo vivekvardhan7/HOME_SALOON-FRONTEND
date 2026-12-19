@@ -94,7 +94,6 @@ import Careers from "./pages/footer_pages/Careers";
 import TermsAndConditions from "./pages/footer_pages/TermsAndConditions";
 import HelpCenter from "./pages/footer_pages/HelpCenter";
 import FAQ from "./pages/footer_pages/FAQ";
-import Checkout from "./pages/Checkout";
 import ManagerRequests from "./pages/ManagerRequests";
 
 
@@ -215,16 +214,6 @@ const App = () => {
                               <Route path="/customer/at-home/selection" element={
                                 <ProtectedRoute allowedRoles={["CUSTOMER"]}>
                                   <AtHomeSelectionPage />
-                                </ProtectedRoute>
-                              } />
-                              <Route path="/customer/at-home-services/checkout/:serviceId" element={
-                                <ProtectedRoute allowedRoles={["CUSTOMER"]}>
-                                  <Checkout />
-                                </ProtectedRoute>
-                              } />
-                              <Route path="/customer/at-home-services/checkout" element={
-                                <ProtectedRoute allowedRoles={["CUSTOMER"]}>
-                                  <Checkout />
                                 </ProtectedRoute>
                               } />
                               {/* Manager Routes */}

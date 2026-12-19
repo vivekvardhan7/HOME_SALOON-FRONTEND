@@ -63,29 +63,6 @@ interface AuthContextType {
 
 export const SupabaseAuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const STATIC_ACCOUNTS: Array<{
-  email: string;
-  password: string;
-  user: User;
-  redirect: string;
-  token: string;
-}> = [
-    {
-      email: 'admin@homebonzenga.com',
-      password: 'Admin@123',
-      user: {
-        id: 'admin-static-id',
-        email: 'admin@homebonzenga.com',
-        firstName: 'System',
-        lastName: 'Admin',
-        role: 'ADMIN',
-        status: 'ACTIVE',
-      },
-      redirect: '/admin',
-      token: 'static-admin-token',
-    },
-  ];
-
 export const SupabaseAuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [vendor, setVendor] = useState<VendorData | null>(null);
@@ -196,20 +173,6 @@ export const SupabaseAuthProvider = ({ children }: { children: React.ReactNode }
     // Get initial session with timeout
     const getInitialSession = async () => {
       try {
-        // FIRST check for static manager/admin tokens BEFORE any Supabase checks
-        // This ensures static tokens are preserved even if Supabase checks fail
-        const storedToken = localStorage.getItem('token');
-        const staticAccount = STATIC_ACCOUNTS.find(acc => acc.token === storedToken);
-
-        if (staticAccount) {
-          // Restore static account user on page reload
-          console.log('🔄 Restoring static account session:', staticAccount.user.email);
-          setUser(staticAccount.user);
-          setVendor(null);
-          setIsLoading(false);
-          return; // Exit early - static account is authenticated
-        }
-
         // Add timeout to prevent infinite loading
         const timeoutPromise = new Promise((_, reject) => {
           setTimeout(() => reject(new Error('Auth timeout')), 10000); // 10 second timeout
@@ -277,7 +240,7 @@ export const SupabaseAuthProvider = ({ children }: { children: React.ReactNode }
         // But only if we're using mock auth or if there's no Supabase configured
         if (!supabaseConfig.isConfigured) {
           const storedUser = localStorage.getItem('user');
-          const storedAccessToken = localStorage.getItem('accessToken') || storedToken;
+          const storedAccessToken = localStorage.getItem('accessToken') || localStorage.getItem('token');
 
           if (storedUser && storedAccessToken) {
             try {
@@ -306,20 +269,7 @@ export const SupabaseAuthProvider = ({ children }: { children: React.ReactNode }
       } catch (error) {
         console.warn('Error getting initial session (non-critical):', error);
 
-        // Before clearing token, check if it's a static token
-        const storedToken = localStorage.getItem('token');
-        const staticAccount = STATIC_ACCOUNTS.find(acc => acc.token === storedToken);
-
-        if (staticAccount) {
-          // Preserve static account even on error
-          console.log('🔄 Preserving static account session after error:', staticAccount.user.email);
-          setUser(staticAccount.user);
-          setVendor(null);
-          setIsLoading(false);
-          return;
-        }
-
-        // Clear user state on error (only if not a static token)
+        // Clear user state on error
         setUser(null);
         try {
           localStorage.removeItem('user');
@@ -415,24 +365,7 @@ export const SupabaseAuthProvider = ({ children }: { children: React.ReactNode }
       if (!trimmedEmail) throw new Error('Email is required');
       if (!trimmedPassword || trimmedPassword.length < 6) throw new Error('Password must be at least 6 characters long');
 
-      // Check Static Accounts first
-      const staticAccount = STATIC_ACCOUNTS.find(
-        account =>
-          account.email.toLowerCase() === trimmedEmail.toLowerCase() &&
-          account.password === trimmedPassword
-      );
-
-      if (staticAccount) {
-        setUser(staticAccount.user);
-        setVendor(null);
-        try { localStorage.removeItem('supabase.accessToken'); } catch { }
-        try { localStorage.setItem('token', staticAccount.token); } catch { }
-        toast.success('Login successful');
-        navigate(staticAccount.redirect, { replace: true });
-        return;
-      }
-
-      // Backend API Login
+      // Backend API Login (admin included — no client-side credential check)
       const response = await fetch(getApiUrl('/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
