@@ -123,8 +123,10 @@ const AdminAtHomeBookingsPage = () => {
     const [selectedBooking, setSelectedBooking] = useState<any | null>(null);
     const [markingCollectedId, setMarkingCollectedId] = useState<string | null>(null);
 
+    // At-home bookings have no payment_method column — every booking here
+    // is COD-only, so pending/collected is tracked purely via payment_status.
     const isCodPending = (booking: any) =>
-        booking.payment_method === 'COD' && booking.payment_status !== 'SUCCESS';
+        booking.payment_status === 'COD_PENDING';
 
     const handleMarkCollected = async (booking: any) => {
         if (!confirm(`Confirm cash of ${formatCurrency(booking.total_amount || 0)} was received from ${booking.customer?.first_name || 'the customer'}?`)) return;
