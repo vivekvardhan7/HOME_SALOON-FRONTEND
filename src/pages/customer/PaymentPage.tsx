@@ -506,7 +506,7 @@ const PaymentPage = () => {
                     </div>
                     {bookingData.vatAmount !== undefined && (
                       <div className="flex justify-between text-sm">
-                        <span className="text-[#d84315] font-medium">VAT (16%):</span>
+                        <span className="text-[#d84315] font-medium">VAT:</span>
                         <span className="font-medium text-[#d84315]">
                           ${bookingData.vatAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>

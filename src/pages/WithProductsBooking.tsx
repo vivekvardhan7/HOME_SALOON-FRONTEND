@@ -642,7 +642,7 @@ const WithProductsBooking: React.FC = () => {
                     <span>${productsTotal.toFixed(2)}</span>
                   </div>
                   <div className="flex items-center justify-between text-[#d84315] font-semibold mt-1 border-t border-[#d7ccc8] pt-2">
-                    <span>VAT (16%)</span>
+                    <span>VAT</span>
                     <span>${vatAmount.toFixed(2)}</span>
                   </div>
                   <div className="flex items-center justify-between text-[#4e342e] font-bold mt-2">

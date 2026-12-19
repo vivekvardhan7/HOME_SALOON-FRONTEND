@@ -458,7 +458,7 @@ const BookingCheckoutPage = () => {
                           <span>${basePrice.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between items-center text-[#d84315] font-medium">
-                          <span>VAT (16%)</span>
+                          <span>VAT</span>
                           <span>${vatAmount.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between items-center text-lg font-bold text-[#4e342e] pt-2 border-t border-dashed border-[#d7ccc8]">

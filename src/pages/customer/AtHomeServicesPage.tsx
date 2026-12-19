@@ -385,7 +385,7 @@ const AtHomeServicesPage = () => {
                         <span className="font-medium text-[#4e342e]">${getTotalPrice().toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between text-xs sm:text-sm">
-                        <span className="text-[#d84315]">VAT (16%):</span>
+                        <span className="text-[#d84315]">VAT:</span>
                         <span className="font-medium text-[#d84315]">${(getTotalPrice() * 0.16).toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between text-base sm:text-lg font-semibold pt-2 border-t border-dashed border-[#d7ccc8]">
