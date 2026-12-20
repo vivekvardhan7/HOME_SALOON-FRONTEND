@@ -179,8 +179,8 @@
           "description": "Beautician arrives at your home or salon"
         },
         "step5": {
-          "title": "Pay Securely",
-          "description": "Pay via card or mobile money"
+          "title": "Pay on Completion",
+          "description": "Pay in cash when your service is done"
         }
       }
     },
@@ -268,6 +268,44 @@
       "missingToken": "Verification token is missing.",
       "goToLogin": "Go to login",
       "contactSupport": "Contact support"
+    },
+    "callback": {
+      "oauth": {
+        "finishingSignIn": "Finishing sign in...",
+        "loginSuccessful": "Login successful! Redirecting...",
+        "loginSuccessfulToast": "Login successful!",
+        "pleaseWaitLogin": "Please wait while we complete your login...",
+        "loginFailedTitle": "Login Failed",
+        "loginFailedToast": "Login failed: {{error}}",
+        "redirectingToLogin": "Redirecting to login page...",
+        "defaultErrorMessage": "An unexpected error occurred",
+        "noSessionError": "No active session found. Please try logging in again.",
+        "supabaseNotConfiguredError": "Supabase not configured. Please set up your environment variables.",
+        "failedToCompleteOAuth": "Failed to complete OAuth"
+      },
+      "verify": {
+        "title": "Email Verification",
+        "verifying": "Verifying your email...",
+        "vendorPendingApproval": "Email verified! Your application is now pending admin approval.",
+        "verifiedCanLogin": "Email verified! You can now log in.",
+        "invalidOrExpiredLink": "Invalid or expired verification link.",
+        "genericError": "An error occurred during verification.",
+        "redirectingToLogin": "Redirecting you to login...",
+        "goToLogin": "Go to Login"
+      },
+      "emailConfirmation": {
+        "title": "Verifying Email",
+        "verifyingYourEmail": "Verifying your email...",
+        "successTitle": "Email Confirmed!",
+        "successMessage": "Email confirmed successfully! Redirecting to your dashboard...",
+        "successToast": "Email confirmed! Welcome!",
+        "noSessionSuccessMessage": "Email confirmed successfully! You can now sign in with your email and password.",
+        "noSessionSuccessToast": "Email confirmed! You can now sign in.",
+        "errorTitle": "Confirmation Failed",
+        "errorDefault": "Failed to confirm email. Please try again.",
+        "errorHint": "Your email may already be confirmed. Try signing in.",
+        "goToLogin": "Go to Login"
+      }
     }
   },
   "dashboard": {
@@ -991,6 +1029,10 @@
       "review_applications": "Review applications",
       "all_vendors": "All Vendors",
       "manage_vendors": "Manage vendors"
+    },
+    "reports": {
+      "title": "Reports Unavailable",
+      "message": "Manager reports have been disabled for now."
     }
   },
   "admin": {
@@ -1045,6 +1087,428 @@
         "description": "Curate products that beauticians use or sell during at-home visits. Standardize pricing and categories.",
         "manage": "Manage Master Products"
       }
+    }
+  },
+  "aboutPage": {
+    "heroTitle": "About Us",
+    "heroSubtitle": "Learn more about our story, mission, and the team behind our beauty services.",
+    "getStarted": "Get Started",
+    "storyTitle": "Our Story",
+    "storyText": "Founded with a passion for beauty and convenience, our company connects customers with certified beauticians and top-rated salons. We aim to make premium beauty experiences accessible, safe, and enjoyable for everyone.",
+    "valuesTitle": "Our Values & Achievements",
+    "valuesSubtitle": "We are proud of our milestones and the values that guide our team.",
+    "milestones": {
+      "team": {
+        "title": "Our Team",
+        "description": "A passionate team of certified beauticians and professionals committed to delivering top-notch beauty services."
+      },
+      "mission": {
+        "title": "Our Mission",
+        "description": "To make premium beauty services accessible and convenient for everyone, anytime, anywhere."
+      },
+      "achievements": {
+        "title": "Our Achievements",
+        "description": "Over 10,000 satisfied customers, partnerships with top-rated salons, and numerous industry awards."
+      },
+      "vision": {
+        "title": "Our Vision",
+        "description": "Expanding our services nationwide while maintaining quality, safety, and customer satisfaction."
+      }
+    },
+    "ctaTitle": "Join Us Today",
+    "ctaText": "Experience the best beauty services with our certified team, whether at home or in top-rated salons.",
+    "ctaButton": "Book a Service"
+  },
+  "cookiePolicyPage": {
+    "title": "Cookie Policy",
+    "subtitle": "Transparency about how we use cookies and tracking technologies to improve your experience on HOME BONZENGA.",
+    "managePreferences": "Manage Cookie Preferences",
+    "intro": "This Cookie Policy explains how HOME BONZENGA (\"we\", \"us\", and \"our\") uses cookies and similar technologies to recognize you when you visit our website. It explains what these technologies are and why we use them, as well as your rights to control our use of them.",
+    "whatAreCookies": {
+      "title": "What are Cookies?",
+      "p1": "Cookies are small data files that are placed on your computer or mobile device when you visit a website. Cookies are widely used by website owners in order to make their websites work, or to work more efficiently, as well as to provide reporting information.",
+      "p2": "Cookies set by the website owner (in this case, HOME BONZENGA) are called \"first-party cookies\". Cookies set by parties other than the website owner are called \"third-party cookies\". Third-party cookies enable third-party features or functionality to be provided on or through the website (e.g., advertising, interactive content, and analytics)."
+    },
+    "types": {
+      "title": "Types of Cookies We Use",
+      "necessary": {
+        "title": "Strictly Necessary Cookies",
+        "description": "These cookies are essential for you to browse the website and use its features, such as accessing secure areas of the site. Without these cookies, services like shopping baskets or e-billing cannot be provided."
+      },
+      "functional": {
+        "title": "Functional Cookies",
+        "description": "These cookies allow the website to remember choices you make (such as your username, language, or the region you are in) and provide enhanced, more personal features."
+      },
+      "analytics": {
+        "title": "Analytics Cookies",
+        "description": "These cookies collect information about how you use a website, like which pages you visited and which links you clicked on. None of this information can be used to identify you. It is all aggregated and, therefore, anonymized."
+      },
+      "marketing": {
+        "title": "Marketing Cookies",
+        "description": "These cookies track your online activity to help advertisers deliver more relevant advertising or to limit how many times you see an ad. These cookies can share that information with other organizations or advertisers."
+      }
+    },
+    "howToControl": {
+      "title": "How to Control Cookies",
+      "p1": "You have the right to decide whether to accept or reject cookies. You can exercise your cookie rights by setting your preferences in the Cookie Consent Manager. The Cookie Consent Manager allows you to select which categories of cookies you accept or reject. Essential cookies cannot be rejected as they are strictly necessary to provide you with services.",
+      "p2": "The Cookie Consent Manager can be found in the notification banner and on our website. If you choose to reject cookies, you may still use our website though your access to some functionality and areas of our website may be restricted.",
+      "openSettings": "Open Cookie Settings"
+    },
+    "contact": {
+      "title": "Questions about this policy?",
+      "text": "If you have any questions about our use of cookies or other technologies, please email us."
+    }
+  },
+  "contactPage": {
+    "heroTitle": "Contact Us",
+    "heroSubtitle": "Have questions? We're here to help. Reach out to us anytime!",
+    "methodsTitle": "How to Reach Us",
+    "methodsSubtitle": "Choose the best method to get in touch with our team",
+    "methods": {
+      "location": {
+        "title": "HOME BONZENGA (HBZ)",
+        "description": "Our Location"
+      },
+      "email": {
+        "title": "Email Support",
+        "description": "Contact us via email"
+      },
+      "phone": {
+        "title": "Phone Support",
+        "description": "Speak with our team"
+      }
+    },
+    "formTitle": "Send Us a Message",
+    "namePlaceholder": "Your Name",
+    "emailPlaceholder": "Your Email",
+    "messagePlaceholder": "Your Message",
+    "sending": "Sending...",
+    "sendMessage": "Send Message",
+    "successToast": "Your message has been sent. We'll get back to you soon.",
+    "errorToast": "Failed to send your message. Please try again later.",
+    "ctaTitle": "Need Immediate Assistance?",
+    "ctaText": "Call our support team for instant help.",
+    "ctaButton": "Contact Support"
+  },
+  "bookingPage": {
+    "back": "Back",
+    "title": "Book Appointment",
+    "subtitle": "Schedule your beauty service with our professional vendor",
+    "selectService": "Select Service",
+    "chooseService": "Choose a service...",
+    "selectDate": "Select Date",
+    "selectTime": "Select Time",
+    "chooseTime": "Choose a time...",
+    "summary": "Booking Summary",
+    "service": "Service:",
+    "date": "Date:",
+    "time": "Time:",
+    "confirmBooking": "Confirm Booking"
+  },
+  "atHomeIntroPage": {
+    "badge": "PREMIUM AT-HOME SERVICES",
+    "heroTitle1": "Salon Luxury,",
+    "heroTitle2": "Right at Your Home",
+    "heroSubtitle": "Verified beauticians, with or without products — all managed by our trusted professional team.",
+    "bookButton": "Book At-Home Services",
+    "howItWorksBadge": "HOW IT WORKS",
+    "howItWorksTitle": "Professional 4-Step Process",
+    "steps": {
+      "book": {
+        "title": "User Books Service",
+        "description": "Choose your service category and decide whether you need products brought by our stylist."
+      },
+      "quality": {
+        "title": "Quality Check",
+        "description": "Our professional manager reviews your request and service requirements for quality control."
+      },
+      "assignment": {
+        "title": "Smart Assignment",
+        "description": "Our manager assigns the best certified beautician based on your specific needs."
+      },
+      "delivery": {
+        "title": "Home Delivery",
+        "description": "Professional service delivery at your doorstep - secure, hygienic, and reliable."
+      }
+    },
+    "trust": {
+      "verified": {
+        "title": "Verified Professionals",
+        "description": "All beauticians are professionally certified and background-verified."
+      },
+      "quality": {
+        "title": "Quality Managed",
+        "description": "Every service is supervised by our management team for reliability."
+      },
+      "flexible": {
+        "title": "Flexible Options",
+        "description": "Book services with products or bring your own brand favorites."
+      },
+      "comfort": {
+        "title": "Home Comfort",
+        "description": "Experience professional salon results in the safety of your home."
+      }
+    }
+  },
+  "selectServiceOption": {
+    "badge": "CHOOSE YOUR PREFERENCE",
+    "heroTitle": "How would you like your service?",
+    "heroSubtitle": "Choose whether you'd like our beautician to bring professional products or use your own",
+    "withProducts": {
+      "title": "With Products",
+      "description": "Our beautician brings all necessary professional products and tools",
+      "features": {
+        "0": "Professional products included",
+        "1": "Premium quality materials",
+        "2": "No need to purchase anything",
+        "3": "Complete service package"
+      },
+      "price": "Higher cost"
+    },
+    "withoutProducts": {
+      "title": "Without Products",
+      "description": "Use your own products while our beautician provides professional expertise",
+      "features": {
+        "0": "Use your own products",
+        "1": "Professional expertise",
+        "2": "Cost-effective option",
+        "3": "Bring your preferred brands"
+      },
+      "price": "Lower cost"
+    },
+    "chooseButton": "Choose {{title}}",
+    "whyTitle": "Why Choose Home Bonzenga?",
+    "whySubtitle": "Professional service with flexible options to suit your needs",
+    "why": {
+      "verified": {
+        "title": "Verified Professionals",
+        "description": "All beauticians are background-checked and certified"
+      },
+      "scheduling": {
+        "title": "Flexible Scheduling",
+        "description": "Book at your convenience with real-time availability"
+      },
+      "quality": {
+        "title": "Quality Guaranteed",
+        "description": "Manager-approved service with quality assurance"
+      }
+    },
+    "backButton": "Back to At-Home Services"
+  },
+  "atHomeSelectionPage": {
+    "title": "Select Your Services",
+    "subtitle": "Customise your at-home beauty experience by selecting the services and optional products you need.",
+    "servicesOnly": "Services Only",
+    "servicesAndProducts": "Services + Products",
+    "loading": "Curating available options...",
+    "availableServices": "Available Services",
+    "duration": "Duration",
+    "price": "Price",
+    "selectService": "Select Service",
+    "availableProducts": "Available Products",
+    "bookingPreview": "Booking Preview",
+    "selected": "Selected",
+    "proceed": "Proceed",
+    "loadError": "Failed to load selection items"
+  },
+  "searchPage": {
+    "badge": "Find Your Perfect Match",
+    "heroTitle": "Find Your Perfect Beauty Service",
+    "heroSubtitle": "Discover trusted stylists and salons near you – book instantly, anytime.",
+    "searchPlaceholder": "Search for services (e.g. haircut, manicure)",
+    "categoryPlaceholder": "Category",
+    "locationPlaceholder": "Location",
+    "searchButton": "Search Services",
+    "categories": {
+      "all": "All Categories",
+      "hair": "Hair",
+      "face": "Face",
+      "spa": "Spa",
+      "extras": "Extras"
+    },
+    "locations": {
+      "all": "All Locations"
+    },
+    "availability": {
+      "all": "All Times",
+      "today": "Today",
+      "thisWeek": "This Week",
+      "custom": "Custom Date"
+    },
+    "availabilityPlaceholder": "Availability",
+    "sort": {
+      "rating": "Rating",
+      "priceLow": "Price: Low to High",
+      "priceHigh": "Price: High to Low",
+      "nearest": "Nearest"
+    },
+    "filtersLabel": "Filters:",
+    "priceLabel": "Price: ${{min}} - ${{max}}",
+    "sortByLabel": "Sort by:",
+    "loadingVendors": "Loading vendors...",
+    "availableServicesCount": "Available Services ({{count}})",
+    "atHome": "At-Home",
+    "salon": "Salon",
+    "verified": "Verified",
+    "reviewsCount": "({{count}} reviews)",
+    "moreServices": "+{{count}} more",
+    "bookAppointment": "Book Appointment",
+    "noServicesFound": "No services found",
+    "noServicesHint": "Try adjusting your search criteria or filters to find more options",
+    "clearFilters": "Clear All Filters",
+    "whyTitle": "Why Book with Bonzenga?",
+    "whySubtitle": "Your trusted partner for professional beauty services across Congo",
+    "why": {
+      "verified": {
+        "title": "Verified Stylists & Salons",
+        "description": "All professionals are thoroughly vetted and certified for quality assurance."
+      },
+      "rescheduling": {
+        "title": "Easy Rescheduling & Secure Payments",
+        "description": "Flexible booking changes and safe, encrypted payment processing."
+      },
+      "coverage": {
+        "title": "Available Across Congo",
+        "description": "Find trusted beauty professionals in major cities throughout DR Congo."
+      }
+    }
+  },
+  "vendorDetailsPage": {
+    "loading": "Loading vendor details...",
+    "notFoundTitle": "Vendor not found",
+    "notFoundText": "The salon you're looking for doesn't exist.",
+    "backToSalons": "Back to Salons",
+    "verifiedVendor": "Verified Vendor",
+    "openNow": "Open Now",
+    "closed": "Closed",
+    "reviewsCount": "({{count}} reviews)",
+    "noRatingsYet": "No ratings yet",
+    "locationNA": "Location N/A",
+    "aboutTitle": "About {{name}}",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "nextAvailable": "Next Available",
+    "afterBookingTitle": "What happens after you book?",
+    "afterBookingText": "Your appointment is saved to this vendor's booking dashboard instantly. They can confirm, assign staff, and prepare for your visit.",
+    "servicesTitle": "Services",
+    "noServicesTitle": "No services yet",
+    "noServicesText": "This vendor hasn't listed any services.",
+    "minutes": "{{count}} min",
+    "add": "Add",
+    "bookingSummary": "Booking Summary",
+    "noItemsSelected": "No items selected",
+    "qty": "Qty: {{count}}",
+    "total": "Total",
+    "proceedToBooking": "Proceed to Booking"
+  },
+  "withoutProductsPage": {
+    "badge": "WITHOUT PRODUCTS",
+    "heroTitle": "Services Using Your Products",
+    "heroSubtitle": "Professional expertise using your own products - cost-effective and personalized",
+    "loadingServices": "Loading services...",
+    "availableServicesTitle": "Available Services",
+    "availableServicesSubtitle": "Professional beauty services using your own products",
+    "yourProductsBadge": "Your Products",
+    "serviceDescription": "Professional {{service}} service using your own products",
+    "durationVaries": "Duration varies",
+    "bookService": "Book This Service",
+    "previous": "Previous",
+    "next": "Next",
+    "whyChooseTitle": "Why Choose Services Without Products?",
+    "whyChooseSubtitle": "Use your favorite products while getting professional expertise",
+    "benefits": {
+      "costEffective": {
+        "title": "Cost Effective",
+        "description": "Save money by using your own products"
+      },
+      "yourBrands": {
+        "title": "Your Preferred Brands",
+        "description": "Use products you know and trust"
+      },
+      "personalized": {
+        "title": "Personalized Service",
+        "description": "Tailored to your specific product preferences"
+      }
+    },
+    "prepTitle": "Preparation Tips",
+    "prepSubtitle": "How to prepare for your service using your own products",
+    "tips": {
+      "gatherProducts": {
+        "title": "Gather Products",
+        "description": "Have all your products ready and easily accessible"
+      },
+      "prepareSpace": {
+        "title": "Prepare Space",
+        "description": "Set up a clean, well-lit area for the service"
+      },
+      "planTiming": {
+        "title": "Plan Timing",
+        "description": "Allow extra time for product preparation"
+      },
+      "communicate": {
+        "title": "Communicate",
+        "description": "Let your beautician know about any product preferences"
+      }
+    },
+    "backButton": "Back to Service Options"
+  },
+  "withProductsPage": {
+    "badge": "WITH PRODUCTS",
+    "heroTitle": "Services with Professional Products",
+    "heroSubtitle": "Our beauticians bring all necessary professional products and tools for a complete service experience",
+    "loadingServices": "Loading services...",
+    "selectServiceTitle": "Select Service",
+    "selectServiceSubtitle": "Choose the service you would like at home",
+    "noServicesAvailable": "No at-home services are currently available. Please contact an administrator to configure the catalog.",
+    "serviceLabel": "Service",
+    "professionalService": "Professional service",
+    "remove": "Remove",
+    "select": "Select",
+    "catalogUpdating": "Our team is updating the at-home catalog. Please check back later or contact support for assistance.",
+    "productsTitle": "Products Available from Vendors",
+    "showingAllProducts": "Showing all {{count}} products from all vendors",
+    "filteredByServices": "Filtered by selected service categories. Toggle to view all products.",
+    "showAllProducts": "Show all products ({{count}})",
+    "searchProductsPlaceholder": "Search products...",
+    "generalCategory": "General",
+    "addButton": "Add",
+    "noProductsFromVendors": "No products available from vendors yet.",
+    "noProductsMatchSearch": "No products match your search.",
+    "noProductsForServices": "No products found for the selected services. Try selecting different services or enable \"Show all products\".",
+    "vendorsAddProductsHint": "Vendors can add products through their dashboard at /vendor/products",
+    "summary": {
+      "services": "Services",
+      "products": "Products",
+      "vat": "VAT",
+      "total": "Total"
+    },
+    "proceedToPayment": "Proceed to Payment",
+    "catalogUnavailable": "Catalog Unavailable",
+    "whyChooseTitle": "Why Choose Services with Products?",
+    "whyChooseSubtitle": "Professional products ensure the best results for your beauty service",
+    "benefits": {
+      "professionalProducts": {
+        "title": "Professional Products",
+        "description": "High-quality products used by salon professionals"
+      },
+      "bestResults": {
+        "title": "Best Results",
+        "description": "Optimal results with professional-grade materials"
+      },
+      "convenience": {
+        "title": "Convenience",
+        "description": "No need to purchase or prepare anything yourself"
+      }
+    },
+    "backButton": "Back to Service Options",
+    "mobileTotal": "Total (Inc. VAT)",
+    "proceed": "Proceed",
+    "unavailable": "Unavailable",
+    "errors": {
+      "noServices": "No services are currently available. Please contact support or check back later.",
+      "noProducts": "No products are currently available. Services can still be booked without products.",
+      "loadFailed": "Failed to load services and products. Please check your connection and try again. If the problem persists, contact support."
     }
   }
 }

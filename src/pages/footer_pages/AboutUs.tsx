@@ -1,34 +1,37 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Users, Target, Award, Globe } from 'lucide-react';
 
 const AboutUs: React.FC = () => {
+  const { t } = useTranslation();
+
   const milestones = [
     {
       id: 1,
       icon: Users,
-      title: "Our Team",
-      description: "A passionate team of certified beauticians and professionals committed to delivering top-notch beauty services."
+      title: t('aboutPage.milestones.team.title'),
+      description: t('aboutPage.milestones.team.description')
     },
     {
       id: 2,
       icon: Target,
-      title: "Our Mission",
-      description: "To make premium beauty services accessible and convenient for everyone, anytime, anywhere."
+      title: t('aboutPage.milestones.mission.title'),
+      description: t('aboutPage.milestones.mission.description')
     },
     {
       id: 3,
       icon: Award,
-      title: "Our Achievements",
-      description: "Over 10,000 satisfied customers, partnerships with top-rated salons, and numerous industry awards."
+      title: t('aboutPage.milestones.achievements.title'),
+      description: t('aboutPage.milestones.achievements.description')
     },
     {
       id: 4,
       icon: Globe,
-      title: "Our Vision",
-      description: "Expanding our services nationwide while maintaining quality, safety, and customer satisfaction."
+      title: t('aboutPage.milestones.vision.title'),
+      description: t('aboutPage.milestones.vision.description')
     }
   ];
 
@@ -40,13 +43,13 @@ const AboutUs: React.FC = () => {
       <section className="pt-40 pb-16 bg-gradient-to-br from-[#4e342e] to-[#3b2c26] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl lg:text-5xl font-serif font-bold mb-6">
-            About Us
+            {t('aboutPage.heroTitle')}
           </h1>
           <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed mb-8">
-            Learn more about our story, mission, and the team behind our beauty services.
+            {t('aboutPage.heroSubtitle')}
           </p>
           <Button className="bg-white text-[#4e342e] hover:bg-white/90 px-6 py-3 rounded-xl font-semibold transition-all duration-300">
-            Get Started
+            {t('aboutPage.getStarted')}
           </Button>
         </div>
       </section>
@@ -55,10 +58,10 @@ const AboutUs: React.FC = () => {
       <section className="py-20 bg-[#fdf6f0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#4e342e] mb-6">
-            Our Story
+            {t('aboutPage.storyTitle')}
           </h2>
           <p className="text-xl text-[#6d4c41] max-w-3xl mx-auto leading-relaxed mb-8">
-            Founded with a passion for beauty and convenience, our company connects customers with certified beauticians and top-rated salons. We aim to make premium beauty experiences accessible, safe, and enjoyable for everyone.
+            {t('aboutPage.storyText')}
           </p>
         </div>
       </section>
@@ -67,10 +70,10 @@ const AboutUs: React.FC = () => {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#4e342e] mb-6">
-            Our Values & Achievements
+            {t('aboutPage.valuesTitle')}
           </h2>
           <p className="text-xl text-[#6d4c41] max-w-3xl mx-auto leading-relaxed">
-            We are proud of our milestones and the values that guide our team.
+            {t('aboutPage.valuesSubtitle')}
           </p>
         </div>
 
@@ -97,13 +100,13 @@ const AboutUs: React.FC = () => {
       <section className="py-16 bg-[#4e342e] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-serif font-bold mb-4">
-            Join Us Today
+            {t('aboutPage.ctaTitle')}
           </h2>
           <p className="text-white/90 mb-6">
-            Experience the best beauty services with our certified team, whether at home or in top-rated salons.
+            {t('aboutPage.ctaText')}
           </p>
           <Button className="bg-white text-[#4e342e] hover:bg-white/90 px-6 py-3 rounded-xl font-semibold transition-all duration-300">
-            Book a Service
+            {t('aboutPage.ctaButton')}
           </Button>
         </div>
       </section>
@@ -112,4 +115,3 @@ const AboutUs: React.FC = () => {
 };
 
 export default AboutUs;
-

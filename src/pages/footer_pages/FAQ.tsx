@@ -47,13 +47,13 @@ const FAQ: React.FC = () => {
       id: 5,
       category: "Payment",
       question: "What payment methods do you accept?",
-      answer: "We accept credit cards, debit cards, mobile money (Airtel Money, Orange Money), and bank transfers."
+      answer: "We currently accept Cash on Delivery (COD) only — you pay in cash when your service is completed. Online payment (card, mobile money) is coming soon."
     },
     {
       id: 6,
       category: "Payment",
       question: "When do I pay for my service?",
-      answer: "Payment is processed when you book your appointment. This ensures your slot is secured and the beautician is confirmed."
+      answer: "You pay in cash once your service is completed. Your booking is confirmed and your beautician assigned as soon as you book — no advance payment is required."
     },
     {
       id: 7,

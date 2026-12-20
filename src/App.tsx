@@ -74,7 +74,6 @@ import AdminAtHomeProductsPage from "@/pages/admin/AtHomeProductsPage";
 import ManageAtHomeCatalog from "@/pages/admin/ManageAtHomeCatalog";
 import AdminFinancePage from "@/pages/admin/AdminFinancePage";
 
-import AuthTest from "@/pages/AuthTest";
 import Index from "@/pages/Index";
 import NotFound from "@/pages/NotFound";
 import AtHomeIntroPage from "@/pages/customer/AtHomeIntroPage";
@@ -94,7 +93,6 @@ import Careers from "./pages/footer_pages/Careers";
 import TermsAndConditions from "./pages/footer_pages/TermsAndConditions";
 import HelpCenter from "./pages/footer_pages/HelpCenter";
 import FAQ from "./pages/footer_pages/FAQ";
-import Checkout from "./pages/Checkout";
 import ManagerRequests from "./pages/ManagerRequests";
 
 
@@ -177,7 +175,6 @@ const App = () => {
                               <Route path="/login" element={<LoginPage />} />
                               <Route path="/register" element={<RegisterPage />} />
                               <Route path="/vendor/register" element={<VendorRegisterPage />} />
-                              <Route path="/auth-test" element={<AuthTest />} />
                               <Route path="/supabase-test" element={<SupabaseTest />} />
                               <Route path="/auth/callback" element={<OAuthCallbackPage />} />
                               <Route path="/auth/confirm-email" element={<EmailConfirmationCallback />} />
@@ -215,16 +212,6 @@ const App = () => {
                               <Route path="/customer/at-home/selection" element={
                                 <ProtectedRoute allowedRoles={["CUSTOMER"]}>
                                   <AtHomeSelectionPage />
-                                </ProtectedRoute>
-                              } />
-                              <Route path="/customer/at-home-services/checkout/:serviceId" element={
-                                <ProtectedRoute allowedRoles={["CUSTOMER"]}>
-                                  <Checkout />
-                                </ProtectedRoute>
-                              } />
-                              <Route path="/customer/at-home-services/checkout" element={
-                                <ProtectedRoute allowedRoles={["CUSTOMER"]}>
-                                  <Checkout />
                                 </ProtectedRoute>
                               } />
                               {/* Manager Routes */}

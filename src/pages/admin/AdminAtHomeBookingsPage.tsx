@@ -26,7 +26,8 @@ import {
     Eye,
     ShoppingBag,
     ChevronLeft,
-    ChevronRight
+    ChevronRight,
+    Banknote
 } from 'lucide-react';
 import DashboardLayout from '@/components/DashboardLayout';
 import { toast } from 'sonner';
@@ -83,7 +84,9 @@ const AdminAtHomeBookingsPage = () => {
         switch (paymentStatus?.toUpperCase()) {
             case 'SUCCESS':
             case 'PAID':
-                return <Badge className="bg-blue-100 text-blue-800 border-blue-200">Paid</Badge>;
+                return <Badge className="bg-blue-100 text-blue-800 border-blue-200">COD Collected</Badge>;
+            case 'COD_PENDING':
+                return <Badge className="bg-amber-100 text-amber-800 border-amber-200">COD Pending</Badge>;
             case 'PENDING':
                 return <Badge className="bg-gray-100 text-gray-800 border-gray-200">Pending</Badge>;
             case 'FAILED':
@@ -118,6 +121,31 @@ const AdminAtHomeBookingsPage = () => {
     const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
     const [selectedBooking, setSelectedBooking] = useState<any | null>(null);
+    const [markingCollectedId, setMarkingCollectedId] = useState<string | null>(null);
+
+    // At-home bookings have no payment_method column — every booking here
+    // is COD-only, so pending/collected is tracked purely via payment_status.
+    const isCodPending = (booking: any) =>
+        booking.payment_status === 'COD_PENDING';
+
+    const handleMarkCollected = async (booking: any) => {
+        if (!confirm(`Confirm cash of ${formatCurrency(booking.total_amount || 0)} was received from ${booking.customer?.first_name || 'the customer'}?`)) return;
+        setMarkingCollectedId(booking.id);
+        try {
+            const res = await adminApi.markAtHomeCodCollected(booking.id);
+            if (res.success) {
+                toast.success('COD marked as collected');
+                setBookings(prev => prev.map(b => b.id === booking.id ? { ...b, payment_status: 'SUCCESS' } : b));
+                setSelectedBooking((prev: any) => prev && prev.id === booking.id ? { ...prev, payment_status: 'SUCCESS' } : prev);
+            } else {
+                toast.error(res.message || 'Failed to mark as collected');
+            }
+        } catch (error) {
+            toast.error('Failed to mark as collected');
+        } finally {
+            setMarkingCollectedId(null);
+        }
+    };
 
     const formatCurrency = (amount: number) => {
         return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
@@ -284,14 +312,27 @@ const AdminAtHomeBookingsPage = () => {
                                                     {formatDateTime(booking.created_at)}
                                                 </TableCell>
                                                 <TableCell className="text-right">
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="sm"
-                                                        onClick={() => setSelectedBooking(booking)}
-                                                        className="hover:bg-[#f8d7da] text-[#4e342e]"
-                                                    >
-                                                        <Eye className="w-4 h-4" />
-                                                    </Button>
+                                                    <div className="flex items-center justify-end gap-2">
+                                                        {isCodPending(booking) && (
+                                                            <Button
+                                                                size="sm"
+                                                                onClick={() => handleMarkCollected(booking)}
+                                                                disabled={markingCollectedId === booking.id}
+                                                                className="h-8 bg-green-600 hover:bg-green-700 text-white text-xs"
+                                                            >
+                                                                <Banknote className="w-3.5 h-3.5 mr-1" />
+                                                                Mark Collected
+                                                            </Button>
+                                                        )}
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="sm"
+                                                            onClick={() => setSelectedBooking(booking)}
+                                                            className="hover:bg-[#f8d7da] text-[#4e342e]"
+                                                        >
+                                                            <Eye className="w-4 h-4" />
+                                                        </Button>
+                                                    </div>
                                                 </TableCell>
                                             </TableRow>
                                         ))
@@ -460,7 +501,17 @@ const AdminAtHomeBookingsPage = () => {
                                 </div>
 
                                 {/* Footer Actions */}
-                                <div className="flex justify-end pt-4 border-t">
+                                <div className="flex justify-end gap-2 pt-4 border-t">
+                                    {isCodPending(selectedBooking) && (
+                                        <Button
+                                            onClick={() => handleMarkCollected(selectedBooking)}
+                                            disabled={markingCollectedId === selectedBooking.id}
+                                            className="bg-green-600 hover:bg-green-700 text-white"
+                                        >
+                                            <Banknote className="w-4 h-4 mr-2" />
+                                            Mark COD Collected
+                                        </Button>
+                                    )}
                                     <Button onClick={() => setSelectedBooking(null)}>Close</Button>
                                 </div>
                             </div>

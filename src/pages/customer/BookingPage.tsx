@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useSupabaseAuth } from "@/contexts/SupabaseAuthContext";
 
 const BookingPage: React.FC = () => {
   const { vendorId } = useParams();
   const navigate = useNavigate();
   const { user } = useSupabaseAuth();
+  const { t } = useTranslation();
   const [selectedService, setSelectedService] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
@@ -31,11 +33,11 @@ const BookingPage: React.FC = () => {
               onClick={() => navigate(-1)}
               className="text-primary hover:text-primary/80 mb-4 flex items-center"
             >
-              ← Back
+              ← {t('bookingPage.back')}
             </button>
-            <h1 className="text-3xl font-bold text-foreground">Book Appointment</h1>
+            <h1 className="text-3xl font-bold text-foreground">{t('bookingPage.title')}</h1>
             <p className="text-muted-foreground mt-2">
-              Schedule your beauty service with our professional vendor
+              {t('bookingPage.subtitle')}
             </p>
           </div>
 
@@ -44,7 +46,7 @@ const BookingPage: React.FC = () => {
               {/* Service Selection */}
               <div>
                 <label htmlFor="service" className="block text-sm font-medium mb-2">
-                  Select Service
+                  {t('bookingPage.selectService')}
                 </label>
                 <select
                   id="service"
@@ -53,7 +55,7 @@ const BookingPage: React.FC = () => {
                   className="w-full p-3 border border-input rounded-md bg-background"
                   required
                 >
-                  <option value="">Choose a service...</option>
+                  <option value="">{t('bookingPage.chooseService')}</option>
                   <option value="manicure">Manicure - $25</option>
                   <option value="pedicure">Pedicure - $35</option>
                   <option value="haircut">Haircut - $45</option>
@@ -65,7 +67,7 @@ const BookingPage: React.FC = () => {
               {/* Date Selection */}
               <div>
                 <label htmlFor="date" className="block text-sm font-medium mb-2">
-                  Select Date
+                  {t('bookingPage.selectDate')}
                 </label>
                 <input
                   type="date"
@@ -81,7 +83,7 @@ const BookingPage: React.FC = () => {
               {/* Time Selection */}
               <div>
                 <label htmlFor="time" className="block text-sm font-medium mb-2">
-                  Select Time
+                  {t('bookingPage.selectTime')}
                 </label>
                 <select
                   id="time"
@@ -90,7 +92,7 @@ const BookingPage: React.FC = () => {
                   className="w-full p-3 border border-input rounded-md bg-background"
                   required
                 >
-                  <option value="">Choose a time...</option>
+                  <option value="">{t('bookingPage.chooseTime')}</option>
                   <option value="09:00">9:00 AM</option>
                   <option value="10:00">10:00 AM</option>
                   <option value="11:00">11:00 AM</option>
@@ -106,18 +108,18 @@ const BookingPage: React.FC = () => {
               {/* Booking Summary */}
               {selectedService && selectedDate && selectedTime && (
                 <div className="bg-muted p-4 rounded-md">
-                  <h3 className="font-semibold mb-2">Booking Summary</h3>
+                  <h3 className="font-semibold mb-2">{t('bookingPage.summary')}</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span>Service:</span>
+                      <span>{t('bookingPage.service')}</span>
                       <span className="capitalize">{selectedService}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Date:</span>
+                      <span>{t('bookingPage.date')}</span>
                       <span>{new Date(selectedDate).toLocaleDateString()}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Time:</span>
+                      <span>{t('bookingPage.time')}</span>
                       <span>{selectedTime}</span>
                     </div>
                   </div>
@@ -130,7 +132,7 @@ const BookingPage: React.FC = () => {
                 className="w-full bg-primary text-primary-foreground py-3 px-4 rounded-md hover:bg-primary/90 transition-colors font-medium"
                 disabled={!selectedService || !selectedDate || !selectedTime}
               >
-                Confirm Booking
+                {t('bookingPage.confirmBooking')}
               </button>
             </form>
           </div>

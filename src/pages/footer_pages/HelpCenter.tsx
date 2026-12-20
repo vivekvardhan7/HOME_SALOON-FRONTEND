@@ -77,7 +77,7 @@ const HelpCenter: React.FC = () => {
         {
           id: 7,
           question: "What payment methods do you accept?",
-          answer: "We accept credit cards, debit cards, mobile money, and bank transfers."
+          answer: "Currently we accept Cash on Delivery (COD) only — you pay in cash when your service is completed. Online payment options are coming soon."
         },
         {
           id: 8,
@@ -116,13 +116,6 @@ const HelpCenter: React.FC = () => {
   ];
 
   const contactMethods = [
-    {
-      icon: MessageCircle,
-      title: "Live Chat",
-      description: "Get instant help from our support team",
-      action: "Start Chat",
-      available: "Available 24/7"
-    },
     {
       icon: Phone,
       title: "Phone Support",

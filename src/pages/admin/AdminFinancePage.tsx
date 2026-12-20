@@ -17,7 +17,8 @@ import {
     Lock,
     Unlock,
     Activity,
-    History
+    History,
+    Banknote
 } from 'lucide-react';
 import {
     BarChart,
@@ -39,6 +40,14 @@ interface FinanceEntity {
     name: string;
     type: 'VENDOR' | 'BEAUTICIAN';
     financials: {
+        total_services: number;
+        gross: number;
+        commission: number;
+        net_payable: number;
+        paid: number;
+        balance: number;
+    };
+    lifetime: {
         total_services: number;
         gross: number;
         commission: number;
@@ -93,12 +102,26 @@ interface HistoryItem {
     type: string;
 }
 
+interface CodBucket {
+    pending_count: number;
+    pending_amount: number;
+    collected_count: number;
+    collected_amount: number;
+}
+
+interface CodSummary {
+    at_home: CodBucket;
+    at_salon: CodBucket;
+    total: CodBucket;
+}
+
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
 export default function AdminFinancePage() {
     const { t } = useTranslation();
     const [loading, setLoading] = useState(true);
     const [summary, setSummary] = useState<FinanceSummary | null>(null);
+    const [codSummary, setCodSummary] = useState<CodSummary | null>(null);
     const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
     const [vendors, setVendors] = useState<FinanceEntity[]>([]);
     const [beauticians, setBeauticians] = useState<FinanceEntity[]>([]);
@@ -117,17 +140,19 @@ export default function AdminFinancePage() {
     const fetchData = async () => {
         setLoading(true);
         try {
-            const [summaryRes, analyticsRes, vendorsRes, beauticiansRes] = await Promise.all([
+            const [summaryRes, analyticsRes, vendorsRes, beauticiansRes, codRes] = await Promise.all([
                 api.get(`/admin/finance/summary?month=${selectedMonth}`),
                 api.get(`/admin/finance/analytics?month=${selectedMonth}`),
                 api.get(`/admin/finance/vendors?month=${selectedMonth}`),
-                api.get(`/admin/finance/beauticians?month=${selectedMonth}`)
+                api.get(`/admin/finance/beauticians?month=${selectedMonth}`),
+                api.get(`/admin/finance/cod-summary`)
             ]);
 
             if ((summaryRes.data as any).success) setSummary((summaryRes.data as any).data);
             if ((analyticsRes.data as any).success) setAnalytics((analyticsRes.data as any).data);
             if ((vendorsRes.data as any).success) setVendors((vendorsRes.data as any).data);
             if ((beauticiansRes.data as any).success) setBeauticians((beauticiansRes.data as any).data);
+            if ((codRes.data as any).success) setCodSummary((codRes.data as any).data);
 
         } catch (error: any) {
             console.error(error);
@@ -280,13 +305,14 @@ export default function AdminFinancePage() {
                         <th className="p-3 text-right">Net Payable</th>
                         <th className="p-3 text-right">Paid</th>
                         <th className="p-3 text-right">Balance</th>
+                        <th className="p-3 text-right border-l" title="Total owed across all months, not just the one selected above">Lifetime Balance</th>
                         <th className="p-3 text-center">Sub ($10)</th>
                         <th className="p-3 text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody className="divide-y">
                     {entities.length === 0 ? (
-                        <tr><td colSpan={10} className="p-4 text-center text-muted-foreground">No data. Click "Generate Statements".</td></tr>
+                        <tr><td colSpan={11} className="p-4 text-center text-muted-foreground">No data. Click "Generate Statements".</td></tr>
                     ) : entities.map((e) => (
                         <tr key={e.id} className={!e.status.is_active ? "bg-red-50" : ""}>
                             <td className="p-3 font-medium">
@@ -306,6 +332,7 @@ export default function AdminFinancePage() {
                             <td className="p-3 text-right font-bold">${e.financials.net_payable.toFixed(2)}</td>
                             <td className="p-3 text-right text-green-600">${e.financials.paid.toFixed(2)}</td>
                             <td className="p-3 text-right font-bold text-orange-600">${e.financials.balance.toFixed(2)}</td>
+                            <td className="p-3 text-right font-bold text-orange-700 border-l">${e.lifetime.balance.toFixed(2)}</td>
                             <td className="p-3 text-center">
                                 {e.subscription.status === 'PAID' ? (
                                     <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">PAID</Badge>
@@ -490,6 +517,60 @@ export default function AdminFinancePage() {
                         </CardHeader>
                         <CardContent>
                             <div className="text-2xl font-bold text-red-600">${summary?.breakdown?.vendor.pending.toFixed(2) || '0.00'}</div>
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
+
+            {/* COD Collections */}
+            <div className="space-y-2">
+                <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
+                    <Banknote className="w-5 h-5 text-green-700" />
+                    Cash on Delivery (COD) Collections
+                </h2>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                    <Card className="bg-amber-50 border-amber-100">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium text-amber-900">Pending Collection</CardTitle>
+                            <DollarSign className="h-4 w-4 text-amber-600" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold text-amber-700">${codSummary?.total.pending_amount.toFixed(2) || '0.00'}</div>
+                            <p className="text-xs text-amber-600/80">{codSummary?.total.pending_count || 0} bookings awaiting cash</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="bg-green-50 border-green-100">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium text-green-900">Collected</CardTitle>
+                            <DollarSign className="h-4 w-4 text-green-600" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold text-green-700">${codSummary?.total.collected_amount.toFixed(2) || '0.00'}</div>
+                            <p className="text-xs text-green-600/80">{codSummary?.total.collected_count || 0} bookings confirmed paid</p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">At-Home COD</CardTitle>
+                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-lg font-bold text-[#4e342e]">
+                                ${codSummary?.at_home.pending_amount.toFixed(2) || '0.00'} pending
+                            </div>
+                            <p className="text-xs text-muted-foreground">${codSummary?.at_home.collected_amount.toFixed(2) || '0.00'} collected</p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">At-Salon COD</CardTitle>
+                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-lg font-bold text-[#4e342e]">
+                                ${codSummary?.at_salon.pending_amount.toFixed(2) || '0.00'} pending
+                            </div>
+                            <p className="text-xs text-muted-foreground">${codSummary?.at_salon.collected_amount.toFixed(2) || '0.00'} collected</p>
                         </CardContent>
                     </Card>
                 </div>

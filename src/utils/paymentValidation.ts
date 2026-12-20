@@ -4,8 +4,8 @@ export const PATTERNS = {
     EXPIRY_DATE: /^(0[1-9]|1[0-2])\/([0-9]{2})$/,
     CVV: /^[0-9]{3}$/,
     NAME: /^[a-zA-Z\s]{1,50}$/,
-    // Simple UPI regex: username@bank (alphanumeric, dot, underscore, hyphen)
-    UPI_ID: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9]+$/,
+    // Mobile money account (Airtel Money, Orange Money, etc.) is tied to a phone number
+    MOBILE_MONEY_PHONE: /^[0-9]{10}$/,
     PHONE: /^[0-9]{10}$/,
     EMAIL: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
     WALLET_PHONE: /^[0-9]{10}$/,
@@ -16,7 +16,7 @@ export const MESSAGES = {
     EXPIRY_DATE: "Invalid expiry date (MM/YY)",
     CVV: "CVV must be 3 digits",
     NAME: "Name must contain only letters and spaces (max 50)",
-    UPI_ID: "Invalid UPI ID format (e.g. user@bank)",
+    MOBILE_MONEY_PHONE: "Mobile money number must be 10 digits",
     PHONE: "Phone must be exactly 10 digits",
     EMAIL: "Invalid email address",
     WALLET_PHONE: "Wallet number must be 10 digits",
@@ -51,10 +51,8 @@ export const formatName = (value: string): string => {
     return value.replace(/[^a-zA-Z\s]/g, '').slice(0, 50);
 };
 
-export const formatUPI = (value: string): string => {
-    // Allow alphanumeric, ., _, -, @
-    // Max length 50
-    return value.replace(/[^a-zA-Z0-9._@-]/g, '').slice(0, 50);
+export const formatMobileMoneyPhone = (value: string): string => {
+    return value.replace(/\D/g, '').slice(0, 10);
 };
 
 export const formatPhoneNumber = (value: string): string => {
@@ -90,9 +88,9 @@ export const validateCard = (number: string, expiry: string, cvv: string, name: 
     return errors;
 };
 
-export const validateUPI = (upiId: string) => {
+export const validateMobileMoney = (phone: string) => {
     const errors: Record<string, string> = {};
-    if (!PATTERNS.UPI_ID.test(upiId)) errors.upiId = MESSAGES.UPI_ID;
+    if (!PATTERNS.MOBILE_MONEY_PHONE.test(phone)) errors.mobileMoneyPhone = MESSAGES.MOBILE_MONEY_PHONE;
     return errors;
 };
 

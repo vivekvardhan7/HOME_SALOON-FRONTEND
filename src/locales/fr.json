@@ -27,12 +27,22 @@
   "errors": {
     "failedToLoad": "Échec du chargement des données",
     "selectService": "Veuillez sélectionner au moins un service",
-    "somethingWentWrong": "Quelque chose s'est mal passé"
+    "somethingWentWrong": "Quelque chose s'est mal passé",
+    "generic": "Une erreur s'est produite. Veuillez réessayer.",
+    "network": "Erreur réseau. Veuillez vérifier votre connexion.",
+    "unauthorized": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "notFound": "La ressource demandée est introuvable.",
+    "validation": "Veuillez vérifier vos informations et réessayer.",
+    "server": "Erreur serveur. Veuillez réessayer plus tard."
   },
   "success": {
     "addedToCart": "{{item}} ajouté au panier",
     "removedFromCart": "Retiré du panier",
-    "updated": "Mis à jour avec succès"
+    "updated": "Mis à jour avec succès",
+    "generic": "Opération réussie !",
+    "saved": "Modifications enregistrées avec succès !",
+    "deleted": "Élément supprimé avec succès !",
+    "created": "Élément créé avec succès !"
   },
   "booking": {
     "selectedServices": "Services Sélectionnés",
@@ -70,7 +80,8 @@
     "myBookings": "Mes Réservations",
     "manageBookings": "Gérer les Réservations",
     "adminPanel": "Panneau Admin",
-    "getStarted": "Commencer"
+    "getStarted": "Commencer",
+    "manageAccount": "Gérer le compte"
   },
   "nav": {
     "home": "Accueil",
@@ -168,8 +179,8 @@
           "description": "L'esthéticienne arrive à votre domicile ou au salon"
         },
         "step5": {
-          "title": "Payer en Sécurité",
-          "description": "Payez par carte ou mobile money"
+          "title": "Payez à la Fin",
+          "description": "Payez en espèces une fois le service terminé"
         }
       }
     },
@@ -257,6 +268,44 @@
       "missingToken": "Le jeton de vérification est manquant.",
       "goToLogin": "Aller à la connexion",
       "contactSupport": "Contacter le support"
+    },
+    "callback": {
+      "oauth": {
+        "finishingSignIn": "Finalisation de la connexion...",
+        "loginSuccessful": "Connexion réussie ! Redirection...",
+        "loginSuccessfulToast": "Connexion réussie !",
+        "pleaseWaitLogin": "Veuillez patienter pendant que nous finalisons votre connexion...",
+        "loginFailedTitle": "Échec de la Connexion",
+        "loginFailedToast": "Échec de la connexion : {{error}}",
+        "redirectingToLogin": "Redirection vers la page de connexion...",
+        "defaultErrorMessage": "Une erreur inattendue s'est produite",
+        "noSessionError": "Aucune session active trouvée. Veuillez réessayer de vous connecter.",
+        "supabaseNotConfiguredError": "Supabase n'est pas configuré. Veuillez configurer vos variables d'environnement.",
+        "failedToCompleteOAuth": "Échec de la finalisation de l'authentification OAuth"
+      },
+      "verify": {
+        "title": "Vérification de l'E-mail",
+        "verifying": "Vérification de votre e-mail...",
+        "vendorPendingApproval": "E-mail vérifié ! Votre candidature est maintenant en attente d'approbation par l'administrateur.",
+        "verifiedCanLogin": "E-mail vérifié ! Vous pouvez maintenant vous connecter.",
+        "invalidOrExpiredLink": "Lien de vérification invalide ou expiré.",
+        "genericError": "Une erreur s'est produite lors de la vérification.",
+        "redirectingToLogin": "Redirection vers la connexion...",
+        "goToLogin": "Aller à la Connexion"
+      },
+      "emailConfirmation": {
+        "title": "Vérification de l'E-mail",
+        "verifyingYourEmail": "Vérification de votre e-mail...",
+        "successTitle": "E-mail Confirmé !",
+        "successMessage": "E-mail confirmé avec succès ! Redirection vers votre tableau de bord...",
+        "successToast": "E-mail confirmé ! Bienvenue !",
+        "noSessionSuccessMessage": "E-mail confirmé avec succès ! Vous pouvez maintenant vous connecter avec votre e-mail et mot de passe.",
+        "noSessionSuccessToast": "E-mail confirmé ! Vous pouvez maintenant vous connecter.",
+        "errorTitle": "Échec de la Confirmation",
+        "errorDefault": "Échec de la confirmation de l'e-mail. Veuillez réessayer.",
+        "errorHint": "Votre e-mail est peut-être déjà confirmé. Essayez de vous connecter.",
+        "goToLogin": "Aller à la Connexion"
+      }
     }
   },
   "dashboard": {
@@ -365,7 +414,41 @@
     "noMatchingBookings": "Aucune réservation ne correspond à vos filtres actuels. Essayez d'ajuster vos critères de recherche.",
     "noBookingsYet": "Vous n'avez pas encore effectué de réservation. Commencez par réserver un service de beauté !",
     "bookService": "Réserver un Service",
-    "salonBookingUnavailable": "Les détails de réservation du salon ne sont actuellement pas disponibles."
+    "salonBookingUnavailable": "Les détails de réservation du salon ne sont actuellement pas disponibles.",
+    "details": {
+      "backToBookings": "Retour aux réservations",
+      "bookingId": "Réservation #",
+      "bookedOn": "Réservé le",
+      "downloadInvoice": "Télécharger la facture",
+      "assignedBeautician": "Esthéticienne assignée",
+      "beauticianAssignedDesc": "Une esthéticienne sera assignée sous peu par le responsable.",
+      "scheduledTime": "Heure prévue",
+      "location": "Lieu",
+      "orderSummary": "Résumé de la commande",
+      "totalAmount": "Montant total",
+      "salonDetails": "Détails du salon",
+      "customerDetails": "Détails du client",
+      "markServiceCompleted": "Marquer le service comme terminé",
+      "completionWarning": "Veuillez cliquer ici UNIQUEMENT après que l'esthéticienne ait terminé le service.",
+      "liveTracking": "Suivi en direct",
+      "steps": {
+        "paymentSuccess": "Paiement réussi",
+        "beauticianAssigned": "Esthéticienne assignée",
+        "serviceCompleted": "Service terminé",
+        "beauticianAssignedSmall": "Esthéticienne assignée",
+        "bookingConfirmed": "Réservation confirmée",
+        "inProgress": "En cours"
+      },
+      "generatingInvoice": "Génération de la facture...",
+      "invoiceReady": "Facture prête ! Téléchargement...",
+      "failedToGenerateInvoice": "Échec de la génération de la facture",
+      "errorDownloadingInvoice": "Erreur lors du téléchargement de la facture",
+      "confirmCompletion": "Êtes-vous sûr de vouloir marquer ce service comme terminé ? Cela finalisera la réservation.",
+      "updatingStatus": "Mise à jour du statut de la réservation...",
+      "serviceMarkedCompleted": "Service marqué comme terminé !",
+      "failedToUpdateStatus": "Échec de la mise à jour du statut",
+      "failedToLoadDetails": "Échec du chargement des détails de la réservation"
+    }
   },
   "profile": {
     "title": "Mon Profil",
@@ -384,7 +467,11 @@
     "cancel": "Annuler",
     "saving": "Enregistrement...",
     "profileUpdated": "Profil mis à jour avec succès !",
-    "updateFailed": "Échec de la mise à jour du profil. Veuillez réessayer."
+    "updateFailed": "Échec de la mise à jour du profil. Veuillez réessayer.",
+    "contactInfo": "Informations de contact",
+    "preferences": "Préférences",
+    "success": "Profil mis à jour avec succès !",
+    "error": "Échec de la mise à jour du profil. Veuillez réessayer."
   },
   "atHome": {
     "intro": {
@@ -573,7 +660,11 @@
     "social": {
       "title": "Suivez-Nous"
     },
-    "copyright": "© 2025 Home Bonzenga. Tous droits réservés."
+    "copyright": "© 2025 Home Bonzenga. Tous droits réservés.",
+    "brand": {
+      "subtitle": "Services de beauté premium",
+      "name": "HOME BONZENGA"
+    }
   },
   "language": {
     "english": "Anglais",
@@ -878,35 +969,6 @@
     "searchServices": "Rechercher des Services"
   },
   "manager": {
-    "pending": {
-      "pageTitle": "Candidatures vendeurs en attente",
-      "pageSubtitle": "Examinez et approuvez les candidatures des vendeurs",
-      "statusCount": "{{count}} en attente",
-      "statusPending": "En attente d'approbation",
-      "searchPlaceholder": "Rechercher par nom de boutique, propriétaire ou ville...",
-      "approve": "Approuver",
-      "reject": "Refuser",
-      "loadSuccess": "Chargement de {{count}} vendeur(s) en attente",
-      "loadError": "Échec du chargement des vendeurs en attente. Assurez-vous que le serveur est en cours d'exécution.",
-      "toastApproveSuccess": "Vendeur approuvé avec succès ! E-mail envoyé.",
-      "toastRejectSuccess": "Vendeur refusé avec succès. E-mail envoyé.",
-      "toastApproveDescription": "Le vendeur peut maintenant accéder à son tableau de bord.",
-      "toastRejectDescription": "Un e-mail de refus a été envoyé au vendeur.",
-      "toastApproveError": "Échec de l'approbation du vendeur. Veuillez réessayer.",
-      "toastRejectError": "Échec du refus du vendeur. Veuillez réessayer.",
-      "rejectDialogTitle": "Refuser la candidature",
-      "rejectDialogDescription": "Voulez-vous vraiment refuser cette candidature ? Un e-mail sera envoyé au vendeur.",
-      "rejectionReasonLabel": "Motif du refus (optionnel)",
-      "rejectionReasonPlaceholder": "ex. La candidature ne correspond pas à nos critères actuels...",
-      "rejectionReasonHint": "Ce motif sera inclus dans l'e-mail de refus envoyé au vendeur.",
-      "confirmRejection": "Confirmer le refus",
-      "processing": "Traitement...",
-      "emptyTitle": "Aucune candidature en attente",
-      "emptyFiltered": "Aucun vendeur ne correspond à vos filtres.",
-      "emptyDefault": "Toutes les candidatures ont été examinées."
-    }
-  },
-  "manager": {
     "dashboard": {
       "title": "Tableau de Bord Manager",
       "welcome": "Bon retour, {{name}} ! Gérez les affectations et surveillez les opérations.",
@@ -940,6 +1002,37 @@
       "review_applications": "Examiner les demandes",
       "all_vendors": "Tous les Vendeurs",
       "manage_vendors": "Gérer les vendeurs"
+    },
+    "pending": {
+      "pageTitle": "Demandes de prestataires en attente",
+      "pageSubtitle": "Examiner et approuver les demandes d'inscription des prestataires",
+      "statusCount": "{{count}} en attente",
+      "statusPending": "En attente d'approbation",
+      "searchPlaceholder": "Rechercher par nom de salon, nom du propriétaire ou ville...",
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "loadSuccess": "{{count}} prestataire(s) en attente chargé(s)",
+      "loadError": "Échec du chargement des prestataires en attente. Veuillez vérifier que le serveur backend fonctionne.",
+      "toastApproveSuccess": "Prestataire approuvé avec succès ! Notification par e-mail envoyée.",
+      "toastRejectSuccess": "Prestataire rejeté avec succès. Notification par e-mail envoyée.",
+      "toastApproveDescription": "Le prestataire peut maintenant accéder à son tableau de bord.",
+      "toastRejectDescription": "E-mail de rejet envoyé au prestataire.",
+      "toastApproveError": "Échec de l'approbation du prestataire. Veuillez réessayer.",
+      "toastRejectError": "Échec du rejet du prestataire. Veuillez réessayer.",
+      "rejectDialogTitle": "Rejeter la demande du prestataire",
+      "rejectDialogDescription": "Êtes-vous sûr de vouloir rejeter cette demande de prestataire ? Le prestataire recevra une notification par e-mail.",
+      "rejectionReasonLabel": "Motif du rejet (facultatif)",
+      "rejectionReasonPlaceholder": "ex. : La demande ne répond pas à nos exigences actuelles...",
+      "rejectionReasonHint": "Ce motif sera inclus dans l'e-mail de rejet envoyé au prestataire.",
+      "confirmRejection": "Confirmer le rejet",
+      "processing": "Traitement en cours...",
+      "emptyTitle": "Aucune demande en attente",
+      "emptyFiltered": "Aucun prestataire ne correspond à vos critères de recherche.",
+      "emptyDefault": "Toutes les demandes de prestataires ont été examinées."
+    },
+    "reports": {
+      "title": "Rapports indisponibles",
+      "message": "Les rapports du gestionnaire ont été désactivés pour le moment."
     }
   },
   "admin": {
@@ -994,6 +1087,428 @@
         "description": "Gérer produits que les esthéticiennes utilisent ou vendent. Standardiser prix et catégories.",
         "manage": "Gérer Produits Principaux"
       }
+    }
+  },
+  "aboutPage": {
+    "heroTitle": "À Propos de Nous",
+    "heroSubtitle": "Découvrez notre histoire, notre mission et l'équipe derrière nos services de beauté.",
+    "getStarted": "Commencer",
+    "storyTitle": "Notre Histoire",
+    "storyText": "Fondée avec une passion pour la beauté et la commodité, notre entreprise met en relation les clients avec des esthéticiennes certifiées et des salons de premier choix. Nous visons à rendre les expériences de beauté premium accessibles, sûres et agréables pour tous.",
+    "valuesTitle": "Nos Valeurs & Réalisations",
+    "valuesSubtitle": "Nous sommes fiers de nos réalisations et des valeurs qui guident notre équipe.",
+    "milestones": {
+      "team": {
+        "title": "Notre Équipe",
+        "description": "Une équipe passionnée d'esthéticiennes certifiées et de professionnels engagés à offrir des services de beauté de premier ordre."
+      },
+      "mission": {
+        "title": "Notre Mission",
+        "description": "Rendre les services de beauté premium accessibles et pratiques pour tous, à tout moment, n'importe où."
+      },
+      "achievements": {
+        "title": "Nos Réalisations",
+        "description": "Plus de 10 000 clients satisfaits, des partenariats avec des salons de premier choix et de nombreux prix de l'industrie."
+      },
+      "vision": {
+        "title": "Notre Vision",
+        "description": "Étendre nos services à l'échelle nationale tout en maintenant la qualité, la sécurité et la satisfaction des clients."
+      }
+    },
+    "ctaTitle": "Rejoignez-nous Aujourd'hui",
+    "ctaText": "Découvrez les meilleurs services de beauté avec notre équipe certifiée, à domicile ou dans des salons de premier choix.",
+    "ctaButton": "Réserver un Service"
+  },
+  "cookiePolicyPage": {
+    "title": "Politique relative aux Cookies",
+    "subtitle": "Transparence sur la façon dont nous utilisons les cookies et les technologies de suivi pour améliorer votre expérience sur HOME BONZENGA.",
+    "managePreferences": "Gérer les préférences de cookies",
+    "intro": "Cette politique relative aux cookies explique comment HOME BONZENGA (« nous », « notre ») utilise des cookies et des technologies similaires pour vous reconnaître lorsque vous visitez notre site web. Elle explique ce que sont ces technologies et pourquoi nous les utilisons, ainsi que vos droits pour contrôler leur utilisation.",
+    "whatAreCookies": {
+      "title": "Que sont les Cookies ?",
+      "p1": "Les cookies sont de petits fichiers de données placés sur votre ordinateur ou appareil mobile lorsque vous visitez un site web. Les cookies sont largement utilisés par les propriétaires de sites web afin de faire fonctionner leurs sites, ou de les faire fonctionner plus efficacement, ainsi que pour fournir des informations de rapport.",
+      "p2": "Les cookies placés par le propriétaire du site web (dans ce cas, HOME BONZENGA) sont appelés « cookies propriétaires ». Les cookies placés par des parties autres que le propriétaire du site sont appelés « cookies tiers ». Les cookies tiers permettent de fournir des fonctionnalités tierces sur ou via le site web (par exemple, la publicité, le contenu interactif et l'analyse)."
+    },
+    "types": {
+      "title": "Types de Cookies que Nous Utilisons",
+      "necessary": {
+        "title": "Cookies Strictement Nécessaires",
+        "description": "Ces cookies sont essentiels pour naviguer sur le site web et utiliser ses fonctionnalités, telles que l'accès aux zones sécurisées du site. Sans ces cookies, des services tels que les paniers d'achat ou la facturation électronique ne peuvent pas être fournis."
+      },
+      "functional": {
+        "title": "Cookies Fonctionnels",
+        "description": "Ces cookies permettent au site web de se souvenir des choix que vous faites (comme votre nom d'utilisateur, votre langue ou votre région) et de fournir des fonctionnalités améliorées et plus personnelles."
+      },
+      "analytics": {
+        "title": "Cookies d'Analyse",
+        "description": "Ces cookies collectent des informations sur la façon dont vous utilisez un site web, comme les pages que vous avez visitées et les liens sur lesquels vous avez cliqué. Aucune de ces informations ne peut être utilisée pour vous identifier. Elles sont toutes agrégées et donc anonymisées."
+      },
+      "marketing": {
+        "title": "Cookies Marketing",
+        "description": "Ces cookies suivent votre activité en ligne pour aider les annonceurs à diffuser des publicités plus pertinentes ou à limiter le nombre de fois où vous voyez une publicité. Ces cookies peuvent partager ces informations avec d'autres organisations ou annonceurs."
+      }
+    },
+    "howToControl": {
+      "title": "Comment Contrôler les Cookies",
+      "p1": "Vous avez le droit de décider d'accepter ou de refuser les cookies. Vous pouvez exercer vos droits en matière de cookies en définissant vos préférences dans le Gestionnaire de Consentement aux Cookies. Celui-ci vous permet de sélectionner les catégories de cookies que vous acceptez ou refusez. Les cookies essentiels ne peuvent pas être refusés car ils sont strictement nécessaires pour vous fournir des services.",
+      "p2": "Le Gestionnaire de Consentement aux Cookies se trouve dans la bannière de notification et sur notre site web. Si vous choisissez de refuser les cookies, vous pouvez toujours utiliser notre site web, bien que votre accès à certaines fonctionnalités et zones de notre site puisse être limité.",
+      "openSettings": "Ouvrir les Paramètres des Cookies"
+    },
+    "contact": {
+      "title": "Des questions sur cette politique ?",
+      "text": "Si vous avez des questions concernant notre utilisation des cookies ou d'autres technologies, veuillez nous envoyer un e-mail."
+    }
+  },
+  "contactPage": {
+    "heroTitle": "Contactez-nous",
+    "heroSubtitle": "Des questions ? Nous sommes là pour vous aider. Contactez-nous à tout moment !",
+    "methodsTitle": "Comment Nous Joindre",
+    "methodsSubtitle": "Choisissez la meilleure méthode pour contacter notre équipe",
+    "methods": {
+      "location": {
+        "title": "HOME BONZENGA (HBZ)",
+        "description": "Notre Emplacement"
+      },
+      "email": {
+        "title": "Support par E-mail",
+        "description": "Contactez-nous par e-mail"
+      },
+      "phone": {
+        "title": "Support Téléphonique",
+        "description": "Parlez avec notre équipe"
+      }
+    },
+    "formTitle": "Envoyez-nous un Message",
+    "namePlaceholder": "Votre Nom",
+    "emailPlaceholder": "Votre E-mail",
+    "messagePlaceholder": "Votre Message",
+    "sending": "Envoi en cours...",
+    "sendMessage": "Envoyer le Message",
+    "successToast": "Votre message a été envoyé. Nous vous répondrons bientôt.",
+    "errorToast": "Échec de l'envoi de votre message. Veuillez réessayer plus tard.",
+    "ctaTitle": "Besoin d'une Assistance Immédiate ?",
+    "ctaText": "Appelez notre équipe de support pour une aide instantanée.",
+    "ctaButton": "Contacter le Support"
+  },
+  "bookingPage": {
+    "back": "Retour",
+    "title": "Prendre Rendez-vous",
+    "subtitle": "Planifiez votre service de beauté avec notre prestataire professionnel",
+    "selectService": "Sélectionner un Service",
+    "chooseService": "Choisir un service...",
+    "selectDate": "Sélectionner une Date",
+    "selectTime": "Sélectionner une Heure",
+    "chooseTime": "Choisir une heure...",
+    "summary": "Résumé de la Réservation",
+    "service": "Service :",
+    "date": "Date :",
+    "time": "Heure :",
+    "confirmBooking": "Confirmer la Réservation"
+  },
+  "atHomeIntroPage": {
+    "badge": "SERVICES À DOMICILE PREMIUM",
+    "heroTitle1": "Le Luxe du Salon,",
+    "heroTitle2": "Directement Chez Vous",
+    "heroSubtitle": "Esthéticiennes vérifiées, avec ou sans produits — toutes gérées par notre équipe professionnelle de confiance.",
+    "bookButton": "Réserver des Services à Domicile",
+    "howItWorksBadge": "COMMENT ÇA MARCHE",
+    "howItWorksTitle": "Processus Professionnel en 4 Étapes",
+    "steps": {
+      "book": {
+        "title": "L'Utilisateur Réserve un Service",
+        "description": "Choisissez votre catégorie de service et décidez si vous avez besoin de produits apportés par notre styliste."
+      },
+      "quality": {
+        "title": "Contrôle de Qualité",
+        "description": "Notre responsable examine votre demande et les exigences du service pour le contrôle qualité."
+      },
+      "assignment": {
+        "title": "Attribution Intelligente",
+        "description": "Notre responsable assigne la meilleure esthéticienne certifiée selon vos besoins spécifiques."
+      },
+      "delivery": {
+        "title": "Livraison à Domicile",
+        "description": "Prestation de service professionnelle à votre porte - sécurisée, hygiénique et fiable."
+      }
+    },
+    "trust": {
+      "verified": {
+        "title": "Professionnels Vérifiés",
+        "description": "Toutes nos esthéticiennes sont certifiées professionnellement et vérifiées."
+      },
+      "quality": {
+        "title": "Qualité Gérée",
+        "description": "Chaque service est supervisé par notre équipe de gestion pour garantir la fiabilité."
+      },
+      "flexible": {
+        "title": "Options Flexibles",
+        "description": "Réservez des services avec produits ou apportez vos propres marques préférées."
+      },
+      "comfort": {
+        "title": "Confort à Domicile",
+        "description": "Profitez de résultats de salon professionnels en toute sécurité chez vous."
+      }
+    }
+  },
+  "selectServiceOption": {
+    "badge": "CHOISISSEZ VOTRE PRÉFÉRENCE",
+    "heroTitle": "Comment souhaitez-vous votre service ?",
+    "heroSubtitle": "Choisissez si vous souhaitez que notre esthéticienne apporte des produits professionnels ou utilisiez les vôtres",
+    "withProducts": {
+      "title": "Avec Produits",
+      "description": "Notre esthéticienne apporte tous les produits et outils professionnels nécessaires",
+      "features": {
+        "0": "Produits professionnels inclus",
+        "1": "Matériaux de qualité premium",
+        "2": "Aucun achat nécessaire",
+        "3": "Forfait de service complet"
+      },
+      "price": "Coût plus élevé"
+    },
+    "withoutProducts": {
+      "title": "Sans Produits",
+      "description": "Utilisez vos propres produits pendant que notre esthéticienne fournit son expertise professionnelle",
+      "features": {
+        "0": "Utilisez vos propres produits",
+        "1": "Expertise professionnelle",
+        "2": "Option économique",
+        "3": "Apportez vos marques préférées"
+      },
+      "price": "Coût plus bas"
+    },
+    "chooseButton": "Choisir {{title}}",
+    "whyTitle": "Pourquoi Choisir Home Bonzenga ?",
+    "whySubtitle": "Service professionnel avec des options flexibles adaptées à vos besoins",
+    "why": {
+      "verified": {
+        "title": "Professionnels Vérifiés",
+        "description": "Toutes les esthéticiennes sont vérifiées et certifiées"
+      },
+      "scheduling": {
+        "title": "Horaires Flexibles",
+        "description": "Réservez à votre convenance avec disponibilité en temps réel"
+      },
+      "quality": {
+        "title": "Qualité Garantie",
+        "description": "Service approuvé par un responsable avec assurance qualité"
+      }
+    },
+    "backButton": "Retour aux Services à Domicile"
+  },
+  "atHomeSelectionPage": {
+    "title": "Sélectionnez Vos Services",
+    "subtitle": "Personnalisez votre expérience de beauté à domicile en sélectionnant les services et produits optionnels dont vous avez besoin.",
+    "servicesOnly": "Services Uniquement",
+    "servicesAndProducts": "Services + Produits",
+    "loading": "Sélection des options disponibles...",
+    "availableServices": "Services Disponibles",
+    "duration": "Durée",
+    "price": "Prix",
+    "selectService": "Sélectionner le Service",
+    "availableProducts": "Produits Disponibles",
+    "bookingPreview": "Aperçu de la Réservation",
+    "selected": "Sélectionné(s)",
+    "proceed": "Continuer",
+    "loadError": "Échec du chargement des éléments de sélection"
+  },
+  "searchPage": {
+    "badge": "Trouvez Votre Correspondance Parfaite",
+    "heroTitle": "Trouvez Votre Service de Beauté Idéal",
+    "heroSubtitle": "Découvrez des stylistes et salons de confiance près de chez vous – réservez instantanément, à tout moment.",
+    "searchPlaceholder": "Rechercher des services (ex. coupe de cheveux, manucure)",
+    "categoryPlaceholder": "Catégorie",
+    "locationPlaceholder": "Emplacement",
+    "searchButton": "Rechercher des Services",
+    "categories": {
+      "all": "Toutes les Catégories",
+      "hair": "Cheveux",
+      "face": "Visage",
+      "spa": "Spa",
+      "extras": "Extras"
+    },
+    "locations": {
+      "all": "Tous les Emplacements"
+    },
+    "availability": {
+      "all": "Tous les Horaires",
+      "today": "Aujourd'hui",
+      "thisWeek": "Cette Semaine",
+      "custom": "Date Personnalisée"
+    },
+    "availabilityPlaceholder": "Disponibilité",
+    "sort": {
+      "rating": "Note",
+      "priceLow": "Prix : Croissant",
+      "priceHigh": "Prix : Décroissant",
+      "nearest": "Le Plus Proche"
+    },
+    "filtersLabel": "Filtres :",
+    "priceLabel": "Prix : ${{min}} - ${{max}}",
+    "sortByLabel": "Trier par :",
+    "loadingVendors": "Chargement des prestataires...",
+    "availableServicesCount": "Services Disponibles ({{count}})",
+    "atHome": "À Domicile",
+    "salon": "Salon",
+    "verified": "Vérifié",
+    "reviewsCount": "({{count}} avis)",
+    "moreServices": "+{{count}} de plus",
+    "bookAppointment": "Prendre Rendez-vous",
+    "noServicesFound": "Aucun service trouvé",
+    "noServicesHint": "Essayez d'ajuster vos critères de recherche ou vos filtres pour trouver plus d'options",
+    "clearFilters": "Effacer Tous les Filtres",
+    "whyTitle": "Pourquoi Réserver avec Bonzenga ?",
+    "whySubtitle": "Votre partenaire de confiance pour des services de beauté professionnels à travers le Congo",
+    "why": {
+      "verified": {
+        "title": "Stylistes & Salons Vérifiés",
+        "description": "Tous les professionnels sont soigneusement vérifiés et certifiés pour garantir la qualité."
+      },
+      "rescheduling": {
+        "title": "Reprogrammation Facile & Paiements Sécurisés",
+        "description": "Changements de réservation flexibles et traitement des paiements sûr et chiffré."
+      },
+      "coverage": {
+        "title": "Disponible dans tout le Congo",
+        "description": "Trouvez des professionnels de la beauté de confiance dans les principales villes de la RD Congo."
+      }
+    }
+  },
+  "vendorDetailsPage": {
+    "loading": "Chargement des détails du prestataire...",
+    "notFoundTitle": "Prestataire introuvable",
+    "notFoundText": "Le salon que vous recherchez n'existe pas.",
+    "backToSalons": "Retour aux Salons",
+    "verifiedVendor": "Prestataire Vérifié",
+    "openNow": "Ouvert Maintenant",
+    "closed": "Fermé",
+    "reviewsCount": "({{count}} avis)",
+    "noRatingsYet": "Pas encore d'avis",
+    "locationNA": "Emplacement N/A",
+    "aboutTitle": "À propos de {{name}}",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "email": "Email",
+    "nextAvailable": "Prochaine Disponibilité",
+    "afterBookingTitle": "Que se passe-t-il après la réservation ?",
+    "afterBookingText": "Votre rendez-vous est enregistré instantanément dans le tableau de bord de ce prestataire. Il peut confirmer, assigner du personnel et se préparer pour votre visite.",
+    "servicesTitle": "Services",
+    "noServicesTitle": "Aucun service pour l'instant",
+    "noServicesText": "Ce prestataire n'a répertorié aucun service.",
+    "minutes": "{{count}} min",
+    "add": "Ajouter",
+    "bookingSummary": "Résumé de la Réservation",
+    "noItemsSelected": "Aucun article sélectionné",
+    "qty": "Qté : {{count}}",
+    "total": "Total",
+    "proceedToBooking": "Continuer la Réservation"
+  },
+  "withoutProductsPage": {
+    "badge": "SANS PRODUITS",
+    "heroTitle": "Services avec Vos Propres Produits",
+    "heroSubtitle": "Expertise professionnelle avec vos propres produits - économique et personnalisé",
+    "loadingServices": "Chargement des services...",
+    "availableServicesTitle": "Services Disponibles",
+    "availableServicesSubtitle": "Services de beauté professionnels avec vos propres produits",
+    "yourProductsBadge": "Vos Produits",
+    "serviceDescription": "Service professionnel de {{service}} avec vos propres produits",
+    "durationVaries": "Durée variable",
+    "bookService": "Réserver ce Service",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "whyChooseTitle": "Pourquoi Choisir les Services Sans Produits ?",
+    "whyChooseSubtitle": "Utilisez vos produits préférés tout en bénéficiant d'une expertise professionnelle",
+    "benefits": {
+      "costEffective": {
+        "title": "Économique",
+        "description": "Économisez de l'argent en utilisant vos propres produits"
+      },
+      "yourBrands": {
+        "title": "Vos Marques Préférées",
+        "description": "Utilisez des produits que vous connaissez et en qui vous avez confiance"
+      },
+      "personalized": {
+        "title": "Service Personnalisé",
+        "description": "Adapté à vos préférences spécifiques en matière de produits"
+      }
+    },
+    "prepTitle": "Conseils de Préparation",
+    "prepSubtitle": "Comment préparer votre service avec vos propres produits",
+    "tips": {
+      "gatherProducts": {
+        "title": "Rassemblez les Produits",
+        "description": "Ayez tous vos produits prêts et facilement accessibles"
+      },
+      "prepareSpace": {
+        "title": "Préparez l'Espace",
+        "description": "Préparez un espace propre et bien éclairé pour le service"
+      },
+      "planTiming": {
+        "title": "Planifiez le Temps",
+        "description": "Prévoyez du temps supplémentaire pour la préparation des produits"
+      },
+      "communicate": {
+        "title": "Communiquez",
+        "description": "Informez votre esthéticienne de vos préférences en matière de produits"
+      }
+    },
+    "backButton": "Retour aux Options de Service"
+  },
+  "withProductsPage": {
+    "badge": "AVEC PRODUITS",
+    "heroTitle": "Services avec Produits Professionnels",
+    "heroSubtitle": "Nos esthéticiennes apportent tous les produits et outils professionnels nécessaires pour une expérience de service complète",
+    "loadingServices": "Chargement des services...",
+    "selectServiceTitle": "Sélectionner un Service",
+    "selectServiceSubtitle": "Choisissez le service que vous souhaitez à domicile",
+    "noServicesAvailable": "Aucun service à domicile n'est disponible pour le moment. Veuillez contacter un administrateur pour configurer le catalogue.",
+    "serviceLabel": "Service",
+    "professionalService": "Service professionnel",
+    "remove": "Retirer",
+    "select": "Sélectionner",
+    "catalogUpdating": "Notre équipe met à jour le catalogue à domicile. Veuillez revenir plus tard ou contacter le support pour obtenir de l'aide.",
+    "productsTitle": "Produits Disponibles chez les Vendeurs",
+    "showingAllProducts": "Affichage de {{count}} produits de tous les vendeurs",
+    "filteredByServices": "Filtré par catégories de services sélectionnées. Activez pour voir tous les produits.",
+    "showAllProducts": "Afficher tous les produits ({{count}})",
+    "searchProductsPlaceholder": "Rechercher des produits...",
+    "generalCategory": "Général",
+    "addButton": "Ajouter",
+    "noProductsFromVendors": "Aucun produit disponible chez les vendeurs pour le moment.",
+    "noProductsMatchSearch": "Aucun produit ne correspond à votre recherche.",
+    "noProductsForServices": "Aucun produit trouvé pour les services sélectionnés. Essayez de sélectionner d'autres services ou activez « Afficher tous les produits ».",
+    "vendorsAddProductsHint": "Les vendeurs peuvent ajouter des produits via leur tableau de bord sur /vendor/products",
+    "summary": {
+      "services": "Services",
+      "products": "Produits",
+      "vat": "TVA",
+      "total": "Total"
+    },
+    "proceedToPayment": "Procéder au Paiement",
+    "catalogUnavailable": "Catalogue Indisponible",
+    "whyChooseTitle": "Pourquoi Choisir des Services avec Produits ?",
+    "whyChooseSubtitle": "Des produits professionnels garantissent les meilleurs résultats pour votre service beauté",
+    "benefits": {
+      "professionalProducts": {
+        "title": "Produits Professionnels",
+        "description": "Produits de haute qualité utilisés par les professionnels des salons"
+      },
+      "bestResults": {
+        "title": "Meilleurs Résultats",
+        "description": "Résultats optimaux avec des matériaux de qualité professionnelle"
+      },
+      "convenience": {
+        "title": "Praticité",
+        "description": "Aucun besoin d'acheter ou de préparer quoi que ce soit vous-même"
+      }
+    },
+    "backButton": "Retour aux Options de Service",
+    "mobileTotal": "Total (TVA incluse)",
+    "proceed": "Continuer",
+    "unavailable": "Indisponible",
+    "errors": {
+      "noServices": "Aucun service n'est disponible pour le moment. Veuillez contacter le support ou revenir plus tard.",
+      "noProducts": "Aucun produit n'est disponible pour le moment. Les services peuvent toujours être réservés sans produits.",
+      "loadFailed": "Échec du chargement des services et produits. Veuillez vérifier votre connexion et réessayer. Si le problème persiste, contactez le support."
     }
   }
 }

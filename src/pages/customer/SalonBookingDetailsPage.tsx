@@ -209,7 +209,7 @@ const SalonBookingDetailsPage = () => {
                                             <span>${booking.base_amount ? booking.base_amount.toFixed(2) : (booking.total_amount / 1.16).toFixed(2)}</span>
                                         </div>
                                         <div className="flex justify-between items-center text-sm text-[#d84315] font-medium">
-                                            <span>VAT (16%)</span>
+                                            <span>VAT</span>
                                             <span>${booking.vat_amount ? booking.vat_amount.toFixed(2) : (booking.total_amount - (booking.total_amount / 1.16)).toFixed(2)}</span>
                                         </div>
                                         <div className="flex justify-between items-center font-bold text-base pt-2">

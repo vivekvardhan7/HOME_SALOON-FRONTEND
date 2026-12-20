@@ -509,7 +509,7 @@ const BookingConfirmationPage = () => {
                       <span className="font-medium text-[#4e342e]">${basePrice.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-[#d84315] font-medium">VAT (16%):</span>
+                      <span className="text-[#d84315] font-medium">VAT:</span>
                       <span className="font-medium text-[#d84315]">${vatAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
                     </div>
 

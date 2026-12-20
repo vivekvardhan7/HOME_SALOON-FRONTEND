@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getApiUrl } from '@/config/env';
+import { useTranslation } from 'react-i18next';
 import { useSupabaseAuth } from "@/contexts/SupabaseAuthContext";
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -61,6 +62,7 @@ interface VendorProfile {
 }
 
 const ProfilePage = () => {
+  const { t } = useTranslation();
   const { user } = useSupabaseAuth();
   const [profile, setProfile] = useState<VendorProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -83,11 +85,11 @@ const ProfilePage = () => {
   });
 
   const businessTypes = [
-    { value: 'salon', label: 'Beauty Salon' },
-    { value: 'spa', label: 'Spa & Wellness' },
-    { value: 'beauty_center', label: 'Beauty Center' },
-    { value: 'nail_salon', label: 'Nail Salon' },
-    { value: 'barbershop', label: 'Barbershop' }
+    { value: 'salon', label: t('vendor.profilePage.businessTypes.salon') },
+    { value: 'spa', label: t('vendor.profilePage.businessTypes.spa') },
+    { value: 'beauty_center', label: t('vendor.profilePage.businessTypes.beauty_center') },
+    { value: 'nail_salon', label: t('vendor.profilePage.businessTypes.nail_salon') },
+    { value: 'barbershop', label: t('vendor.profilePage.businessTypes.barbershop') }
   ];
 
   useEffect(() => {
@@ -124,11 +126,11 @@ const ProfilePage = () => {
           numberOfEmployees: 1 // data.numberOfEmployees if available
         });
       } else {
-        toast.error('Could not load profile information');
+        toast.error(t('vendor.profilePage.toastLoadInfoError'));
       }
     } catch (error) {
       console.error('Error fetching profile:', error);
-      toast.error('Failed to load profile');
+      toast.error(t('vendor.profilePage.toastLoadError'));
     } finally {
       setLoading(false);
     }
@@ -150,16 +152,16 @@ const ProfilePage = () => {
       });
 
       if (response.ok) {
-        toast.success('Profile updated successfully!');
+        toast.success(t('vendor.profilePage.toastUpdateSuccess'));
         setIsEditing(false);
         fetchProfile();
       } else {
         const errorData = await response.json();
-        toast.error(errorData.message || 'Failed to update profile');
+        toast.error(errorData.message || t('vendor.profilePage.toastUpdateError'));
       }
     } catch (error) {
       console.error('Error updating profile:', error);
-      toast.error('Failed to update profile');
+      toast.error(t('vendor.profilePage.toastUpdateError'));
     } finally {
       setIsSubmitting(false);
     }
@@ -211,8 +213,8 @@ const ProfilePage = () => {
           <Card className="border-0 bg-white shadow-lg">
             <CardContent className="p-12 text-center">
               <User className="w-16 h-16 text-[#6d4c41]/50 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-[#4e342e] mb-2">Profile Not Found</h3>
-              <p className="text-[#6d4c41]">Unable to load your profile information.</p>
+              <h3 className="text-xl font-semibold text-[#4e342e] mb-2">{t('vendor.profilePage.notFoundTitle')}</h3>
+              <p className="text-[#6d4c41]">{t('vendor.profilePage.notFoundSubtitle')}</p>
             </CardContent>
           </Card>
         </div>
@@ -227,8 +229,8 @@ const ProfilePage = () => {
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
             <div>
-              <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-2">Profile</h1>
-              <p className="text-[#6d4c41]">Manage your salon profile and business information</p>
+              <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-2">{t('vendor.profilePage.title')}</h1>
+              <p className="text-[#6d4c41]">{t('vendor.profilePage.subtitle')}</p>
             </div>
             <div className="flex items-center space-x-3 mt-4 sm:mt-0">
               <Badge className={getStatusColor(profile.status)}>
@@ -237,7 +239,7 @@ const ProfilePage = () => {
               {profile.isVerified && (
                 <Badge className="bg-blue-100 text-blue-800">
                   <CheckCircle className="w-3 h-3 mr-1" />
-                  Verified
+                  {t('vendor.profilePage.verified')}
                 </Badge>
               )}
             </div>
@@ -254,7 +256,7 @@ const ProfilePage = () => {
                 <CardHeader>
                   <CardTitle className="text-[#4e342e] flex items-center">
                     <User className="w-5 h-5 mr-2" />
-                    Profile Overview
+                    {t('vendor.profilePage.profileOverview')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -270,19 +272,19 @@ const ProfilePage = () => {
                     <div className="flex items-center space-x-3">
                       <Star className="w-4 h-4 text-yellow-500" />
                       <span className="text-sm text-[#6d4c41]">
-                        {profile.rating} ({profile.totalReviews} reviews)
+                        {t('vendor.profilePage.ratingReviews', { rating: profile.rating, count: profile.totalReviews })}
                       </span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Award className="w-4 h-4 text-[#6d4c41]" />
                       <span className="text-sm text-[#6d4c41]">
-                        {profile.yearsInBusiness} years in business
+                        {t('vendor.profilePage.yearsInBusiness', { count: profile.yearsInBusiness })}
                       </span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Building className="w-4 h-4 text-[#6d4c41]" />
                       <span className="text-sm text-[#6d4c41]">
-                        {profile.numberOfEmployees} employees
+                        {t('vendor.profilePage.employeesCount', { count: profile.numberOfEmployees })}
                       </span>
                     </div>
                   </div>
@@ -302,7 +304,7 @@ const ProfilePage = () => {
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-[#4e342e] flex items-center">
                       <Building className="w-5 h-5 mr-2" />
-                      Business Information
+                      {t('vendor.profilePage.businessInformation')}
                     </CardTitle>
                     <Button
                       variant="outline"
@@ -311,7 +313,7 @@ const ProfilePage = () => {
                       className="border-[#4e342e] text-[#4e342e] hover:bg-[#4e342e] hover:text-white"
                     >
                       <Edit className="w-4 h-4 mr-2" />
-                      {isEditing ? 'Cancel' : 'Edit'}
+                      {isEditing ? t('vendor.profilePage.cancel') : t('vendor.profilePage.edit')}
                     </Button>
                   </div>
                 </CardHeader>
@@ -320,7 +322,7 @@ const ProfilePage = () => {
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <Label htmlFor="firstName" className="text-[#4e342e] font-medium">First Name</Label>
+                          <Label htmlFor="firstName" className="text-[#4e342e] font-medium">{t('vendor.profilePage.firstName')}</Label>
                           <Input
                             id="firstName"
                             value={formData.firstName}
@@ -330,7 +332,7 @@ const ProfilePage = () => {
                           />
                         </div>
                         <div>
-                          <Label htmlFor="lastName" className="text-[#4e342e] font-medium">Last Name</Label>
+                          <Label htmlFor="lastName" className="text-[#4e342e] font-medium">{t('vendor.profilePage.lastName')}</Label>
                           <Input
                             id="lastName"
                             value={formData.lastName}
@@ -342,7 +344,7 @@ const ProfilePage = () => {
                       </div>
 
                       <div>
-                        <Label htmlFor="shopname" className="text-[#4e342e] font-medium">Shop/Salon Name</Label>
+                        <Label htmlFor="shopname" className="text-[#4e342e] font-medium">{t('vendor.profilePage.shopName')}</Label>
                         <Input
                           id="shopname"
                           value={formData.shopname}
@@ -353,7 +355,7 @@ const ProfilePage = () => {
                       </div>
 
                       <div>
-                        <Label htmlFor="description" className="text-[#4e342e] font-medium">Business Description</Label>
+                        <Label htmlFor="description" className="text-[#4e342e] font-medium">{t('vendor.profilePage.businessDescription')}</Label>
                         <Textarea
                           id="description"
                           value={formData.description}
@@ -366,7 +368,7 @@ const ProfilePage = () => {
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                          <Label htmlFor="businessType" className="text-[#4e342e] font-medium">Business Type</Label>
+                          <Label htmlFor="businessType" className="text-[#4e342e] font-medium">{t('vendor.profilePage.businessType')}</Label>
                           <select
                             id="businessType"
                             value={formData.businessType}
@@ -380,7 +382,7 @@ const ProfilePage = () => {
                           </select>
                         </div>
                         <div>
-                          <Label htmlFor="yearsInBusiness" className="text-[#4e342e] font-medium">Years in Business</Label>
+                          <Label htmlFor="yearsInBusiness" className="text-[#4e342e] font-medium">{t('vendor.profilePage.yearsInBusinessLabel')}</Label>
                           <Input
                             id="yearsInBusiness"
                             type="number"
@@ -392,7 +394,7 @@ const ProfilePage = () => {
                           />
                         </div>
                         <div>
-                          <Label htmlFor="numberOfEmployees" className="text-[#4e342e] font-medium">Number of Employees</Label>
+                          <Label htmlFor="numberOfEmployees" className="text-[#4e342e] font-medium">{t('vendor.profilePage.numberOfEmployees')}</Label>
                           <Input
                             id="numberOfEmployees"
                             type="number"
@@ -412,7 +414,7 @@ const ProfilePage = () => {
                           onClick={() => setIsEditing(false)}
                           className="border-[#4e342e] text-[#4e342e] hover:bg-[#4e342e] hover:text-white"
                         >
-                          Cancel
+                          {t('vendor.profilePage.cancel')}
                         </Button>
                         <Button
                           type="submit"
@@ -422,12 +424,12 @@ const ProfilePage = () => {
                           {isSubmitting ? (
                             <>
                               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                              Saving...
+                              {t('vendor.profilePage.saving')}
                             </>
                           ) : (
                             <>
                               <Save className="w-4 h-4 mr-2" />
-                              Save Changes
+                              {t('vendor.profilePage.saveChanges')}
                             </>
                           )}
                         </Button>
@@ -437,7 +439,7 @@ const ProfilePage = () => {
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                          <h4 className="font-semibold text-[#4e342e] mb-2">Contact Information</h4>
+                          <h4 className="font-semibold text-[#4e342e] mb-2">{t('vendor.profilePage.contactInformation')}</h4>
                           <div className="space-y-2 text-[#6d4c41]">
                             <div className="flex items-center space-x-2">
                               <Mail className="w-4 h-4" />
@@ -451,7 +453,7 @@ const ProfilePage = () => {
                         </div>
 
                         <div>
-                          <h4 className="font-semibold text-[#4e342e] mb-2">Business Details</h4>
+                          <h4 className="font-semibold text-[#4e342e] mb-2">{t('vendor.profilePage.businessDetails')}</h4>
                           <div className="space-y-2 text-[#6d4c41]">
                             <div className="flex items-center space-x-2">
                               <Building className="w-4 h-4" />
@@ -459,30 +461,30 @@ const ProfilePage = () => {
                             </div>
                             <div className="flex items-center space-x-2">
                               <Award className="w-4 h-4" />
-                              <span>{profile.yearsInBusiness} years in business</span>
+                              <span>{t('vendor.profilePage.yearsInBusiness', { count: profile.yearsInBusiness })}</span>
                             </div>
                           </div>
                         </div>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-[#4e342e] mb-2">Address</h4>
+                        <h4 className="font-semibold text-[#4e342e] mb-2">{t('vendor.profilePage.address')}</h4>
                         <div className="flex items-start space-x-2 text-[#6d4c41]">
                           <MapPin className="w-4 h-4 mt-1" />
                           <div>
-                            <p>{profile.address || 'Not provided'}</p>
+                            <p>{profile.address || t('vendor.profilePage.notProvided')}</p>
                             <p>{profile.city || ''}, {profile.state || ''} {profile.zipCode || ''}</p>
                           </div>
                         </div>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-[#4e342e] mb-2">Business Description</h4>
-                        <p className="text-[#6d4c41]">{profile.description || 'No description available'}</p>
+                        <h4 className="font-semibold text-[#4e342e] mb-2">{t('vendor.profilePage.businessDescription')}</h4>
+                        <p className="text-[#6d4c41]">{profile.description || t('vendor.profilePage.noDescriptionAvailable')}</p>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-[#4e342e] mb-2">Services Offered</h4>
+                        <h4 className="font-semibold text-[#4e342e] mb-2">{t('vendor.profilePage.servicesOffered')}</h4>
                         <div className="flex flex-wrap gap-2">
                           {profile.servicesOffered && profile.servicesOffered.length > 0 ? (
                             profile.servicesOffered.map((service, index) => (
@@ -491,7 +493,7 @@ const ProfilePage = () => {
                               </Badge>
                             ))
                           ) : (
-                            <p className="text-sm text-gray-500">No services listed</p>
+                            <p className="text-sm text-gray-500">{t('vendor.profilePage.noServicesListed')}</p>
                           )}
                         </div>
                       </div>

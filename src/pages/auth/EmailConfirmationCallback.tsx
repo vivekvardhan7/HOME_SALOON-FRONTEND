@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { supabaseAuth } from '@/lib/supabaseAuth';
@@ -7,10 +8,11 @@ import { Loader2, CheckCircle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const EmailConfirmationCallback = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<'processing' | 'success' | 'error'>('processing');
-  const [message, setMessage] = useState('Verifying your email...');
+  const [message, setMessage] = useState(() => t('auth.callback.emailConfirmation.verifyingYourEmail'));
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -117,8 +119,8 @@ const EmailConfirmationCallback = () => {
           }
 
           setStatus('success');
-          setMessage('Email confirmed successfully! Redirecting to your dashboard...');
-          toast.success('Email confirmed! Welcome!');
+          setMessage(t('auth.callback.emailConfirmation.successMessage'));
+          toast.success(t('auth.callback.emailConfirmation.successToast'));
           
           // Redirect to appropriate dashboard
           const userRole = userProfile?.role || sessionData.session.user.user_metadata?.role || 'CUSTOMER';
@@ -144,8 +146,8 @@ const EmailConfirmationCallback = () => {
           // No active session - email was confirmed but user needs to sign in
           console.log('✅ Email confirmed but no active session - user should sign in');
           setStatus('success');
-          setMessage('Email confirmed successfully! You can now sign in with your email and password.');
-          toast.success('Email confirmed! You can now sign in.');
+          setMessage(t('auth.callback.emailConfirmation.noSessionSuccessMessage'));
+          toast.success(t('auth.callback.emailConfirmation.noSessionSuccessToast'));
           setTimeout(() => {
             navigate('/login', { replace: true });
           }, 3000);
@@ -153,9 +155,9 @@ const EmailConfirmationCallback = () => {
       } catch (err: any) {
         console.error('❌ Email confirmation error:', err);
         setStatus('error');
-        setError(err.message || 'Failed to confirm email. Please try again.');
-        setMessage('Failed to confirm email');
-        toast.error(err.message || 'Failed to confirm email');
+        setError(err.message || t('auth.callback.emailConfirmation.errorDefault'));
+        setMessage(t('auth.callback.emailConfirmation.errorTitle'));
+        toast.error(err.message || t('auth.callback.emailConfirmation.errorDefault'));
       }
     };
 
@@ -169,7 +171,7 @@ const EmailConfirmationCallback = () => {
           <>
             <Loader2 className="w-16 h-16 animate-spin text-[#4e342e] mx-auto mb-4" />
             <h2 className="text-2xl font-serif font-bold text-[#4e342e] mb-2">
-              Verifying Email
+              {t('auth.callback.emailConfirmation.title')}
             </h2>
             <p className="text-[#6d4c41]">{message}</p>
           </>
@@ -179,14 +181,14 @@ const EmailConfirmationCallback = () => {
           <>
             <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
             <h2 className="text-2xl font-serif font-bold text-[#4e342e] mb-2">
-              Email Confirmed!
+              {t('auth.callback.emailConfirmation.successTitle')}
             </h2>
             <p className="text-[#6d4c41] mb-6">{message}</p>
             <Button
               onClick={() => navigate('/login', { replace: true })}
               className="bg-[#4e342e] hover:bg-[#3b2c26] text-white"
             >
-              Go to Login
+              {t('auth.callback.emailConfirmation.goToLogin')}
             </Button>
           </>
         )}
@@ -195,17 +197,17 @@ const EmailConfirmationCallback = () => {
           <>
             <XCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
             <h2 className="text-2xl font-serif font-bold text-[#4e342e] mb-2">
-              Confirmation Failed
+              {t('auth.callback.emailConfirmation.errorTitle')}
             </h2>
             <p className="text-[#6d4c41] mb-2">{error}</p>
             <p className="text-sm text-[#6d4c41] mb-6">
-              Your email may already be confirmed. Try signing in.
+              {t('auth.callback.emailConfirmation.errorHint')}
             </p>
             <Button
               onClick={() => navigate('/login', { replace: true })}
               className="bg-[#4e342e] hover:bg-[#3b2c26] text-white"
             >
-              Go to Login
+              {t('auth.callback.emailConfirmation.goToLogin')}
             </Button>
           </>
         )}

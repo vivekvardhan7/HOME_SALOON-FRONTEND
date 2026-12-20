@@ -54,23 +54,23 @@ const ServicesPage = () => {
             }
         } catch (error) {
             console.error('Error loading services:', error);
-            toast.error('Failed to load services');
+            toast.error(t('vendor.servicesPage.toastLoadError'));
         } finally {
             setLoading(false);
         }
     };
 
     const handleDeleteService = async (serviceId: string) => {
-        if (!window.confirm('Are you sure you want to delete this service?')) return;
+        if (!window.confirm(t('vendor.servicesPage.confirmDelete'))) return;
 
         try {
             if (!user?.id) return;
             await api.delete(`/vendor/${user.id}/services/${serviceId}`);
-            toast.success('Service deleted');
+            toast.success(t('vendor.servicesPage.toastDeleteSuccess'));
             fetchServices();
         } catch (error) {
             console.error('Error deleting service:', error);
-            toast.error('Failed to delete service');
+            toast.error(t('vendor.servicesPage.toastDeleteError'));
         }
     };
 
@@ -84,7 +84,7 @@ const ServicesPage = () => {
         return (
             <DashboardLayout>
                 <div className="min-h-screen flex items-center justify-center">
-                    <div className="text-[#4e342e]">Loading services...</div>
+                    <div className="text-[#4e342e]">{t('vendor.servicesPage.loading')}</div>
                 </div>
             </DashboardLayout>
         );
@@ -95,15 +95,15 @@ const ServicesPage = () => {
             <div className="container mx-auto py-8 px-4">
                 <div className="flex justify-between items-center mb-8">
                     <div>
-                        <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-2">My Services</h1>
-                        <p className="text-[#6d4c41]">Manage your service offerings</p>
+                        <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-2">{t('vendor.servicesPage.title')}</h1>
+                        <p className="text-[#6d4c41]">{t('vendor.servicesPage.subtitle')}</p>
                     </div>
                     <Button
                         onClick={() => navigate('/vendor/services/add')}
                         className="bg-[#4e342e] hover:bg-[#3b2c26] text-white"
                     >
                         <Plus className="w-4 h-4 mr-2" />
-                        Add New Service
+                        {t('vendor.servicesPage.addNew')}
                     </Button>
                 </div>
 
@@ -125,7 +125,7 @@ const ServicesPage = () => {
                                 <Badge
                                     className={`absolute top-3 right-3 ${service.isActive ? 'bg-green-500' : 'bg-gray-500'}`}
                                 >
-                                    {service.isActive ? 'Active' : 'Inactive'}
+                                    {service.isActive ? t('vendor.servicesPage.statusActive') : t('vendor.servicesPage.statusInactive')}
                                 </Badge>
                             </div>
 
@@ -141,12 +141,12 @@ const ServicesPage = () => {
                                 </div>
 
                                 <p className="text-sm text-gray-500 mb-4 line-clamp-2 min-h-[40px]">
-                                    {service.description || 'No description provided.'}
+                                    {service.description || t('vendor.servicesPage.noDescription')}
                                 </p>
 
                                 <div className="flex items-center gap-2 text-sm text-[#6d4c41] mb-4">
                                     <Clock className="w-4 h-4" />
-                                    <span>{service.duration} mins</span>
+                                    <span>{t('vendor.servicesPage.durationMins', { count: service.duration })}</span>
                                 </div>
 
                                 <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
@@ -157,7 +157,7 @@ const ServicesPage = () => {
                                         className="text-[#4e342e] hover:text-[#3b2c26] hover:bg-[#fdf6f0]"
                                     >
                                         <Edit className="w-4 h-4 mr-1" />
-                                        Edit
+                                        {t('vendor.servicesPage.edit')}
                                     </Button>
                                     <Button
                                         variant="ghost"
@@ -166,7 +166,7 @@ const ServicesPage = () => {
                                         className="text-red-500 hover:text-red-600 hover:bg-red-50"
                                     >
                                         <Trash2 className="w-4 h-4 mr-1" />
-                                        Delete
+                                        {t('vendor.servicesPage.delete')}
                                     </Button>
                                 </div>
                             </CardContent>
@@ -176,14 +176,14 @@ const ServicesPage = () => {
                     {services.length === 0 && (
                         <div className="col-span-full text-center py-12 bg-white rounded-lg border border-dashed border-[#4e342e]">
                             <Scissors className="w-12 h-12 text-[#4e342e] mx-auto mb-4 opacity-50" />
-                            <h3 className="text-lg font-medium text-[#4e342e] mb-2">No services yet</h3>
-                            <p className="text-[#6d4c41] mb-4">Start by adding your first service</p>
+                            <h3 className="text-lg font-medium text-[#4e342e] mb-2">{t('vendor.servicesPage.emptyTitle')}</h3>
+                            <p className="text-[#6d4c41] mb-4">{t('vendor.servicesPage.emptySubtitle')}</p>
                             <Button
                                 onClick={() => navigate('/vendor/services/add')}
                                 variant="outline"
                                 className="border-[#4e342e] text-[#4e342e]"
                             >
-                                Add Service
+                                {t('vendor.servicesPage.emptyAddButton')}
                             </Button>
                         </div>
                     )}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useSupabaseAuth } from '@/contexts/SupabaseAuthContext';
 
 // Pages
@@ -16,13 +17,14 @@ import SearchPage from '@/pages/customer/SearchPage';
 
 function ProtectedRoute({ children, roles }: { children: React.ReactNode; roles?: string[] }) {
   const { user, isLoading } = useSupabaseAuth();
+  const { t } = useTranslation();
   console.log('ProtectedRoute rendering, user:', user, 'loading:', isLoading);
 
   if (isLoading) {
     return <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="text-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-4 border-primary mx-auto mb-4"></div>
-        <p className="text-lg text-foreground">Loading...</p>
+        <p className="text-lg text-foreground">{t('common.loading')}...</p>
       </div>
     </div>;
   }
