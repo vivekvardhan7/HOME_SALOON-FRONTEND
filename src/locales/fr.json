@@ -168,8 +168,8 @@
           "description": "L'esthéticienne arrive à votre domicile ou au salon"
         },
         "step5": {
-          "title": "Payer en Sécurité",
-          "description": "Payez par carte ou mobile money"
+          "title": "Payez à la Fin",
+          "description": "Payez en espèces une fois le service terminé"
         }
       }
     },

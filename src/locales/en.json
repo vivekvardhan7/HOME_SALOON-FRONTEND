@@ -179,8 +179,8 @@
           "description": "Beautician arrives at your home or salon"
         },
         "step5": {
-          "title": "Pay Securely",
-          "description": "Pay via card or mobile money"
+          "title": "Pay on Completion",
+          "description": "Pay in cash when your service is done"
         }
       }
     },
