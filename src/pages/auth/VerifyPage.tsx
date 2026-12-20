@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
@@ -6,10 +7,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, CheckCircle2, XCircle } from 'lucide-react';
 
 const VerifyPage = () => {
+    const { t } = useTranslation();
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
     const [status, setStatus] = useState<'verifying' | 'success' | 'error'>('verifying');
-    const [message, setMessage] = useState('Verifying your email...');
+    const [message, setMessage] = useState(() => t('auth.callback.verify.verifying'));
 
     useEffect(() => {
         const handleVerification = async () => {
@@ -57,20 +59,20 @@ const VerifyPage = () => {
 
                     setStatus('success');
                     setMessage(role === 'VENDOR'
-                        ? 'Email verified! Your application is now pending admin approval.'
-                        : 'Email verified! You can now log in.');
+                        ? t('auth.callback.verify.vendorPendingApproval')
+                        : t('auth.callback.verify.verifiedCanLogin'));
 
                     setTimeout(() => {
                         navigate(role === 'VENDOR' ? '/vendor/pending-approval' : '/login');
                     }, 4000);
                 } else {
                     setStatus('error');
-                    setMessage('Invalid or expired verification link.');
+                    setMessage(t('auth.callback.verify.invalidOrExpiredLink'));
                 }
             } catch (err: any) {
                 console.error('Verification error:', err);
                 setStatus('error');
-                setMessage(err.message || 'An error occurred during verification.');
+                setMessage(err.message || t('auth.callback.verify.genericError'));
             }
         };
 
@@ -82,7 +84,7 @@ const VerifyPage = () => {
             <Card className="w-full max-w-md border-0 shadow-2xl rounded-3xl overflow-hidden">
                 <CardHeader className="bg-gradient-to-r from-[#fdf6f0] to-[#f8e8e0] p-8">
                     <CardTitle className="text-2xl font-serif font-bold text-[#4e342e] text-center">
-                        Email Verification
+                        {t('auth.callback.verify.title')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-8 text-center space-y-6">
@@ -97,7 +99,7 @@ const VerifyPage = () => {
                         <div className="flex flex-col items-center space-y-4">
                             <CheckCircle2 className="w-16 h-16 text-green-500 animate-in zoom-in duration-300" />
                             <p className="text-xl font-semibold text-[#4e342e]">{message}</p>
-                            <p className="text-[#6d4c41]">Redirecting you to login...</p>
+                            <p className="text-[#6d4c41]">{t('auth.callback.verify.redirectingToLogin')}</p>
                         </div>
                     )}
 
@@ -109,7 +111,7 @@ const VerifyPage = () => {
                                 onClick={() => navigate('/login')}
                                 className="mt-4 bg-[#4e342e] text-white px-6 py-2 rounded-lg hover:bg-[#3b2c26] transition-colors"
                             >
-                                Go to Login
+                                {t('auth.callback.verify.goToLogin')}
                             </button>
                         </div>
                     )}

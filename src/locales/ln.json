@@ -268,6 +268,44 @@
       "missingToken": "Jeton ya botali ezali te.",
       "goToLogin": "Kende na connexion",
       "contactSupport": "Kopesa sango na support"
+    },
+    "callback": {
+      "oauth": {
+        "finishingSignIn": "Ezali kosilisa connexion...",
+        "loginSuccessful": "Connexion elongi! Ezali kokende...",
+        "loginSuccessfulToast": "Connexion elongi!",
+        "pleaseWaitLogin": "Zela mwa moke, tozali kosilisa connexion na yo...",
+        "loginFailedTitle": "Connexion Elongi te",
+        "loginFailedToast": "Connexion elongi te: {{error}}",
+        "redirectingToLogin": "Ezali kokende na page ya connexion...",
+        "defaultErrorMessage": "Erreur moko ekoti oyo toyebaki te",
+        "noSessionError": "Session active ezali te. Meka ko connecter lisusu.",
+        "supabaseNotConfiguredError": "Supabase ebongisami te. Bongisa ba variables ya environnement na yo.",
+        "failedToCompleteOAuth": "Kosilisa OAuth elongi te"
+      },
+      "verify": {
+        "title": "Vérification ya Email",
+        "verifying": "Ezali kotala email na yo...",
+        "vendorPendingApproval": "Email esili kotalama! Demande na yo ezali sikoyo kozela approbation ya admin.",
+        "verifiedCanLogin": "Email esili kotalama! Okoki sikoyo ko connecter.",
+        "invalidOrExpiredLink": "Lien ya vérification ezali mabe to esili koleka ntango.",
+        "genericError": "Erreur moko ekoti na ntango ya vérification.",
+        "redirectingToLogin": "Ezali kokende na connexion...",
+        "goToLogin": "Kende na Connexion"
+      },
+      "emailConfirmation": {
+        "title": "Ezali Kotala Email",
+        "verifyingYourEmail": "Ezali kotala email na yo...",
+        "successTitle": "Email Esili Kotalama!",
+        "successMessage": "Email esili kotalama malamu! Ezali kokende na dashboard na yo...",
+        "successToast": "Email esili kotalama! Boyei malamu!",
+        "noSessionSuccessMessage": "Email esili kotalama malamu! Okoki sikoyo ko connecter na email mpe mot de passe na yo.",
+        "noSessionSuccessToast": "Email esili kotalama! Okoki sikoyo ko connecter.",
+        "errorTitle": "Confirmation Elongi te",
+        "errorDefault": "Kotala email elongi te. Meka lisusu.",
+        "errorHint": "Ekoki email na yo esili kotalama. Meka ko connecter.",
+        "goToLogin": "Kende na Connexion"
+      }
     }
   },
   "dashboard": {
@@ -991,6 +1029,10 @@
       "review_applications": "Tala ba demandes",
       "all_vendors": "Vendeurs Nyonso",
       "manage_vendors": "Bongisa vendeurs"
+    },
+    "reports": {
+      "title": "Ba rapporo ezali te",
+      "message": "Ba rapporo ya manager ezali pona sikoyo te."
     }
   },
   "admin": {
@@ -1410,5 +1452,63 @@
       }
     },
     "backButton": "Zonga na ba Option ya Service"
+  },
+  "withProductsPage": {
+    "badge": "NA BA PRODUITS",
+    "heroTitle": "Ba Services na Ba Produits ya Professionnel",
+    "heroSubtitle": "Ba beauticiens na biso bamemaka ba produits mpe bisaleli nyonso ya professionnel mpo na service ya kokoka",
+    "loadingServices": "Ezali kozwa ba services...",
+    "selectServiceTitle": "Pona Service",
+    "selectServiceSubtitle": "Pona service oyo olingi na ndako",
+    "noServicesAvailable": "Ba services ya na ndako ezali te sikoyo. Tuna na admin mpo na kobongisa catalogue.",
+    "serviceLabel": "Service",
+    "professionalService": "Service ya professionnel",
+    "remove": "Longola",
+    "select": "Pona",
+    "catalogUpdating": "Équipe na biso ezali kobongisa catalogue ya na ndako. Zela mwa moke to tuna support mpo na lisungi.",
+    "productsTitle": "Ba Produits oyo Ezali epai ya ba Vendeurs",
+    "showingAllProducts": "Ezali kolakisa ba produits {{count}} nyonso epai ya ba vendeurs nyonso",
+    "filteredByServices": "Esili ko trier na ba catégorie ya services oyo oponi. Fungola mpo na komona ba produits nyonso.",
+    "showAllProducts": "Lakisa ba produits nyonso ({{count}})",
+    "searchProductsPlaceholder": "Luka ba produits...",
+    "generalCategory": "Général",
+    "addButton": "Bakisa",
+    "noProductsFromVendors": "Ba produits ya ba vendeurs ezali nanu te.",
+    "noProductsMatchSearch": "Ba produits ya kokokana na recherche na yo ezali te.",
+    "noProductsForServices": "Ba produits mpo na ba services oyo oponi ezali te. Meka kopona ba services mosusu to fungola \"Lakisa ba produits nyonso\".",
+    "vendorsAddProductsHint": "Ba vendeurs bakoki kobakisa ba produits na tableau de bord na bango na /vendor/products",
+    "summary": {
+      "services": "Ba Services",
+      "products": "Ba Produits",
+      "vat": "TVA",
+      "total": "Total"
+    },
+    "proceedToPayment": "Kokende na Paiement",
+    "catalogUnavailable": "Catalogue Ezali te",
+    "whyChooseTitle": "Mpo Nini Kopona Ba Services na Ba Produits?",
+    "whyChooseSubtitle": "Ba produits ya professionnel epesaka ba résultats ya malamu mpo na service na yo ya kitoko",
+    "benefits": {
+      "professionalProducts": {
+        "title": "Ba Produits ya Professionnel",
+        "description": "Ba produits ya qualité ya likolo oyo ba professionnels ya salon basalelaka"
+      },
+      "bestResults": {
+        "title": "Ba Résultats ya Malamu",
+        "description": "Ba résultats ya malamu na ba matériaux ya qualité ya professionnel"
+      },
+      "convenience": {
+        "title": "Bopete",
+        "description": "Esengeli te kosomba to komibongisa eloko"
+      }
+    },
+    "backButton": "Zonga na ba Option ya Service",
+    "mobileTotal": "Total (TVA ekoti)",
+    "proceed": "Kokende Liboso",
+    "unavailable": "Ezali te",
+    "errors": {
+      "noServices": "Ba services ezali te sikoyo. Tuna support to zela mwa moke.",
+      "noProducts": "Ba produits ezali te sikoyo. Okoki kaka ko réserver services kozanga ba produits.",
+      "loadFailed": "Kozwa ba services mpe ba produits elongi te. Tala connexion na yo mpe meka lisusu. Soki likambo ezali kaka, tuna support."
+    }
   }
 }

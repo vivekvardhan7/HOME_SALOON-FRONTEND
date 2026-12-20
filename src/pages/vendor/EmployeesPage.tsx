@@ -65,12 +65,12 @@ const EmployeesPage = () => {
   });
 
   const roles = [
-    { value: 'stylist', label: 'Hair Stylist' },
-    { value: 'colorist', label: 'Color Specialist' },
-    { value: 'technician', label: 'Beauty Technician' },
-    { value: 'aesthetician', label: 'Aesthetician' },
-    { value: 'nail_specialist', label: 'Nail Specialist' },
-    { value: 'manager', label: 'Salon Manager' }
+    { value: 'stylist', label: t('vendor.employeesPage.roles.stylist') },
+    { value: 'colorist', label: t('vendor.employeesPage.roles.colorist') },
+    { value: 'technician', label: t('vendor.employeesPage.roles.technician') },
+    { value: 'aesthetician', label: t('vendor.employeesPage.roles.aesthetician') },
+    { value: 'nail_specialist', label: t('vendor.employeesPage.roles.nail_specialist') },
+    { value: 'manager', label: t('vendor.employeesPage.roles.manager') }
   ];
 
   useEffect(() => {
@@ -97,7 +97,7 @@ const EmployeesPage = () => {
       }
     } catch (error) {
       console.error('Error loading employees:', error);
-      toast.error('Failed to load employees');
+      toast.error(t('vendor.employeesPage.toastLoadError'));
       setEmployees([]);
     } finally {
       setLoading(false);
@@ -140,12 +140,12 @@ const EmployeesPage = () => {
 
   const handleSaveEmployee = async () => {
     if (!form.name || !form.role || !form.email || !form.phone) {
-      toast.error('Please fill in all required fields');
+      toast.error(t('vendor.employeesPage.toastRequiredFields'));
       return;
     }
 
     if (!user?.id) {
-      toast.error('User not authenticated');
+      toast.error(t('vendor.employeesPage.toastNotAuthenticated'));
       return;
     }
 
@@ -162,11 +162,11 @@ const EmployeesPage = () => {
       if (editingEmployee) {
         // Update existing employee
         await api.put(`/vendor/${user.id}/employees/${editingEmployee.id}`, employeeData);
-        toast.success('Employee updated successfully');
+        toast.success(t('vendor.employeesPage.toastUpdateSuccess'));
       } else {
         // Add new employee
         await api.post(`/vendor/${user.id}/employees`, employeeData);
-        toast.success('Employee added successfully');
+        toast.success(t('vendor.employeesPage.toastAddSuccess'));
       }
 
       setIsDialogOpen(false);
@@ -175,28 +175,28 @@ const EmployeesPage = () => {
       fetchEmployees();
     } catch (error) {
       console.error('Error saving employee:', error);
-      toast.error('Failed to save employee');
+      toast.error(t('vendor.employeesPage.toastSaveError'));
     }
   };
 
   const handleDeleteEmployee = async (employeeId: string) => {
-    if (!window.confirm('Are you sure you want to delete this employee?')) {
+    if (!window.confirm(t('vendor.employeesPage.confirmDelete'))) {
       return;
     }
 
     if (!user?.id) {
-      toast.error('User not authenticated');
+      toast.error(t('vendor.employeesPage.toastNotAuthenticated'));
       return;
     }
 
     try {
       await api.delete(`/vendor/${user.id}/employees/${employeeId}`);
-      toast.success('Employee deleted successfully');
+      toast.success(t('vendor.employeesPage.toastDeleteSuccess'));
       // Refresh the employee list
       fetchEmployees();
     } catch (error) {
       console.error('Error deleting employee:', error);
-      toast.error('Failed to delete employee');
+      toast.error(t('vendor.employeesPage.toastDeleteError'));
     }
   };
 
@@ -210,7 +210,7 @@ const EmployeesPage = () => {
       <DashboardLayout>
         <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="text-center">
-            <div className="text-[#4e342e] text-xl">Loading employees...</div>
+            <div className="text-[#4e342e] text-xl">{t('vendor.employeesPage.loading')}</div>
           </div>
         </div>
       </DashboardLayout>
@@ -224,10 +224,10 @@ const EmployeesPage = () => {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-2">
-                Employees
+                {t('vendor.employeesPage.title')}
               </h1>
               <p className="text-lg text-[#6d4c41]">
-                Manage your salon employees and staff
+                {t('vendor.employeesPage.subtitle')}
               </p>
             </div>
             <Button
@@ -235,7 +235,7 @@ const EmployeesPage = () => {
               onClick={handleAddEmployee}
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add Employee
+              {t('vendor.employeesPage.addEmployee')}
             </Button>
           </div>
         </div>
@@ -300,7 +300,7 @@ const EmployeesPage = () => {
                     </div>
                     <div className="flex items-center gap-1 text-[#6d4c41]">
                       <Clock className="w-4 h-4" />
-                      <span className="text-sm">{employee.experience} years</span>
+                      <span className="text-sm">{t('vendor.employeesPage.yearsExperience', { count: employee.experience })}</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between">
@@ -314,7 +314,7 @@ const EmployeesPage = () => {
                       {employee.status}
                     </Badge>
                     <span className="text-xs text-[#6d4c41]">
-                      {employee.totalBookings} bookings
+                      {t('vendor.employeesPage.bookingsCount', { count: employee.totalBookings })}
                     </span>
                   </div>
                 </div>
@@ -326,14 +326,14 @@ const EmployeesPage = () => {
         {employees.length === 0 && (
           <div className="text-center py-12">
             <Users className="w-16 h-16 text-[#6d4c41] mx-auto mb-4" />
-            <p className="text-xl font-semibold text-[#4e342e] mb-2">No employees yet</p>
-            <p className="text-[#6d4c41] mb-4">Add your first employee to start managing your team</p>
+            <p className="text-xl font-semibold text-[#4e342e] mb-2">{t('vendor.employeesPage.emptyTitle')}</p>
+            <p className="text-[#6d4c41] mb-4">{t('vendor.employeesPage.emptySubtitle')}</p>
             <Button
               className="bg-[#4e342e] hover:bg-[#3b2c26] text-white"
               onClick={handleAddEmployee}
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add Your First Employee
+              {t('vendor.employeesPage.addFirstEmployee')}
             </Button>
           </div>
         )}
@@ -343,31 +343,31 @@ const EmployeesPage = () => {
           <DialogContent className="max-w-md">
             <DialogHeader>
               <DialogTitle className="text-xl font-serif text-[#4e342e]">
-                {editingEmployee ? 'Edit Employee' : 'Add New Employee'}
+                {editingEmployee ? t('vendor.employeesPage.dialogEditTitle') : t('vendor.employeesPage.dialogAddTitle')}
               </DialogTitle>
             </DialogHeader>
 
             <div className="space-y-4">
               <div>
                 <Label htmlFor="name" className="text-[#4e342e] font-medium">
-                  Name *
+                  {t('vendor.employeesPage.name')}
                 </Label>
                 <Input
                   id="name"
                   value={form.name}
                   onChange={(e) => handleInputChange('name', e.target.value)}
-                  placeholder="Enter employee name"
+                  placeholder={t('vendor.employeesPage.namePlaceholder')}
                   className="border-[#4e342e] text-[#4e342e] mt-2"
                 />
               </div>
 
               <div>
                 <Label htmlFor="role" className="text-[#4e342e] font-medium">
-                  Role *
+                  {t('vendor.employeesPage.role')}
                 </Label>
                 <Select value={form.role} onValueChange={(value) => handleInputChange('role', value)}>
                   <SelectTrigger className="border-[#4e342e] text-[#4e342e] mt-2">
-                    <SelectValue placeholder="Select role" />
+                    <SelectValue placeholder={t('vendor.employeesPage.rolePlaceholder')} />
                   </SelectTrigger>
                   <SelectContent>
                     {roles.map((role) => (
@@ -382,27 +382,27 @@ const EmployeesPage = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="email" className="text-[#4e342e] font-medium">
-                    Email *
+                    {t('vendor.employeesPage.email')}
                   </Label>
                   <Input
                     id="email"
                     type="email"
                     value={form.email}
                     onChange={(e) => handleInputChange('email', e.target.value)}
-                    placeholder="email@example.com"
+                    placeholder={t('vendor.employeesPage.emailPlaceholder')}
                     className="border-[#4e342e] text-[#4e342e] mt-2"
                   />
                 </div>
 
                 <div>
                   <Label htmlFor="phone" className="text-[#4e342e] font-medium">
-                    Phone *
+                    {t('vendor.employeesPage.phone')}
                   </Label>
                   <Input
                     id="phone"
                     value={form.phone}
                     onChange={(e) => handleInputChange('phone', e.target.value)}
-                    placeholder="+1 (555) 000-0000"
+                    placeholder={t('vendor.employeesPage.phonePlaceholder')}
                     className="border-[#4e342e] text-[#4e342e] mt-2"
                   />
                 </div>
@@ -410,7 +410,7 @@ const EmployeesPage = () => {
 
               <div>
                 <Label htmlFor="experience" className="text-[#4e342e] font-medium">
-                  Experience (years)
+                  {t('vendor.employeesPage.experience')}
                 </Label>
                 <Input
                   id="experience"
@@ -424,13 +424,13 @@ const EmployeesPage = () => {
 
               <div>
                 <Label htmlFor="specialization" className="text-[#4e342e] font-medium">
-                  Specialization
+                  {t('vendor.employeesPage.specialization')}
                 </Label>
                 <Input
                   id="specialization"
                   value={form.specialization}
                   onChange={(e) => handleInputChange('specialization', e.target.value)}
-                  placeholder="e.g., Hair Color & Styling"
+                  placeholder={t('vendor.employeesPage.specializationPlaceholder')}
                   className="border-[#4e342e] text-[#4e342e] mt-2"
                 />
               </div>
@@ -441,13 +441,13 @@ const EmployeesPage = () => {
                   onClick={() => setIsDialogOpen(false)}
                   className="border-[#4e342e] text-[#4e342e] hover:bg-[#4e342e] hover:text-white"
                 >
-                  Cancel
+                  {t('vendor.employeesPage.cancel')}
                 </Button>
                 <Button
                   onClick={handleSaveEmployee}
                   className="bg-[#4e342e] hover:bg-[#3b2c26] text-white"
                 >
-                  {editingEmployee ? 'Update Employee' : 'Add Employee'}
+                  {editingEmployee ? t('vendor.employeesPage.updateEmployee') : t('vendor.employeesPage.addEmployee')}
                 </Button>
               </div>
             </div>

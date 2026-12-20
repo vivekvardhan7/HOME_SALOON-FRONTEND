@@ -77,12 +77,12 @@ const ProductsPage = () => {
   });
 
   const categories = [
-    { value: 'hair_care', label: 'Hair Care Products' },
-    { value: 'skincare', label: 'Skincare Products' },
-    { value: 'nail_care', label: 'Nail Care Products' },
-    { value: 'makeup', label: 'Makeup Products' },
-    { value: 'tools', label: 'Professional Tools' },
-    { value: 'accessories', label: 'Accessories' }
+    { value: 'hair_care', label: t('vendor.productsPage.categories.hair_care') },
+    { value: 'skincare', label: t('vendor.productsPage.categories.skincare') },
+    { value: 'nail_care', label: t('vendor.productsPage.categories.nail_care') },
+    { value: 'makeup', label: t('vendor.productsPage.categories.makeup') },
+    { value: 'tools', label: t('vendor.productsPage.categories.tools') },
+    { value: 'accessories', label: t('vendor.productsPage.categories.accessories') }
   ];
 
   useEffect(() => {
@@ -106,7 +106,7 @@ const ProductsPage = () => {
       }
     } catch (error) {
       console.error('Error loading products:', error);
-      toast.error('Failed to load products');
+      toast.error(t('vendor.productsPage.toastLoadError'));
     } finally {
       setLoading(false);
     }
@@ -155,13 +155,13 @@ const ProductsPage = () => {
     const file = e.target.files?.[0];
     if (file) {
       if (file.size > 10 * 1024 * 1024) { // 10MB limit
-        toast.error('Image size must be less than 10MB');
+        toast.error(t('vendor.productsPage.toastImageTooLarge'));
         return;
       }
 
       const allowedTypes = ['image/png', 'image/jpeg', 'image/webp'];
       if (!allowedTypes.includes(file.type)) {
-        toast.error('Only PNG, JPEG, and WebP images are allowed');
+        toast.error(t('vendor.productsPage.toastImageInvalidType'));
         return;
       }
 
@@ -176,12 +176,12 @@ const ProductsPage = () => {
   const handleSaveProduct = async () => {
     try {
       if (!form.name || !form.category || !form.price || !form.stock) {
-        toast.error('Please fill in all required fields');
+        toast.error(t('vendor.productsPage.toastRequiredFields'));
         return;
       }
 
       if (!user?.id) {
-        toast.error('User not authenticated');
+        toast.error(t('vendor.productsPage.toastNotAuthenticated'));
         return;
       }
 
@@ -215,7 +215,7 @@ const ProductsPage = () => {
           description: form.description,
           isActive: editingProduct.isActive
         });
-        toast.success('Product updated successfully');
+        toast.success(t('vendor.productsPage.toastUpdateSuccess'));
       } else {
         // Add new product via Backend API
         // 1. Prepare FormData with Keys matching Backend Schema EXACTLY
@@ -234,7 +234,7 @@ const ProductsPage = () => {
         console.log('📤 Sending Product Data:', Object.fromEntries(formData));
 
         await api.post(`/vendor/${user.id}/products`, formData, config);
-        toast.success('Product added successfully');
+        toast.success(t('vendor.productsPage.toastAddSuccess'));
       }
 
       setIsDialogOpen(false);
@@ -247,7 +247,7 @@ const ProductsPage = () => {
         console.error('Server Error Data:', error.response.data);
         console.error('Server Error Status:', error.response.status);
 
-        let errorMessage = 'Server Error';
+        let errorMessage = t('vendor.productsPage.toastServerError');
         if (typeof error.response.data === 'string') {
           errorMessage = error.response.data; // Capture HTML/text response
         } else if (error.response.data?.message) {
@@ -259,9 +259,9 @@ const ProductsPage = () => {
         // Truncate if too long (e.g. HTML dump)
         if (errorMessage.length > 200) errorMessage = errorMessage.substring(0, 200) + '...';
 
-        toast.error(`Failed to save product: ${errorMessage}`);
+        toast.error(t('vendor.productsPage.toastSaveErrorWithReason', { reason: errorMessage }));
       } else {
-        toast.error('Failed to save product. Network error?');
+        toast.error(t('vendor.productsPage.toastSaveNetworkError'));
       }
     }
 
@@ -269,40 +269,40 @@ const ProductsPage = () => {
   };
 
   const handleDeleteProduct = async (productId: string) => {
-    if (!window.confirm('Are you sure you want to delete this product?')) {
+    if (!window.confirm(t('vendor.productsPage.confirmDelete'))) {
       return;
     }
 
     if (!user?.id) {
-      toast.error('User not authenticated');
+      toast.error(t('vendor.productsPage.toastNotAuthenticated'));
       return;
     }
 
     try {
       await api.delete(`/vendor/${user.id}/products/${productId}`);
-      toast.success('Product deleted successfully');
+      toast.success(t('vendor.productsPage.toastDeleteSuccess'));
       // Refresh the product list
       fetchProducts();
     } catch (error) {
       console.error('Error deleting product:', error);
-      toast.error('Failed to delete product');
+      toast.error(t('vendor.productsPage.toastDeleteError'));
     }
   };
 
   const handleToggleProduct = async (productId: string) => {
     if (!user?.id) {
-      toast.error('User not authenticated');
+      toast.error(t('vendor.productsPage.toastNotAuthenticated'));
       return;
     }
 
     try {
       await api.patch(`/vendor/${user.id}/products/${productId}/toggle`);
-      toast.success('Product status updated');
+      toast.success(t('vendor.productsPage.toastStatusUpdated'));
       // Refresh the product list
       fetchProducts();
     } catch (error) {
       console.error('Error toggling product status:', error);
-      toast.error('Failed to update product status');
+      toast.error(t('vendor.productsPage.toastStatusUpdateError'));
     }
   };
 
@@ -316,7 +316,7 @@ const ProductsPage = () => {
       <DashboardLayout>
         <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="text-center">
-            <div className="text-[#4e342e] text-xl">Loading products...</div>
+            <div className="text-[#4e342e] text-xl">{t('vendor.productsPage.loading')}</div>
           </div>
         </div>
       </DashboardLayout>
@@ -330,10 +330,10 @@ const ProductsPage = () => {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-2">
-                Products
+                {t('vendor.productsPage.title')}
               </h1>
               <p className="text-lg text-[#6d4c41]">
-                Manage your salon products and inventory
+                {t('vendor.productsPage.subtitle')}
               </p>
             </div>
             <Button
@@ -341,7 +341,7 @@ const ProductsPage = () => {
               onClick={handleAddProduct}
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add Product
+              {t('vendor.productsPage.addProduct')}
             </Button>
           </div>
         </div>
@@ -366,7 +366,7 @@ const ProductsPage = () => {
                     </div>
                     <div>
                       <CardTitle className="text-lg font-serif text-[#4e342e]">
-                        {product.name || product.product_name || 'Unnamed Product'}
+                        {product.name || product.product_name || t('vendor.productsPage.unnamedProduct')}
                       </CardTitle>
                       <Badge variant="secondary" className="bg-[#fdf6f0] text-[#4e342e] text-xs mt-1">
                         {getCategoryLabel(product.category || product.category_id || '')}
@@ -412,7 +412,7 @@ const ProductsPage = () => {
                     </div>
                     <div className="flex items-center gap-1 text-[#6d4c41]">
                       <ShoppingCart className="w-4 h-4" />
-                      <span className="text-sm">{product.stock} in stock</span>
+                      <span className="text-sm">{t('vendor.productsPage.inStock', { count: product.stock })}</span>
                     </div>
                   </div>
 
@@ -422,7 +422,7 @@ const ProductsPage = () => {
                       <span className="text-[#6d4c41] text-sm font-medium">{product.rating}</span>
                     </div>
                     <span className="text-xs text-[#6d4c41]">
-                      {product.totalSales} sales
+                      {t('vendor.productsPage.salesCount', { count: product.totalSales })}
                     </span>
                   </div>
 
@@ -434,10 +434,10 @@ const ProductsPage = () => {
                         : "bg-gray-100 text-gray-800"
                       }
                     >
-                      {product.isActive ? 'Active' : 'Inactive'}
+                      {product.isActive ? t('vendor.productsPage.statusActive') : t('vendor.productsPage.statusInactive')}
                     </Badge>
                     <span className="text-xs text-[#6d4c41] font-mono">
-                      SKU: {product.sku}
+                      {t('vendor.productsPage.skuLabel', { sku: product.sku })}
                     </span>
                   </div>
                 </div>
@@ -449,14 +449,14 @@ const ProductsPage = () => {
         {products.length === 0 && (
           <div className="text-center py-12">
             <Package className="w-16 h-16 text-[#6d4c41] mx-auto mb-4" />
-            <p className="text-xl font-semibold text-[#4e342e] mb-2">No products yet</p>
-            <p className="text-[#6d4c41] mb-4">Add your first product to start managing your inventory</p>
+            <p className="text-xl font-semibold text-[#4e342e] mb-2">{t('vendor.productsPage.emptyTitle')}</p>
+            <p className="text-[#6d4c41] mb-4">{t('vendor.productsPage.emptySubtitle')}</p>
             <Button
               className="bg-[#4e342e] hover:bg-[#3b2c26] text-white"
               onClick={handleAddProduct}
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add Your First Product
+              {t('vendor.productsPage.addFirstProduct')}
             </Button>
           </div>
         )}
@@ -466,36 +466,36 @@ const ProductsPage = () => {
           <DialogContent className="max-w-md">
             <DialogHeader>
               <DialogTitle className="text-xl font-serif text-[#4e342e]">
-                {editingProduct ? 'Edit Product' : 'Add New Product'}
+                {editingProduct ? t('vendor.productsPage.dialogEditTitle') : t('vendor.productsPage.dialogAddTitle')}
               </DialogTitle>
               <DialogDescription className="text-[#6d4c41]">
                 {editingProduct
-                  ? 'Update the details of your product below.'
-                  : 'Fill in the details to add a new product to your inventory.'}
+                  ? t('vendor.productsPage.dialogEditDescription')
+                  : t('vendor.productsPage.dialogAddDescription')}
               </DialogDescription>
             </DialogHeader>
 
             <div className="space-y-4">
               <div>
                 <Label htmlFor="name" className="text-[#4e342e] font-medium">
-                  Product Name *
+                  {t('vendor.productsPage.productName')}
                 </Label>
                 <Input
                   id="name"
                   value={form.name}
                   onChange={(e) => handleInputChange('name', e.target.value)}
-                  placeholder="Enter product name"
+                  placeholder={t('vendor.productsPage.productNamePlaceholder')}
                   className="border-[#4e342e] text-[#4e342e] mt-2"
                 />
               </div>
 
               <div>
                 <Label htmlFor="category" className="text-[#4e342e] font-medium">
-                  Category *
+                  {t('vendor.productsPage.category')}
                 </Label>
                 <Select value={form.category} onValueChange={(value) => handleInputChange('category', value)}>
                   <SelectTrigger className="border-[#4e342e] text-[#4e342e] mt-2">
-                    <SelectValue placeholder="Select category" />
+                    <SelectValue placeholder={t('vendor.productsPage.categoryPlaceholder')} />
                   </SelectTrigger>
                   <SelectContent>
                     {categories.map((category) => (
@@ -510,7 +510,7 @@ const ProductsPage = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="price" className="text-[#4e342e] font-medium">
-                    Base Price ($) *
+                    {t('vendor.productsPage.basePrice')}
                   </Label>
                   <Input
                     id="price"
@@ -522,14 +522,14 @@ const ProductsPage = () => {
                   />
                   {form.price && (
                     <div className="text-xs text-purple-600 font-medium bg-purple-50 px-2 py-1 rounded inline-block mt-1">
-                      Price incl. 16% VAT: ${(Number(form.price) * 1.16).toFixed(2)}
+                      {t('vendor.productsPage.priceVatNote', { amount: (Number(form.price) * 1.16).toFixed(2) })}
                     </div>
                   )}
                 </div>
 
                 <div>
                   <Label htmlFor="stock" className="text-[#4e342e] font-medium">
-                    Stock Quantity *
+                    {t('vendor.productsPage.stockQuantity')}
                   </Label>
                   <Input
                     id="stock"
@@ -544,26 +544,26 @@ const ProductsPage = () => {
 
               <div>
                 <Label htmlFor="sku" className="text-[#4e342e] font-medium">
-                  SKU Code
+                  {t('vendor.productsPage.skuCode')}
                 </Label>
                 <Input
                   id="sku"
                   value={form.sku}
                   onChange={(e) => handleInputChange('sku', e.target.value)}
-                  placeholder="Product SKU"
+                  placeholder={t('vendor.productsPage.skuPlaceholder')}
                   className="border-[#4e342e] text-[#4e342e] mt-2"
                 />
               </div>
 
               <div>
                 <Label htmlFor="description" className="text-[#4e342e] font-medium">
-                  Description
+                  {t('vendor.productsPage.description')}
                 </Label>
                 <Textarea
                   id="description"
                   value={form.description}
                   onChange={(e) => handleInputChange('description', e.target.value)}
-                  placeholder="Product description..."
+                  placeholder={t('vendor.productsPage.descriptionPlaceholder')}
                   className="border-[#4e342e] text-[#4e342e] mt-2"
                   rows={3}
                 />
@@ -571,7 +571,7 @@ const ProductsPage = () => {
 
               <div>
                 <Label htmlFor="image" className="text-[#4e342e] font-medium">
-                  Product Image
+                  {t('vendor.productsPage.productImage')}
                 </Label>
                 <div className="mt-2 flex items-center gap-4">
                   {form.imagePreview ? (
@@ -604,7 +604,7 @@ const ProductsPage = () => {
                       className="border-[#4e342e] text-[#4e342e] file:text-[#4e342e]"
                     />
                     <p className="text-xs text-[#6d4c41] mt-1">
-                      Max 10MB. PNG, JPEG, WebP only.
+                      {t('vendor.productsPage.imageHint')}
                     </p>
                   </div>
                 </div>
@@ -616,13 +616,13 @@ const ProductsPage = () => {
                   onClick={() => setIsDialogOpen(false)}
                   className="border-[#4e342e] text-[#4e342e] hover:bg-[#4e342e] hover:text-white"
                 >
-                  Cancel
+                  {t('vendor.productsPage.cancel')}
                 </Button>
                 <Button
                   onClick={handleSaveProduct}
                   className="bg-[#4e342e] hover:bg-[#3b2c26] text-white"
                 >
-                  {editingProduct ? 'Update Product' : 'Add Product'}
+                  {editingProduct ? t('vendor.productsPage.updateProduct') : t('vendor.productsPage.addProduct')}
                 </Button>
               </div>
             </div>

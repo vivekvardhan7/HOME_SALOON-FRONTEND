@@ -268,6 +268,44 @@
       "missingToken": "Le jeton de vérification est manquant.",
       "goToLogin": "Aller à la connexion",
       "contactSupport": "Contacter le support"
+    },
+    "callback": {
+      "oauth": {
+        "finishingSignIn": "Finalisation de la connexion...",
+        "loginSuccessful": "Connexion réussie ! Redirection...",
+        "loginSuccessfulToast": "Connexion réussie !",
+        "pleaseWaitLogin": "Veuillez patienter pendant que nous finalisons votre connexion...",
+        "loginFailedTitle": "Échec de la Connexion",
+        "loginFailedToast": "Échec de la connexion : {{error}}",
+        "redirectingToLogin": "Redirection vers la page de connexion...",
+        "defaultErrorMessage": "Une erreur inattendue s'est produite",
+        "noSessionError": "Aucune session active trouvée. Veuillez réessayer de vous connecter.",
+        "supabaseNotConfiguredError": "Supabase n'est pas configuré. Veuillez configurer vos variables d'environnement.",
+        "failedToCompleteOAuth": "Échec de la finalisation de l'authentification OAuth"
+      },
+      "verify": {
+        "title": "Vérification de l'E-mail",
+        "verifying": "Vérification de votre e-mail...",
+        "vendorPendingApproval": "E-mail vérifié ! Votre candidature est maintenant en attente d'approbation par l'administrateur.",
+        "verifiedCanLogin": "E-mail vérifié ! Vous pouvez maintenant vous connecter.",
+        "invalidOrExpiredLink": "Lien de vérification invalide ou expiré.",
+        "genericError": "Une erreur s'est produite lors de la vérification.",
+        "redirectingToLogin": "Redirection vers la connexion...",
+        "goToLogin": "Aller à la Connexion"
+      },
+      "emailConfirmation": {
+        "title": "Vérification de l'E-mail",
+        "verifyingYourEmail": "Vérification de votre e-mail...",
+        "successTitle": "E-mail Confirmé !",
+        "successMessage": "E-mail confirmé avec succès ! Redirection vers votre tableau de bord...",
+        "successToast": "E-mail confirmé ! Bienvenue !",
+        "noSessionSuccessMessage": "E-mail confirmé avec succès ! Vous pouvez maintenant vous connecter avec votre e-mail et mot de passe.",
+        "noSessionSuccessToast": "E-mail confirmé ! Vous pouvez maintenant vous connecter.",
+        "errorTitle": "Échec de la Confirmation",
+        "errorDefault": "Échec de la confirmation de l'e-mail. Veuillez réessayer.",
+        "errorHint": "Votre e-mail est peut-être déjà confirmé. Essayez de vous connecter.",
+        "goToLogin": "Aller à la Connexion"
+      }
     }
   },
   "dashboard": {
@@ -991,6 +1029,10 @@
       "emptyTitle": "Aucune demande en attente",
       "emptyFiltered": "Aucun prestataire ne correspond à vos critères de recherche.",
       "emptyDefault": "Toutes les demandes de prestataires ont été examinées."
+    },
+    "reports": {
+      "title": "Rapports indisponibles",
+      "message": "Les rapports du gestionnaire ont été désactivés pour le moment."
     }
   },
   "admin": {
@@ -1410,5 +1452,63 @@
       }
     },
     "backButton": "Retour aux Options de Service"
+  },
+  "withProductsPage": {
+    "badge": "AVEC PRODUITS",
+    "heroTitle": "Services avec Produits Professionnels",
+    "heroSubtitle": "Nos esthéticiennes apportent tous les produits et outils professionnels nécessaires pour une expérience de service complète",
+    "loadingServices": "Chargement des services...",
+    "selectServiceTitle": "Sélectionner un Service",
+    "selectServiceSubtitle": "Choisissez le service que vous souhaitez à domicile",
+    "noServicesAvailable": "Aucun service à domicile n'est disponible pour le moment. Veuillez contacter un administrateur pour configurer le catalogue.",
+    "serviceLabel": "Service",
+    "professionalService": "Service professionnel",
+    "remove": "Retirer",
+    "select": "Sélectionner",
+    "catalogUpdating": "Notre équipe met à jour le catalogue à domicile. Veuillez revenir plus tard ou contacter le support pour obtenir de l'aide.",
+    "productsTitle": "Produits Disponibles chez les Vendeurs",
+    "showingAllProducts": "Affichage de {{count}} produits de tous les vendeurs",
+    "filteredByServices": "Filtré par catégories de services sélectionnées. Activez pour voir tous les produits.",
+    "showAllProducts": "Afficher tous les produits ({{count}})",
+    "searchProductsPlaceholder": "Rechercher des produits...",
+    "generalCategory": "Général",
+    "addButton": "Ajouter",
+    "noProductsFromVendors": "Aucun produit disponible chez les vendeurs pour le moment.",
+    "noProductsMatchSearch": "Aucun produit ne correspond à votre recherche.",
+    "noProductsForServices": "Aucun produit trouvé pour les services sélectionnés. Essayez de sélectionner d'autres services ou activez « Afficher tous les produits ».",
+    "vendorsAddProductsHint": "Les vendeurs peuvent ajouter des produits via leur tableau de bord sur /vendor/products",
+    "summary": {
+      "services": "Services",
+      "products": "Produits",
+      "vat": "TVA",
+      "total": "Total"
+    },
+    "proceedToPayment": "Procéder au Paiement",
+    "catalogUnavailable": "Catalogue Indisponible",
+    "whyChooseTitle": "Pourquoi Choisir des Services avec Produits ?",
+    "whyChooseSubtitle": "Des produits professionnels garantissent les meilleurs résultats pour votre service beauté",
+    "benefits": {
+      "professionalProducts": {
+        "title": "Produits Professionnels",
+        "description": "Produits de haute qualité utilisés par les professionnels des salons"
+      },
+      "bestResults": {
+        "title": "Meilleurs Résultats",
+        "description": "Résultats optimaux avec des matériaux de qualité professionnelle"
+      },
+      "convenience": {
+        "title": "Praticité",
+        "description": "Aucun besoin d'acheter ou de préparer quoi que ce soit vous-même"
+      }
+    },
+    "backButton": "Retour aux Options de Service",
+    "mobileTotal": "Total (TVA incluse)",
+    "proceed": "Continuer",
+    "unavailable": "Indisponible",
+    "errors": {
+      "noServices": "Aucun service n'est disponible pour le moment. Veuillez contacter le support ou revenir plus tard.",
+      "noProducts": "Aucun produit n'est disponible pour le moment. Les services peuvent toujours être réservés sans produits.",
+      "loadFailed": "Échec du chargement des services et produits. Veuillez vérifier votre connexion et réessayer. Si le problème persiste, contactez le support."
+    }
   }
 }

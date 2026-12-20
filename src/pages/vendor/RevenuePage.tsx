@@ -76,7 +76,7 @@ const RevenuePage = () => {
       setServiceRevenue(serviceRevenueData);
     } catch (error) {
       console.error('Error loading revenue data:', error);
-      toast.error('Failed to load revenue data');
+      toast.error(t('vendor.revenuePage.toastLoadError'));
     } finally {
       setLoading(false);
     }
@@ -133,7 +133,7 @@ Generated on: ${new Date().toLocaleDateString()}
     document.body.removeChild(a);
     window.URL.revokeObjectURL(url);
 
-    toast.success('Revenue report downloaded successfully!');
+    toast.success(t('vendor.revenuePage.toastExportSuccess'));
   };
 
   if (loading) {
@@ -141,7 +141,7 @@ Generated on: ${new Date().toLocaleDateString()}
       <DashboardLayout>
         <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="text-center">
-            <div className="text-[#4e342e] text-xl">Loading revenue data...</div>
+            <div className="text-[#4e342e] text-xl">{t('vendor.revenuePage.loading')}</div>
           </div>
         </div>
       </DashboardLayout>
@@ -153,7 +153,7 @@ Generated on: ${new Date().toLocaleDateString()}
       <DashboardLayout>
         <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="text-center">
-            <div className="text-[#4e342e] text-xl">No revenue data available</div>
+            <div className="text-[#4e342e] text-xl">{t('vendor.revenuePage.noData')}</div>
           </div>
         </div>
       </DashboardLayout>
@@ -167,10 +167,10 @@ Generated on: ${new Date().toLocaleDateString()}
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-2">
-                Revenue Analytics
+                {t('vendor.revenuePage.title')}
               </h1>
               <p className="text-lg text-[#6d4c41]">
-                Track your salon's financial performance
+                {t('vendor.revenuePage.subtitle')}
               </p>
             </div>
             <div className="flex gap-3">
@@ -179,9 +179,9 @@ Generated on: ${new Date().toLocaleDateString()}
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="3months">Last 3 Months</SelectItem>
-                  <SelectItem value="6months">Last 6 Months</SelectItem>
-                  <SelectItem value="12months">Last 12 Months</SelectItem>
+                  <SelectItem value="3months">{t('vendor.revenuePage.range3months')}</SelectItem>
+                  <SelectItem value="6months">{t('vendor.revenuePage.range6months')}</SelectItem>
+                  <SelectItem value="12months">{t('vendor.revenuePage.range12months')}</SelectItem>
                 </SelectContent>
               </Select>
               <button
@@ -189,7 +189,7 @@ Generated on: ${new Date().toLocaleDateString()}
                 className="flex items-center gap-2 px-4 py-2 bg-[#4e342e] text-white rounded-lg hover:bg-[#3b2c26] transition-colors"
               >
                 <Download className="w-4 h-4" />
-                Export Report
+                {t('vendor.revenuePage.exportReport')}
               </button>
             </div>
           </div>
@@ -201,7 +201,7 @@ Generated on: ${new Date().toLocaleDateString()}
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-[#6d4c41]">Total Revenue</p>
+                  <p className="text-sm font-medium text-[#6d4c41]">{t('vendor.revenuePage.totalRevenue')}</p>
                   <p className="text-2xl font-bold text-[#4e342e]">
                     ${revenueData.total.toLocaleString()}
                   </p>
@@ -215,7 +215,7 @@ Generated on: ${new Date().toLocaleDateString()}
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-[#6d4c41]">This Month</p>
+                  <p className="text-sm font-medium text-[#6d4c41]">{t('vendor.revenuePage.thisMonth')}</p>
                   <p className="text-2xl font-bold text-[#4e342e]">
                     ${revenueData.thisMonth.toLocaleString()}
                   </p>
@@ -229,7 +229,7 @@ Generated on: ${new Date().toLocaleDateString()}
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-[#6d4c41]">Growth</p>
+                  <p className="text-sm font-medium text-[#6d4c41]">{t('vendor.revenuePage.growth')}</p>
                   <div className="flex items-center gap-2">
                     <p className={`text-2xl font-bold ${getGrowthColor()}`}>
                       {getGrowthPercentage().toFixed(1)}%
@@ -252,7 +252,7 @@ Generated on: ${new Date().toLocaleDateString()}
             <CardHeader>
               <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
                 <BarChart3 className="w-5 h-5" />
-                Monthly Revenue Trend
+                {t('vendor.revenuePage.monthlyTrend')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -263,7 +263,7 @@ Generated on: ${new Date().toLocaleDateString()}
                     <XAxis dataKey="month" />
                     <YAxis />
                     <Tooltip
-                      formatter={(value: number) => [`$${value.toLocaleString()}`, 'Revenue']}
+                      formatter={(value: number) => [`$${value.toLocaleString()}`, t('vendor.revenuePage.tooltipRevenue')]}
                       labelStyle={{ color: '#4e342e' }}
                     />
                     <Line
@@ -284,7 +284,7 @@ Generated on: ${new Date().toLocaleDateString()}
             <CardHeader>
               <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
                 <PieChart className="w-5 h-5" />
-                Revenue by Service
+                {t('vendor.revenuePage.revenueByService')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -306,7 +306,7 @@ Generated on: ${new Date().toLocaleDateString()}
                       ))}
                     </Pie>
                     <Tooltip
-                      formatter={(value: number) => [`$${value.toLocaleString()}`, 'Revenue']}
+                      formatter={(value: number) => [`$${value.toLocaleString()}`, t('vendor.revenuePage.tooltipRevenue')]}
                       labelStyle={{ color: '#4e342e' }}
                     />
                   </RechartsPieChart>
@@ -321,7 +321,7 @@ Generated on: ${new Date().toLocaleDateString()}
           <CardHeader>
             <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
               <Eye className="w-5 h-5" />
-              Service Performance
+              {t('vendor.revenuePage.servicePerformance')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -329,10 +329,10 @@ Generated on: ${new Date().toLocaleDateString()}
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-[#fdf6f0]">
-                    <th className="text-left py-3 px-4 font-medium text-[#4e342e]">Service</th>
-                    <th className="text-right py-3 px-4 font-medium text-[#4e342e]">Revenue</th>
-                    <th className="text-right py-3 px-4 font-medium text-[#4e342e]">Bookings</th>
-                    <th className="text-right py-3 px-4 font-medium text-[#4e342e]">Avg. Revenue</th>
+                    <th className="text-left py-3 px-4 font-medium text-[#4e342e]">{t('vendor.revenuePage.tableService')}</th>
+                    <th className="text-right py-3 px-4 font-medium text-[#4e342e]">{t('vendor.revenuePage.tableRevenue')}</th>
+                    <th className="text-right py-3 px-4 font-medium text-[#4e342e]">{t('vendor.revenuePage.tableBookings')}</th>
+                    <th className="text-right py-3 px-4 font-medium text-[#4e342e]">{t('vendor.revenuePage.tableAvgRevenue')}</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
@@ -107,6 +108,7 @@ const DEFAULT_SERVICES: Array<{
   ];
 
 const WithProductsBooking: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [serviceCategories, setServiceCategories] = useState<ServiceCategory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -198,7 +200,7 @@ const WithProductsBooking: React.FC = () => {
           setServicesDetailed([]);
           setServiceCategories([]);
           setCatalogAvailable(false);
-          setLoadError('No services are currently available. Please contact support or check back later.');
+          setLoadError(t('withProductsPage.errors.noServices'));
         }
 
         // Use real products only - no defaults
@@ -220,7 +222,7 @@ const WithProductsBooking: React.FC = () => {
           setProducts([]);
           setFilteredProducts([]);
           if (!loadError) {
-            setLoadError('No products are currently available. Services can still be booked without products.');
+            setLoadError(t('withProductsPage.errors.noProducts'));
           }
         }
       } catch (error) {
@@ -230,7 +232,7 @@ const WithProductsBooking: React.FC = () => {
         }
         console.error('❌ Failed to load catalog data:', error);
         console.error('Error details:', err?.message || 'Unknown error');
-        setLoadError('Failed to load services and products. Please check your connection and try again. If the problem persists, contact support.');
+        setLoadError(t('withProductsPage.errors.loadFailed'));
         // Show empty state - no defaults
         setServiceCategories([]);
         setServicesDetailed([]);
@@ -378,11 +380,11 @@ const WithProductsBooking: React.FC = () => {
     const pages = Array.from({ length: total }, (_, i) => i + 1);
     return (
       <div className="flex items-center justify-center gap-2 mt-4">
-        <Button variant="outline" className="border-[#4e342e] text-[#4e342e]" disabled={page === 1} onClick={() => onChange(page - 1)}>Previous</Button>
+        <Button variant="outline" className="border-[#4e342e] text-[#4e342e]" disabled={page === 1} onClick={() => onChange(page - 1)}>{t('withoutProductsPage.previous')}</Button>
         {pages.map(p => (
           <button key={p} className={`px-3 py-1 rounded-md text-sm ${p === page ? 'bg-[#4e342e] text-white' : 'bg-white text-[#4e342e] border border-[#d7ccc8]'}`} onClick={() => onChange(p)}>{p}</button>
         ))}
-        <Button variant="outline" className="border-[#4e342e] text-[#4e342e]" disabled={page === total} onClick={() => onChange(page + 1)}>Next</Button>
+        <Button variant="outline" className="border-[#4e342e] text-[#4e342e]" disabled={page === total} onClick={() => onChange(page + 1)}>{t('withoutProductsPage.next')}</Button>
       </div>
     );
   };
@@ -452,7 +454,7 @@ const WithProductsBooking: React.FC = () => {
     return (
       <div className="min-h-screen bg-[#fdf6f0] flex items-center justify-center">
         <div className="text-center">
-          <div className="text-[#4e342e] text-xl">Loading services...</div>
+          <div className="text-[#4e342e] text-xl">{t('withProductsPage.loadingServices')}</div>
         </div>
       </div>
     );
@@ -473,7 +475,7 @@ const WithProductsBooking: React.FC = () => {
             <motion.div variants={fadeInUp}>
               <div className="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 mb-8 shadow-lg border border-white/30">
                 <Package className="w-5 h-5 text-white mr-3" />
-                <span className="text-sm font-bold text-white uppercase tracking-wide">WITH PRODUCTS</span>
+                <span className="text-sm font-bold text-white uppercase tracking-wide">{t('withProductsPage.badge')}</span>
               </div>
             </motion.div>
 
@@ -481,14 +483,14 @@ const WithProductsBooking: React.FC = () => {
               className="text-4xl lg:text-5xl font-serif font-bold mb-6 leading-tight"
               variants={fadeInUp}
             >
-              Services with Professional Products
+              {t('withProductsPage.heroTitle')}
             </motion.h1>
 
             <motion.p
               className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed"
               variants={fadeInUp}
             >
-              Our beauticians bring all necessary professional products and tools for a complete service experience
+              {t('withProductsPage.heroSubtitle')}
             </motion.p>
           </motion.div>
         </div>
@@ -507,11 +509,11 @@ const WithProductsBooking: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <h2 className="text-2xl lg:text-3xl font-serif font-bold text-[#4e342e] mb-2">Select Service</h2>
+                <h2 className="text-2xl lg:text-3xl font-serif font-bold text-[#4e342e] mb-2">{t('withProductsPage.selectServiceTitle')}</h2>
                 <p className="text-[#6d4c41]">
                   {catalogAvailable
-                    ? 'Choose the service you would like at home'
-                    : 'No at-home services are currently available. Please contact an administrator to configure the catalog.'}
+                    ? t('withProductsPage.selectServiceSubtitle')
+                    : t('withProductsPage.noServicesAvailable')}
                 </p>
                 {loadError && (
                   <p className="text-sm text-red-700 mt-2">{loadError}</p>
@@ -528,11 +530,11 @@ const WithProductsBooking: React.FC = () => {
                           <div className="flex items-start justify-between gap-4">
                             <div>
                               <div className="flex items-center gap-2 mb-1">
-                                <Badge className="bg-[#4e342e] text-white">Service</Badge>
+                                <Badge className="bg-[#4e342e] text-white">{t('withProductsPage.serviceLabel')}</Badge>
                                 <span className="text-xs text-[#6d4c41]">{svc.category}</span>
                               </div>
                               <div className="text-[#4e342e] font-semibold">{svc.name}</div>
-                              <div className="text-sm text-[#6d4c41]">Professional service</div>
+                              <div className="text-sm text-[#6d4c41]">{t('withProductsPage.professionalService')}</div>
                               <div className="text-sm text-[#4e342e] font-medium mt-1">${(svc.price || 0).toFixed(2)}</div>
                             </div>
                             <Button
@@ -540,7 +542,7 @@ const WithProductsBooking: React.FC = () => {
                               className={selected ? 'border-[#4e342e] text-[#4e342e]' : 'bg-[#4e342e] hover:bg-[#3b2c26] text-white'}
                               onClick={() => toggleService(svc.id)}
                             >
-                              {selected ? 'Remove' : 'Select'}
+                              {selected ? t('withProductsPage.remove') : t('withProductsPage.select')}
                             </Button>
                           </div>
                         </CardContent>
@@ -549,7 +551,7 @@ const WithProductsBooking: React.FC = () => {
                   })
                 ) : (
                   <div className="p-6 border border-dashed border-[#d7ccc8] rounded-lg text-center text-[#6d4c41] bg-[#fef9f5]">
-                    Our team is updating the at-home catalog. Please check back later or contact support for assistance.
+                    {t('withProductsPage.catalogUpdating')}
                   </div>
                 )}
               </div>
@@ -557,11 +559,11 @@ const WithProductsBooking: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div>
-                    <h2 className="text-2xl lg:text-3xl font-serif font-bold text-[#4e342e]">Products Available from Vendors</h2>
+                    <h2 className="text-2xl lg:text-3xl font-serif font-bold text-[#4e342e]">{t('withProductsPage.productsTitle')}</h2>
                     <p className="text-[#6d4c41] text-sm">
                       {showAllProducts
-                        ? `Showing all ${filteredProducts.length} products from all vendors`
-                        : 'Filtered by selected service categories. Toggle to view all products.'}
+                        ? t('withProductsPage.showingAllProducts', { count: filteredProducts.length })
+                        : t('withProductsPage.filteredByServices')}
                     </p>
                   </div>
                   <label className="text-sm text-[#4e342e] flex items-center gap-2 cursor-pointer">
@@ -571,13 +573,13 @@ const WithProductsBooking: React.FC = () => {
                       onChange={(e) => setShowAllProducts(e.target.checked)}
                       className="cursor-pointer"
                     />
-                    <span>Show all products ({products.length})</span>
+                    <span>{t('withProductsPage.showAllProducts', { count: products.length })}</span>
                   </label>
                 </div>
 
                 <div className="mb-4">
                   <Input
-                    placeholder="Search products..."
+                    placeholder={t('withProductsPage.searchProductsPlaceholder')}
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
                     className="bg-white"
@@ -598,12 +600,12 @@ const WithProductsBooking: React.FC = () => {
                             loading="lazy"
                           />
                           <h3 className="text-lg font-semibold mt-2 text-[#4e342e]">{p.name}</h3>
-                          <p className="text-sm text-[#6d4c41]">{p.category || 'General'}</p>
+                          <p className="text-sm text-[#6d4c41]">{p.category || t('withProductsPage.generalCategory')}</p>
                           <p className="font-medium mt-1 text-[#4e342e]">${p.price.toFixed(2)}</p>
                           <div className="mt-2 flex items-center gap-2">
                             <Button variant="outline" className="border-[#4e342e] text-[#4e342e]" disabled={qty === 0} onClick={() => decQty(p.id)}>-</Button>
                             <div className="w-8 text-center text-[#4e342e]">{qty}</div>
-                            <Button className="bg-[#4e342e] hover:bg-[#3b2c26] text-white" disabled={outOfStock} onClick={() => incQty(p.id)}>Add</Button>
+                            <Button className="bg-[#4e342e] hover:bg-[#3b2c26] text-white" disabled={outOfStock} onClick={() => incQty(p.id)}>{t('withProductsPage.addButton')}</Button>
                           </div>
                         </div>
                       );
@@ -613,14 +615,14 @@ const WithProductsBooking: React.FC = () => {
                   <div className="text-center py-8">
                     <p className="text-[#6d4c41] mb-2">
                       {products.length === 0
-                        ? 'No products available from vendors yet.'
+                        ? t('withProductsPage.noProductsFromVendors')
                         : showAllProducts
-                          ? 'No products match your search.'
-                          : 'No products found for the selected services. Try selecting different services or enable "Show all products".'}
+                          ? t('withProductsPage.noProductsMatchSearch')
+                          : t('withProductsPage.noProductsForServices')}
                     </p>
                     {products.length === 0 && (
                       <p className="text-sm text-[#6d4c41] mt-2">
-                        Vendors can add products through their dashboard at /vendor/products
+                        {t('withProductsPage.vendorsAddProductsHint')}
                       </p>
                     )}
                   </div>
@@ -634,19 +636,19 @@ const WithProductsBooking: React.FC = () => {
               <div className="lg:sticky lg:top-24">
                 <div className="p-4 bg-[#fdf6f0] rounded-lg border border-[#d7ccc8] shadow-sm">
                   <div className="flex items-center justify-between text-[#4e342e] font-semibold">
-                    <span>Services</span>
+                    <span>{t('withProductsPage.summary.services')}</span>
                     <span>${servicesTotal.toFixed(2)}</span>
                   </div>
                   <div className="flex items-center justify-between text-[#4e342e] font-semibold mt-1">
-                    <span>Products</span>
+                    <span>{t('withProductsPage.summary.products')}</span>
                     <span>${productsTotal.toFixed(2)}</span>
                   </div>
                   <div className="flex items-center justify-between text-[#d84315] font-semibold mt-1 border-t border-[#d7ccc8] pt-2">
-                    <span>VAT</span>
+                    <span>{t('withProductsPage.summary.vat')}</span>
                     <span>${vatAmount.toFixed(2)}</span>
                   </div>
                   <div className="flex items-center justify-between text-[#4e342e] font-bold mt-2">
-                    <span>Total</span>
+                    <span>{t('withProductsPage.summary.total')}</span>
                     <span>${grandTotal.toFixed(2)}</span>
                   </div>
                   <div className="mt-3">
@@ -655,7 +657,7 @@ const WithProductsBooking: React.FC = () => {
                       onClick={handleProceed}
                       disabled={selectedServiceIds.size === 0 || !catalogAvailable}
                     >
-                      {catalogAvailable ? 'Proceed to Payment' : 'Catalog Unavailable'}
+                      {catalogAvailable ? t('withProductsPage.proceedToPayment') : t('withProductsPage.catalogUnavailable')}
                     </Button>
                   </div>
                 </div>
@@ -676,10 +678,10 @@ const WithProductsBooking: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#4e342e] mb-6">
-              Why Choose Services with Products?
+              {t('withProductsPage.whyChooseTitle')}
             </h2>
             <p className="text-xl text-[#6d4c41] max-w-3xl mx-auto">
-              Professional products ensure the best results for your beauty service
+              {t('withProductsPage.whyChooseSubtitle')}
             </p>
           </motion.div>
 
@@ -693,18 +695,18 @@ const WithProductsBooking: React.FC = () => {
             {[
               {
                 icon: Package,
-                title: 'Professional Products',
-                description: 'High-quality products used by salon professionals'
+                title: t('withProductsPage.benefits.professionalProducts.title'),
+                description: t('withProductsPage.benefits.professionalProducts.description')
               },
               {
                 icon: Star,
-                title: 'Best Results',
-                description: 'Optimal results with professional-grade materials'
+                title: t('withProductsPage.benefits.bestResults.title'),
+                description: t('withProductsPage.benefits.bestResults.description')
               },
               {
                 icon: Home,
-                title: 'Convenience',
-                description: 'No need to purchase or prepare anything yourself'
+                title: t('withProductsPage.benefits.convenience.title'),
+                description: t('withProductsPage.benefits.convenience.description')
               }
             ].map((benefit, index) => (
               <motion.div key={index} variants={fadeInUp}>
@@ -736,7 +738,7 @@ const WithProductsBooking: React.FC = () => {
             onClick={() => navigate('/customer/at-home-services/select-option')}
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Service Options
+            {t('withProductsPage.backButton')}
           </Button>
         </div>
       </section>
@@ -744,7 +746,7 @@ const WithProductsBooking: React.FC = () => {
       <div className={`fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-[#d7ccc8] shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-40 lg:hidden transform transition-transform duration-300 ${grandTotal > 0 ? 'translate-y-0' : 'translate-y-full'}`}>
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col">
-            <span className="text-sm text-[#6d4c41]">Total (Inc. VAT)</span>
+            <span className="text-sm text-[#6d4c41]">{t('withProductsPage.mobileTotal')}</span>
             <span className="text-xl font-bold text-[#4e342e]">${grandTotal.toFixed(2)}</span>
           </div>
           <Button
@@ -752,7 +754,7 @@ const WithProductsBooking: React.FC = () => {
             onClick={handleProceed}
             disabled={selectedServiceIds.size === 0 || !catalogAvailable}
           >
-            {catalogAvailable ? 'Proceed' : 'Unavailable'}
+            {catalogAvailable ? t('withProductsPage.proceed') : t('withProductsPage.unavailable')}
           </Button>
         </div>
       </div>

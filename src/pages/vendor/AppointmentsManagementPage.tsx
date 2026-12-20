@@ -87,7 +87,7 @@ const AppointmentsManagementPage = () => {
       setAppointments(list);
     } catch (error) {
       console.error('Error loading appointments:', error);
-      toast.error('Failed to load appointments');
+      toast.error(t('vendor.appointmentsManagement.toastLoadError'));
     } finally {
       setLoading(false);
     }
@@ -119,7 +119,7 @@ const AppointmentsManagementPage = () => {
         ? { ...appointment, status: newStatus }
         : appointment
     ));
-    toast.success('Appointment status updated');
+    toast.success(t('vendor.appointmentsManagement.toastStatusUpdated'));
   };
 
   const getStatusColor = (status: string) => {
@@ -161,7 +161,7 @@ const AppointmentsManagementPage = () => {
       <DashboardLayout>
         <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="text-center">
-            <div className="text-[#4e342e] text-xl">Loading appointments...</div>
+            <div className="text-[#4e342e] text-xl">{t('vendor.appointmentsManagement.loading')}</div>
           </div>
         </div>
       </DashboardLayout>
@@ -173,10 +173,10 @@ const AppointmentsManagementPage = () => {
       <div className="container mx-auto py-8 px-4">
         <div className="mb-8">
           <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-2">
-            Appointments Management
+            {t('vendor.appointmentsManagement.title')}
           </h1>
           <p className="text-lg text-[#6d4c41]">
-            Manage your salon appointments and bookings
+            {t('vendor.appointmentsManagement.subtitle')}
           </p>
         </div>
 
@@ -187,7 +187,7 @@ const AppointmentsManagementPage = () => {
               <div className="relative flex-grow">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search appointments..."
+                  placeholder={t('vendor.appointmentsManagement.searchPlaceholder')}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10"
@@ -195,14 +195,14 @@ const AppointmentsManagementPage = () => {
               </div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="w-full md:w-48">
-                  <SelectValue placeholder="Filter by status" />
+                  <SelectValue placeholder={t('vendor.appointmentsManagement.filterByStatus')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="pending">Pending</SelectItem>
-                  <SelectItem value="confirmed">Confirmed</SelectItem>
-                  <SelectItem value="completed">Completed</SelectItem>
-                  <SelectItem value="cancelled">Cancelled</SelectItem>
+                  <SelectItem value="all">{t('vendor.appointmentsManagement.statusAll')}</SelectItem>
+                  <SelectItem value="pending">{t('vendor.appointmentsManagement.statusPending')}</SelectItem>
+                  <SelectItem value="confirmed">{t('vendor.appointmentsManagement.statusConfirmed')}</SelectItem>
+                  <SelectItem value="completed">{t('vendor.appointmentsManagement.statusCompleted')}</SelectItem>
+                  <SelectItem value="cancelled">{t('vendor.appointmentsManagement.statusCancelled')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -212,19 +212,19 @@ const AppointmentsManagementPage = () => {
         {/* Appointments Tabs */}
         <Tabs defaultValue="all" className="space-y-6">
           <TabsList className="grid w-full grid-cols-5">
-            <TabsTrigger value="all">All ({filteredAppointments.length})</TabsTrigger>
-            <TabsTrigger value="pending">Pending ({getAppointmentsByStatus('pending').length})</TabsTrigger>
-            <TabsTrigger value="confirmed">Confirmed ({getAppointmentsByStatus('confirmed').length})</TabsTrigger>
-            <TabsTrigger value="completed">Completed ({getAppointmentsByStatus('completed').length})</TabsTrigger>
-            <TabsTrigger value="cancelled">Cancelled ({getAppointmentsByStatus('cancelled').length})</TabsTrigger>
+            <TabsTrigger value="all">{t('vendor.appointmentsManagement.tabAll', { count: filteredAppointments.length })}</TabsTrigger>
+            <TabsTrigger value="pending">{t('vendor.appointmentsManagement.tabPending', { count: getAppointmentsByStatus('pending').length })}</TabsTrigger>
+            <TabsTrigger value="confirmed">{t('vendor.appointmentsManagement.tabConfirmed', { count: getAppointmentsByStatus('confirmed').length })}</TabsTrigger>
+            <TabsTrigger value="completed">{t('vendor.appointmentsManagement.tabCompleted', { count: getAppointmentsByStatus('completed').length })}</TabsTrigger>
+            <TabsTrigger value="cancelled">{t('vendor.appointmentsManagement.tabCancelled', { count: getAppointmentsByStatus('cancelled').length })}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="all" className="space-y-4">
             {filteredAppointments.length === 0 ? (
               <div className="text-center py-12">
                 <Calendar className="w-16 h-16 text-[#6d4c41] mx-auto mb-4" />
-                <p className="text-xl font-semibold text-[#4e342e] mb-2">No appointments found</p>
-                <p className="text-[#6d4c41]">Try adjusting your search or filter criteria</p>
+                <p className="text-xl font-semibold text-[#4e342e] mb-2">{t('vendor.appointmentsManagement.noAppointmentsFound')}</p>
+                <p className="text-[#6d4c41]">{t('vendor.appointmentsManagement.tryAdjusting')}</p>
               </div>
             ) : (
               <div className="space-y-4">
@@ -244,8 +244,8 @@ const AppointmentsManagementPage = () => {
               {getAppointmentsByStatus(status).length === 0 ? (
                 <div className="text-center py-12">
                   <Calendar className="w-16 h-16 text-[#6d4c41] mx-auto mb-4" />
-                  <p className="text-xl font-semibold text-[#4e342e] mb-2">No {status} appointments</p>
-                  <p className="text-[#6d4c41]">Appointments with {status} status will appear here</p>
+                  <p className="text-xl font-semibold text-[#4e342e] mb-2">{t('vendor.appointmentsManagement.noStatusAppointments', { status })}</p>
+                  <p className="text-[#6d4c41]">{t('vendor.appointmentsManagement.statusAppointmentsHint', { status })}</p>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -274,6 +274,7 @@ const AppointmentCard = ({
   appointment: Appointment;
   onStatusChange: (id: string, status: string) => void;
 }) => {
+  const { t } = useTranslation();
   const getStatusColor = (status: string) => {
     switch (status.toLowerCase()) {
       case 'confirmed':
@@ -313,7 +314,7 @@ const AppointmentCard = ({
               {appointment.service}
             </h3>
             <p className="text-[#6d4c41] text-sm">
-              Booking ID: {appointment.id}
+              {t('vendor.appointmentsManagement.bookingId', { id: appointment.id })}
             </p>
           </div>
           <Badge className={getStatusColor(appointment.status)}>
@@ -361,7 +362,7 @@ const AppointmentCard = ({
             <div className="flex items-start gap-2">
               <MessageSquare className="w-4 h-4 text-[#4e342e] mt-0.5" />
               <div>
-                <p className="text-sm font-medium text-[#4e342e] mb-1">Customer Notes:</p>
+                <p className="text-sm font-medium text-[#4e342e] mb-1">{t('vendor.appointmentsManagement.customerNotes')}</p>
                 <p className="text-sm text-[#6d4c41]">{appointment.notes}</p>
               </div>
             </div>
@@ -370,7 +371,7 @@ const AppointmentCard = ({
 
         <div className="flex items-center justify-between">
           <div className="text-xs text-[#6d4c41]">
-            Booked on {new Date(appointment.createdAt).toLocaleDateString()}
+            {t('vendor.appointmentsManagement.bookedOn', { date: new Date(appointment.createdAt).toLocaleDateString() })}
           </div>
 
           {appointment.status === 'pending' && (
@@ -381,7 +382,7 @@ const AppointmentCard = ({
                 onClick={() => onStatusChange(appointment.id, 'confirmed')}
               >
                 <CheckCircle className="w-4 h-4 mr-1" />
-                Confirm
+                {t('vendor.appointmentsManagement.confirm')}
               </Button>
               <Button
                 size="sm"
@@ -390,7 +391,7 @@ const AppointmentCard = ({
                 onClick={() => onStatusChange(appointment.id, 'cancelled')}
               >
                 <XCircle className="w-4 h-4 mr-1" />
-                Cancel
+                {t('vendor.appointmentsManagement.cancel')}
               </Button>
             </div>
           )}
@@ -402,7 +403,7 @@ const AppointmentCard = ({
               onClick={() => onStatusChange(appointment.id, 'completed')}
             >
               <CheckCircle className="w-4 h-4 mr-1" />
-              Mark Complete
+              {t('vendor.appointmentsManagement.markComplete')}
             </Button>
           )}
         </div>

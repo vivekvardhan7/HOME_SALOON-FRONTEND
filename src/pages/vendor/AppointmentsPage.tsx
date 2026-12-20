@@ -198,7 +198,7 @@ const AppointmentsPage = () => {
       }
     } catch (error) {
       console.error('Error fetching appointments:', error);
-      toast.error('Failed to load appointments');
+      toast.error(t('vendor.appointments.toastLoadError'));
     } finally {
       setLoading(false);
     }
@@ -247,14 +247,14 @@ const AppointmentsPage = () => {
 
       if (updateEmployeeError) throw updateEmployeeError;
 
-      toast.success('Beautician assigned successfully!');
+      toast.success(t('vendor.appointments.toastAssignSuccess'));
       // eslint-disable-next-line no-console
       console.log(`✅ Beautician assigned successfully`);
       fetchAppointments();
       fetchEmployees();
     } catch (err) {
       console.error('❌ Failed to assign beautician:', err);
-      toast.error('Failed to assign beautician. Try again.');
+      toast.error(t('vendor.appointments.failed_assign'));
     }
   };
 
@@ -285,14 +285,14 @@ const AppointmentsPage = () => {
       });
 
       if (response.ok) {
-        toast.success(`Appointment ${newStatus.toLowerCase()}!`);
+        toast.success(t('vendor.appointments.toastStatusUpdated', { status: newStatus.toLowerCase() }));
         fetchAppointments(); // Refresh the list
       } else {
-        toast.error('Failed to update appointment status');
+        toast.error(t('vendor.appointments.toastStatusUpdateError'));
       }
     } catch (error) {
       console.error('Error updating appointment status:', error);
-      toast.error('Failed to update appointment status');
+      toast.error(t('vendor.appointments.toastStatusUpdateError'));
     }
   };
 

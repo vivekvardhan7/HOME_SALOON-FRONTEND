@@ -65,9 +65,9 @@ const VendorRegistrationPage = () => {
   const [loading, setLoading] = useState(false);
 
   const serviceCategories: ServiceCategory[] = [
-    { id: 'hair', name: 'Hair Styling', icon: Scissors },
-    { id: 'face', name: 'Facial Treatment', icon: Sparkles },
-    { id: 'extras', name: 'Nail Care & Extras', icon: Heart }
+    { id: 'hair', name: t('vendor.registrationPage.categories.hair'), icon: Scissors },
+    { id: 'face', name: t('vendor.registrationPage.categories.face'), icon: Sparkles },
+    { id: 'extras', name: t('vendor.registrationPage.categories.extras'), icon: Heart }
   ];
 
   const handleInputChange = (field: keyof VendorForm, value: string) => {
@@ -88,12 +88,12 @@ const VendorRegistrationPage = () => {
 
     // Validation
     if (!form.shopname || !form.ownerFirstName || !form.ownerLastName || !form.email || !form.phone) {
-      toast.error('Please fill in all required fields');
+      toast.error(t('vendor.registrationPage.toastRequiredFields'));
       return;
     }
 
     if (form.services.length === 0) {
-      toast.error('Please select at least one service category');
+      toast.error(t('vendor.registrationPage.toastSelectService'));
       return;
     }
 
@@ -129,7 +129,7 @@ const VendorRegistrationPage = () => {
       // Store in session storage for demo purposes
       sessionStorage.setItem('pendingVendor', JSON.stringify(vendorData));
 
-      toast.success('Vendor registration submitted successfully!');
+      toast.success(t('vendor.registrationPage.toastSuccess'));
 
       // Navigate to login or success page
       setTimeout(() => {
@@ -138,7 +138,7 @@ const VendorRegistrationPage = () => {
 
     } catch (error) {
       console.error('Registration error:', error);
-      toast.error('Registration failed. Please try again.');
+      toast.error(t('vendor.registrationPage.toastError'));
     } finally {
       setLoading(false);
     }
@@ -154,14 +154,14 @@ const VendorRegistrationPage = () => {
             className="mb-4 text-[#4e342e] hover:text-[#3b2c26]"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back
+            {t('vendor.registrationPage.back')}
           </Button>
 
           <h1 className="text-3xl font-serif font-bold text-[#4e342e] mb-4">
-            Register Your Salon/Shop
+            {t('vendor.registrationPage.title')}
           </h1>
           <p className="text-lg text-[#6d4c41]">
-            Join our platform and start offering your beauty services to customers
+            {t('vendor.registrationPage.subtitle')}
           </p>
         </div>
 
@@ -171,19 +171,19 @@ const VendorRegistrationPage = () => {
             <CardHeader>
               <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
                 <Building className="w-5 h-5" />
-                Shop Information
+                {t('vendor.registrationPage.shopInformation')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <Label htmlFor="shopname" className="text-[#4e342e] font-medium">
-                  Shop/Salon Name *
+                  {t('vendor.registrationPage.shopName')}
                 </Label>
                 <Input
                   id="shopname"
                   value={form.shopname}
                   onChange={(e) => handleInputChange('shopname', e.target.value)}
-                  placeholder="Enter your shop or salon name"
+                  placeholder={t('vendor.registrationPage.shopNamePlaceholder')}
                   className="border-[#4e342e] text-[#4e342e]"
                   required
                 />
@@ -191,13 +191,13 @@ const VendorRegistrationPage = () => {
 
               <div>
                 <Label htmlFor="description" className="text-[#4e342e] font-medium">
-                  Shop Description
+                  {t('vendor.registrationPage.shopDescription')}
                 </Label>
                 <Textarea
                   id="description"
                   value={form.description}
                   onChange={(e) => handleInputChange('description', e.target.value)}
-                  placeholder="Describe your shop, services, and what makes you unique..."
+                  placeholder={t('vendor.registrationPage.shopDescriptionPlaceholder')}
                   className="border-[#4e342e] text-[#4e342e]"
                   rows={3}
                 />
@@ -210,20 +210,20 @@ const VendorRegistrationPage = () => {
             <CardHeader>
               <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
                 <User className="w-5 h-5" />
-                Owner Information
+                {t('vendor.registrationPage.ownerInformation')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="ownerFirstName" className="text-[#4e342e] font-medium">
-                    First Name *
+                    {t('vendor.registrationPage.firstName')}
                   </Label>
                   <Input
                     id="ownerFirstName"
                     value={form.ownerFirstName}
                     onChange={(e) => handleInputChange('ownerFirstName', e.target.value)}
-                    placeholder="Enter your first name"
+                    placeholder={t('vendor.registrationPage.firstNamePlaceholder')}
                     className="border-[#4e342e] text-[#4e342e]"
                     required
                   />
@@ -231,13 +231,13 @@ const VendorRegistrationPage = () => {
 
                 <div>
                   <Label htmlFor="ownerLastName" className="text-[#4e342e] font-medium">
-                    Last Name *
+                    {t('vendor.registrationPage.lastName')}
                   </Label>
                   <Input
                     id="ownerLastName"
                     value={form.ownerLastName}
                     onChange={(e) => handleInputChange('ownerLastName', e.target.value)}
-                    placeholder="Enter your last name"
+                    placeholder={t('vendor.registrationPage.lastNamePlaceholder')}
                     className="border-[#4e342e] text-[#4e342e]"
                     required
                   />
@@ -247,14 +247,14 @@ const VendorRegistrationPage = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="email" className="text-[#4e342e] font-medium">
-                    Email Address *
+                    {t('vendor.registrationPage.email')}
                   </Label>
                   <Input
                     id="email"
                     type="email"
                     value={form.email}
                     onChange={(e) => handleInputChange('email', e.target.value)}
-                    placeholder="Enter your email address"
+                    placeholder={t('vendor.registrationPage.emailPlaceholder')}
                     className="border-[#4e342e] text-[#4e342e]"
                     required
                   />
@@ -262,7 +262,7 @@ const VendorRegistrationPage = () => {
 
                 <div>
                   <Label htmlFor="phone" className="text-[#4e342e] font-medium">
-                    Phone Number *
+                    {t('vendor.registrationPage.phone')}
                   </Label>
                   <Input
                     id="phone"
@@ -283,19 +283,19 @@ const VendorRegistrationPage = () => {
             <CardHeader>
               <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
                 <MapPin className="w-5 h-5" />
-                Shop Address
+                {t('vendor.registrationPage.shopAddress')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <Label htmlFor="street" className="text-[#4e342e] font-medium">
-                  Street Address
+                  {t('vendor.registrationPage.streetAddress')}
                 </Label>
                 <Input
                   id="street"
                   value={form.street}
                   onChange={(e) => handleInputChange('street', e.target.value)}
-                  placeholder="Enter street address"
+                  placeholder={t('vendor.registrationPage.streetAddressPlaceholder')}
                   className="border-[#4e342e] text-[#4e342e]"
                 />
               </div>
@@ -303,39 +303,39 @@ const VendorRegistrationPage = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <Label htmlFor="city" className="text-[#4e342e] font-medium">
-                    City
+                    {t('vendor.registrationPage.city')}
                   </Label>
                   <Input
                     id="city"
                     value={form.city}
                     onChange={(e) => handleInputChange('city', e.target.value)}
-                    placeholder="Enter city"
+                    placeholder={t('vendor.registrationPage.cityPlaceholder')}
                     className="border-[#4e342e] text-[#4e342e]"
                   />
                 </div>
 
                 <div>
                   <Label htmlFor="state" className="text-[#4e342e] font-medium">
-                    State/Province
+                    {t('vendor.registrationPage.state')}
                   </Label>
                   <Input
                     id="state"
                     value={form.state}
                     onChange={(e) => handleInputChange('state', e.target.value)}
-                    placeholder="Enter state"
+                    placeholder={t('vendor.registrationPage.statePlaceholder')}
                     className="border-[#4e342e] text-[#4e342e]"
                   />
                 </div>
 
                 <div>
                   <Label htmlFor="zipCode" className="text-[#4e342e] font-medium">
-                    ZIP Code
+                    {t('vendor.registrationPage.zipCode')}
                   </Label>
                   <Input
                     id="zipCode"
                     value={form.zipCode}
                     onChange={(e) => handleInputChange('zipCode', e.target.value)}
-                    placeholder="Enter ZIP code"
+                    placeholder={t('vendor.registrationPage.zipCodePlaceholder')}
                     className="border-[#4e342e] text-[#4e342e]"
                   />
                 </div>
@@ -343,7 +343,7 @@ const VendorRegistrationPage = () => {
 
               <div>
                 <Label htmlFor="country" className="text-[#4e342e] font-medium">
-                  Country
+                  {t('vendor.registrationPage.country')}
                 </Label>
                 <Input
                   id="country"
@@ -360,12 +360,12 @@ const VendorRegistrationPage = () => {
             <CardHeader>
               <CardTitle className="text-xl font-serif text-[#4e342e] flex items-center gap-2">
                 <Plus className="w-5 h-5" />
-                Services Offered *
+                {t('vendor.registrationPage.servicesOffered')}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-[#6d4c41] mb-4">
-                Select the types of services your shop offers:
+                {t('vendor.registrationPage.servicesOfferedHint')}
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {serviceCategories.map((category) => {
@@ -395,12 +395,12 @@ const VendorRegistrationPage = () => {
               <div className="flex items-start gap-3">
                 <CheckCircle className="w-5 h-5 text-[#4e342e] mt-0.5" />
                 <div className="text-sm text-[#6d4c41]">
-                  <p className="font-medium mb-2">Registration Terms:</p>
+                  <p className="font-medium mb-2">{t('vendor.registrationPage.termsTitle')}</p>
                   <ul className="space-y-1 text-xs">
-                    <li>• Your application will be reviewed by our team</li>
-                    <li>• You'll receive an email confirmation once approved</li>
-                    <li>• You can start accepting bookings after approval</li>
-                    <li>• We take a small commission from each booking</li>
+                    <li>• {t('vendor.registrationPage.term1')}</li>
+                    <li>• {t('vendor.registrationPage.term2')}</li>
+                    <li>• {t('vendor.registrationPage.term3')}</li>
+                    <li>• {t('vendor.registrationPage.term4')}</li>
                   </ul>
                 </div>
               </div>
@@ -414,7 +414,7 @@ const VendorRegistrationPage = () => {
               className="bg-[#4e342e] hover:bg-[#3b2c26] text-white px-12 py-4 text-lg font-semibold"
               disabled={loading}
             >
-              {loading ? 'Submitting...' : 'Submit Registration'}
+              {loading ? t('vendor.registrationPage.submitting') : t('vendor.registrationPage.submit')}
               <CheckCircle className="w-5 h-5 ml-2" />
             </Button>
           </div>

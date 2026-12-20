@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getApiUrl } from '@/config/env';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { supabase } from "@/lib/supabase";
 import { useSupabaseAuth } from "@/contexts/SupabaseAuthContext";
@@ -20,6 +21,7 @@ interface Category {
 }
 
 const EditServicePage = () => {
+    const { t } = useTranslation();
     const { id } = useParams();
     const navigate = useNavigate();
     const { user } = useSupabaseAuth();
@@ -97,13 +99,13 @@ const EditServicePage = () => {
                         // Logic to find category ID from name if needed, but we rely on correct API response
                     }
                 } else {
-                    toast.error('Service not found');
+                    toast.error(t('vendor.editService.toastNotFound'));
                     navigate('/vendor/services');
                 }
             }
         } catch (error) {
             console.error('Error fetching service:', error);
-            toast.error('Failed to load service details');
+            toast.error(t('vendor.editService.toastLoadError'));
         } finally {
             setInitialLoading(false);
         }
@@ -180,12 +182,12 @@ const EditServicePage = () => {
                 throw new Error('Failed to update service');
             }
 
-            toast.success('Service updated successfully!');
+            toast.success(t('vendor.editService.toastUpdateSuccess'));
             navigate('/vendor/services');
 
         } catch (error: any) {
             console.error('Error updating service:', error);
-            toast.error(error.message || 'Failed to update service');
+            toast.error(error.message || t('vendor.editService.toastUpdateError'));
         } finally {
             setLoading(false);
         }
@@ -202,19 +204,19 @@ const EditServicePage = () => {
                     className="mb-6 hover:bg-transparent pl-0 text-[#6d4c41] hover:text-[#4e342e]"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back to Services
+                    {t('vendor.editService.backToServices')}
                 </Button>
 
                 <Card className="max-w-3xl mx-auto border-0 shadow-lg bg-white">
                     <CardHeader>
-                        <CardTitle className="text-2xl font-serif text-[#4e342e]">Edit Service</CardTitle>
+                        <CardTitle className="text-2xl font-serif text-[#4e342e]">{t('vendor.editService.title')}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <form onSubmit={handleSubmit} className="space-y-6">
 
                             {/* Image Upload */}
                             <div className="space-y-2">
-                                <Label className="text-[#4e342e]">Service Image</Label>
+                                <Label className="text-[#4e342e]">{t('vendor.editService.serviceImage')}</Label>
                                 <div className="border-2 border-dashed border-gray-200 rounded-lg p-6 flex flex-col items-center justify-center min-h-[200px] relative bg-gray-50">
                                     {imagePreview ? (
                                         <div className="relative w-full h-full flex justify-center">
@@ -230,7 +232,7 @@ const EditServicePage = () => {
                                     ) : (
                                         <div className="text-center">
                                             <Upload className="w-10 h-10 text-gray-400 mx-auto mb-2" />
-                                            <p className="text-sm text-gray-500 mb-2">Click to replace or drag and drop</p>
+                                            <p className="text-sm text-gray-500 mb-2">{t('vendor.editService.imageHint')}</p>
                                             <Input
                                                 type="file"
                                                 accept="image/*"
@@ -245,7 +247,7 @@ const EditServicePage = () => {
                             {/* Basic Info */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <Label htmlFor="name" className="text-[#4e342e]">Service Name</Label>
+                                    <Label htmlFor="name" className="text-[#4e342e]">{t('vendor.editService.serviceName')}</Label>
                                     <Input
                                         id="name"
                                         value={formData.name}
@@ -254,7 +256,7 @@ const EditServicePage = () => {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="isActive" className="text-[#4e342e]">Status</Label>
+                                    <Label htmlFor="isActive" className="text-[#4e342e]">{t('vendor.editService.status')}</Label>
                                     <Select
                                         value={formData.isActive ? 'active' : 'inactive'}
                                         onValueChange={val => setFormData({ ...formData, isActive: val === 'active' })}
@@ -263,8 +265,8 @@ const EditServicePage = () => {
                                             <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="active">Active</SelectItem>
-                                            <SelectItem value="inactive">Inactive</SelectItem>
+                                            <SelectItem value="active">{t('vendor.editService.statusActive')}</SelectItem>
+                                            <SelectItem value="inactive">{t('vendor.editService.statusInactive')}</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
@@ -272,7 +274,7 @@ const EditServicePage = () => {
 
                             {/* Description */}
                             <div className="space-y-2">
-                                <Label htmlFor="description" className="text-[#4e342e]">Description</Label>
+                                <Label htmlFor="description" className="text-[#4e342e]">{t('vendor.editService.description')}</Label>
                                 <Textarea
                                     id="description"
                                     value={formData.description}
@@ -285,7 +287,7 @@ const EditServicePage = () => {
                             {/* Pricing & Time */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <Label htmlFor="price" className="text-[#4e342e]">Base Price ($)</Label>
+                                    <Label htmlFor="price" className="text-[#4e342e]">{t('vendor.editService.basePrice')}</Label>
                                     <Input
                                         id="price"
                                         type="number"
@@ -297,12 +299,12 @@ const EditServicePage = () => {
                                     />
                                     {formData.price && (
                                         <div className="text-xs text-purple-600 font-medium bg-purple-50 px-2 py-1 rounded inline-block mt-1">
-                                            Price incl. 16% VAT: ${(Number(formData.price) * 1.16).toFixed(2)}
+                                            {t('vendor.editService.priceVatNote', { amount: (Number(formData.price) * 1.16).toFixed(2) })}
                                         </div>
                                     )}
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="duration" className="text-[#4e342e]">Duration (minutes)</Label>
+                                    <Label htmlFor="duration" className="text-[#4e342e]">{t('vendor.editService.duration')}</Label>
                                     <Input
                                         id="duration"
                                         type="number"
@@ -319,7 +321,7 @@ const EditServicePage = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
                                     {/* Category handling in Edit Mode */}
-                                    <Label htmlFor="category" className="text-[#4e342e]">Category</Label>
+                                    <Label htmlFor="category" className="text-[#4e342e]">{t('vendor.editService.category')}</Label>
                                     <CategoryDropdown
                                         categories={categories}
                                         selectedId={formData.categoryId}
@@ -328,7 +330,7 @@ const EditServicePage = () => {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label htmlFor="gender" className="text-[#4e342e]">Gender Preference</Label>
+                                    <Label htmlFor="gender" className="text-[#4e342e]">{t('vendor.editService.genderPreference')}</Label>
                                     <Select
                                         value={formData.genderPreference}
                                         onValueChange={val => setFormData({ ...formData, genderPreference: val })}
@@ -337,16 +339,16 @@ const EditServicePage = () => {
                                             <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="UNISEX">Unisex</SelectItem>
-                                            <SelectItem value="MEN">Men Only</SelectItem>
-                                            <SelectItem value="WOMEN">Women Only</SelectItem>
+                                            <SelectItem value="UNISEX">{t('vendor.editService.genderUnisex')}</SelectItem>
+                                            <SelectItem value="MEN">{t('vendor.editService.genderMen')}</SelectItem>
+                                            <SelectItem value="WOMEN">{t('vendor.editService.genderWomen')}</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="tags" className="text-[#4e342e]">Tags</Label>
+                                <Label htmlFor="tags" className="text-[#4e342e]">{t('vendor.editService.tags')}</Label>
                                 <Input
                                     id="tags"
                                     value={formData.tags}
@@ -362,7 +364,7 @@ const EditServicePage = () => {
                                     className="bg-[#4e342e] hover:bg-[#3b2c26] text-white"
                                 >
                                     {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Loader2 className="hidden" />}
-                                    Update Service
+                                    {t('vendor.editService.submit')}
                                 </Button>
                             </div>
 

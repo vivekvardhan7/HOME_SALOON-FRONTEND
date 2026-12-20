@@ -41,13 +41,13 @@ const AddServicePage = () => {
     });
 
     const categories = [
-        { value: 'hair_styling', label: 'Hair Styling' },
-        { value: 'hair_coloring', label: 'Hair Coloring' },
-        { value: 'skincare', label: 'Skincare' },
-        { value: 'makeup', label: 'Makeup' },
-        { value: 'nails', label: 'Nails' },
-        { value: 'spa', label: 'Spa & Massage' },
-        { value: 'barber', label: 'Barbering' }
+        { value: 'hair_styling', label: t('vendor.addService.categories.hair_styling') },
+        { value: 'hair_coloring', label: t('vendor.addService.categories.hair_coloring') },
+        { value: 'skincare', label: t('vendor.addService.categories.skincare') },
+        { value: 'makeup', label: t('vendor.addService.categories.makeup') },
+        { value: 'nails', label: t('vendor.addService.categories.nails') },
+        { value: 'spa', label: t('vendor.addService.categories.spa') },
+        { value: 'barber', label: t('vendor.addService.categories.barber') }
     ];
 
     const handleInputChange = (field: keyof ServiceForm, value: string) => {
@@ -58,13 +58,13 @@ const AddServicePage = () => {
         const file = e.target.files?.[0];
         if (file) {
             if (file.size > 10 * 1024 * 1024) { // 10MB limit
-                toast.error('Image size must be less than 10MB');
+                toast.error(t('vendor.addService.toastImageTooLarge'));
                 return;
             }
 
             const allowedTypes = ['image/png', 'image/jpeg', 'image/webp'];
             if (!allowedTypes.includes(file.type)) {
-                toast.error('Only PNG, JPEG, and WebP images are allowed');
+                toast.error(t('vendor.addService.toastImageInvalidType'));
                 return;
             }
 
@@ -80,17 +80,17 @@ const AddServicePage = () => {
         e.preventDefault();
 
         if (!form.name || !form.category || !form.price || !form.duration) {
-            toast.error('Please fill in all required fields');
+            toast.error(t('vendor.addService.toastRequiredFields'));
             return;
         }
 
         if (!form.image) {
-            toast.error('Please upload a service image');
+            toast.error(t('vendor.addService.toastImageRequired'));
             return;
         }
 
         if (!user?.id) {
-            toast.error('User not authenticated');
+            toast.error(t('vendor.addService.toastNotAuthenticated'));
             return;
         }
 
@@ -117,12 +117,12 @@ const AddServicePage = () => {
                 },
             });
 
-            toast.success('Service added successfully');
+            toast.success(t('vendor.addService.toastSuccess'));
             navigate('/vendor/services');
         } catch (error: any) {
             console.error('Error creating service:', error);
 
-            let errorMessage = 'Failed to create service';
+            let errorMessage = t('vendor.addService.toastError');
             if (error.response?.data?.message) {
                 errorMessage = error.response.data.message;
             } else if (error.response?.data?.error?.message) {
@@ -149,10 +149,10 @@ const AddServicePage = () => {
                     </Button>
                     <div>
                         <h1 className="text-3xl font-serif font-bold text-[#4e342e]">
-                            Add New Service
+                            {t('vendor.addService.title')}
                         </h1>
                         <p className="text-[#6d4c41]">
-                            Create a new service offering for your clients
+                            {t('vendor.addService.subtitle')}
                         </p>
                     </div>
                 </div>
@@ -163,13 +163,13 @@ const AddServicePage = () => {
                         <div className="space-y-4">
                             <div>
                                 <Label htmlFor="name" className="text-[#4e342e] font-medium">
-                                    Service Name *
+                                    {t('vendor.addService.serviceName')}
                                 </Label>
                                 <Input
                                     id="name"
                                     value={form.name}
                                     onChange={(e) => handleInputChange('name', e.target.value)}
-                                    placeholder="e.g. Luxury Facial"
+                                    placeholder={t('vendor.addService.serviceNamePlaceholder')}
                                     className="border-[#4e342e] text-[#4e342e] mt-2"
                                 />
                             </div>
@@ -177,11 +177,11 @@ const AddServicePage = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <Label htmlFor="category" className="text-[#4e342e] font-medium">
-                                        Category *
+                                        {t('vendor.addService.category')}
                                     </Label>
                                     <Select value={form.category} onValueChange={(value) => handleInputChange('category', value)}>
                                         <SelectTrigger className="border-[#4e342e] text-[#4e342e] mt-2">
-                                            <SelectValue placeholder="Select category" />
+                                            <SelectValue placeholder={t('vendor.addService.categoryPlaceholder')} />
                                         </SelectTrigger>
                                         <SelectContent>
                                             {categories.map((category) => (
@@ -195,16 +195,16 @@ const AddServicePage = () => {
 
                                 <div>
                                     <Label htmlFor="gender" className="text-[#4e342e] font-medium">
-                                        Gender Preference
+                                        {t('vendor.addService.genderPreference')}
                                     </Label>
                                     <Select value={form.gender} onValueChange={(value) => handleInputChange('gender', value)}>
                                         <SelectTrigger className="border-[#4e342e] text-[#4e342e] mt-2">
-                                            <SelectValue placeholder="Select gender" />
+                                            <SelectValue placeholder={t('vendor.addService.genderPlaceholder')} />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="unisex">Unisex</SelectItem>
-                                            <SelectItem value="female">Female Only</SelectItem>
-                                            <SelectItem value="male">Male Only</SelectItem>
+                                            <SelectItem value="unisex">{t('vendor.addService.genderUnisex')}</SelectItem>
+                                            <SelectItem value="female">{t('vendor.addService.genderFemale')}</SelectItem>
+                                            <SelectItem value="male">{t('vendor.addService.genderMale')}</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
@@ -213,7 +213,7 @@ const AddServicePage = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <Label htmlFor="price" className="text-[#4e342e] font-medium">
-                                        Base Price ($) *
+                                        {t('vendor.addService.basePrice')}
                                     </Label>
                                     <Input
                                         id="price"
@@ -225,14 +225,14 @@ const AddServicePage = () => {
                                     />
                                     {form.price && (
                                         <div className="text-xs text-purple-600 font-medium bg-purple-50 px-2 py-1 rounded inline-block mt-1">
-                                            Price incl. 16% VAT: ${(Number(form.price) * 1.16).toFixed(2)}
+                                            {t('vendor.addService.priceVatNote', { amount: (Number(form.price) * 1.16).toFixed(2) })}
                                         </div>
                                     )}
                                 </div>
 
                                 <div>
                                     <Label htmlFor="duration" className="text-[#4e342e] font-medium">
-                                        Duration (minutes) *
+                                        {t('vendor.addService.duration')}
                                     </Label>
                                     <Input
                                         id="duration"
@@ -247,13 +247,13 @@ const AddServicePage = () => {
 
                             <div>
                                 <Label htmlFor="description" className="text-[#4e342e] font-medium">
-                                    Description
+                                    {t('vendor.addService.description')}
                                 </Label>
                                 <Textarea
                                     id="description"
                                     value={form.description}
                                     onChange={(e) => handleInputChange('description', e.target.value)}
-                                    placeholder="Describe your service..."
+                                    placeholder={t('vendor.addService.descriptionPlaceholder')}
                                     className="border-[#4e342e] text-[#4e342e] mt-2"
                                     rows={4}
                                 />
@@ -263,7 +263,7 @@ const AddServicePage = () => {
                         {/* Image Upload */}
                         <div>
                             <Label htmlFor="image" className="text-[#4e342e] font-medium">
-                                Service Image *
+                                {t('vendor.addService.serviceImage')}
                             </Label>
                             <div className="mt-2 flex items-center gap-4">
                                 {form.imagePreview ? (
@@ -297,8 +297,7 @@ const AddServicePage = () => {
                                         className="border-[#4e342e] text-[#4e342e] file:text-[#4e342e]"
                                     />
                                     <p className="text-xs text-[#6d4c41] mt-1">
-                                        Max 10MB. PNG, JPEG, WebP, GIF allowed.
-                                        High quality images increase booking rates.
+                                        {t('vendor.addService.imageHint')}
                                     </p>
                                 </div>
                             </div>
@@ -312,7 +311,7 @@ const AddServicePage = () => {
                                 className="mr-3 border-[#4e342e] text-[#4e342e] hover:bg-[#fdf6f0]"
                                 disabled={loading}
                             >
-                                Cancel
+                                {t('vendor.addService.cancel')}
                             </Button>
                             <Button
                                 type="submit"
@@ -322,10 +321,10 @@ const AddServicePage = () => {
                                 {loading ? (
                                     <>
                                         <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                                        Creating Service...
+                                        {t('vendor.addService.creating')}
                                     </>
                                 ) : (
-                                    'Create Service'
+                                    t('vendor.addService.submit')
                                 )}
                             </Button>
                         </div>

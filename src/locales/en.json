@@ -268,6 +268,44 @@
       "missingToken": "Verification token is missing.",
       "goToLogin": "Go to login",
       "contactSupport": "Contact support"
+    },
+    "callback": {
+      "oauth": {
+        "finishingSignIn": "Finishing sign in...",
+        "loginSuccessful": "Login successful! Redirecting...",
+        "loginSuccessfulToast": "Login successful!",
+        "pleaseWaitLogin": "Please wait while we complete your login...",
+        "loginFailedTitle": "Login Failed",
+        "loginFailedToast": "Login failed: {{error}}",
+        "redirectingToLogin": "Redirecting to login page...",
+        "defaultErrorMessage": "An unexpected error occurred",
+        "noSessionError": "No active session found. Please try logging in again.",
+        "supabaseNotConfiguredError": "Supabase not configured. Please set up your environment variables.",
+        "failedToCompleteOAuth": "Failed to complete OAuth"
+      },
+      "verify": {
+        "title": "Email Verification",
+        "verifying": "Verifying your email...",
+        "vendorPendingApproval": "Email verified! Your application is now pending admin approval.",
+        "verifiedCanLogin": "Email verified! You can now log in.",
+        "invalidOrExpiredLink": "Invalid or expired verification link.",
+        "genericError": "An error occurred during verification.",
+        "redirectingToLogin": "Redirecting you to login...",
+        "goToLogin": "Go to Login"
+      },
+      "emailConfirmation": {
+        "title": "Verifying Email",
+        "verifyingYourEmail": "Verifying your email...",
+        "successTitle": "Email Confirmed!",
+        "successMessage": "Email confirmed successfully! Redirecting to your dashboard...",
+        "successToast": "Email confirmed! Welcome!",
+        "noSessionSuccessMessage": "Email confirmed successfully! You can now sign in with your email and password.",
+        "noSessionSuccessToast": "Email confirmed! You can now sign in.",
+        "errorTitle": "Confirmation Failed",
+        "errorDefault": "Failed to confirm email. Please try again.",
+        "errorHint": "Your email may already be confirmed. Try signing in.",
+        "goToLogin": "Go to Login"
+      }
     }
   },
   "dashboard": {
@@ -991,6 +1029,10 @@
       "review_applications": "Review applications",
       "all_vendors": "All Vendors",
       "manage_vendors": "Manage vendors"
+    },
+    "reports": {
+      "title": "Reports Unavailable",
+      "message": "Manager reports have been disabled for now."
     }
   },
   "admin": {
@@ -1410,5 +1452,63 @@
       }
     },
     "backButton": "Back to Service Options"
+  },
+  "withProductsPage": {
+    "badge": "WITH PRODUCTS",
+    "heroTitle": "Services with Professional Products",
+    "heroSubtitle": "Our beauticians bring all necessary professional products and tools for a complete service experience",
+    "loadingServices": "Loading services...",
+    "selectServiceTitle": "Select Service",
+    "selectServiceSubtitle": "Choose the service you would like at home",
+    "noServicesAvailable": "No at-home services are currently available. Please contact an administrator to configure the catalog.",
+    "serviceLabel": "Service",
+    "professionalService": "Professional service",
+    "remove": "Remove",
+    "select": "Select",
+    "catalogUpdating": "Our team is updating the at-home catalog. Please check back later or contact support for assistance.",
+    "productsTitle": "Products Available from Vendors",
+    "showingAllProducts": "Showing all {{count}} products from all vendors",
+    "filteredByServices": "Filtered by selected service categories. Toggle to view all products.",
+    "showAllProducts": "Show all products ({{count}})",
+    "searchProductsPlaceholder": "Search products...",
+    "generalCategory": "General",
+    "addButton": "Add",
+    "noProductsFromVendors": "No products available from vendors yet.",
+    "noProductsMatchSearch": "No products match your search.",
+    "noProductsForServices": "No products found for the selected services. Try selecting different services or enable \"Show all products\".",
+    "vendorsAddProductsHint": "Vendors can add products through their dashboard at /vendor/products",
+    "summary": {
+      "services": "Services",
+      "products": "Products",
+      "vat": "VAT",
+      "total": "Total"
+    },
+    "proceedToPayment": "Proceed to Payment",
+    "catalogUnavailable": "Catalog Unavailable",
+    "whyChooseTitle": "Why Choose Services with Products?",
+    "whyChooseSubtitle": "Professional products ensure the best results for your beauty service",
+    "benefits": {
+      "professionalProducts": {
+        "title": "Professional Products",
+        "description": "High-quality products used by salon professionals"
+      },
+      "bestResults": {
+        "title": "Best Results",
+        "description": "Optimal results with professional-grade materials"
+      },
+      "convenience": {
+        "title": "Convenience",
+        "description": "No need to purchase or prepare anything yourself"
+      }
+    },
+    "backButton": "Back to Service Options",
+    "mobileTotal": "Total (Inc. VAT)",
+    "proceed": "Proceed",
+    "unavailable": "Unavailable",
+    "errors": {
+      "noServices": "No services are currently available. Please contact support or check back later.",
+      "noProducts": "No products are currently available. Services can still be booked without products.",
+      "loadFailed": "Failed to load services and products. Please check your connection and try again. If the problem persists, contact support."
+    }
   }
 }
