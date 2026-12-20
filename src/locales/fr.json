@@ -27,12 +27,22 @@
   "errors": {
     "failedToLoad": "Échec du chargement des données",
     "selectService": "Veuillez sélectionner au moins un service",
-    "somethingWentWrong": "Quelque chose s'est mal passé"
+    "somethingWentWrong": "Quelque chose s'est mal passé",
+    "generic": "Une erreur s'est produite. Veuillez réessayer.",
+    "network": "Erreur réseau. Veuillez vérifier votre connexion.",
+    "unauthorized": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "notFound": "La ressource demandée est introuvable.",
+    "validation": "Veuillez vérifier vos informations et réessayer.",
+    "server": "Erreur serveur. Veuillez réessayer plus tard."
   },
   "success": {
     "addedToCart": "{{item}} ajouté au panier",
     "removedFromCart": "Retiré du panier",
-    "updated": "Mis à jour avec succès"
+    "updated": "Mis à jour avec succès",
+    "generic": "Opération réussie !",
+    "saved": "Modifications enregistrées avec succès !",
+    "deleted": "Élément supprimé avec succès !",
+    "created": "Élément créé avec succès !"
   },
   "booking": {
     "selectedServices": "Services Sélectionnés",
@@ -70,7 +80,8 @@
     "myBookings": "Mes Réservations",
     "manageBookings": "Gérer les Réservations",
     "adminPanel": "Panneau Admin",
-    "getStarted": "Commencer"
+    "getStarted": "Commencer",
+    "manageAccount": "Gérer le compte"
   },
   "nav": {
     "home": "Accueil",
@@ -365,7 +376,41 @@
     "noMatchingBookings": "Aucune réservation ne correspond à vos filtres actuels. Essayez d'ajuster vos critères de recherche.",
     "noBookingsYet": "Vous n'avez pas encore effectué de réservation. Commencez par réserver un service de beauté !",
     "bookService": "Réserver un Service",
-    "salonBookingUnavailable": "Les détails de réservation du salon ne sont actuellement pas disponibles."
+    "salonBookingUnavailable": "Les détails de réservation du salon ne sont actuellement pas disponibles.",
+    "details": {
+      "backToBookings": "Retour aux réservations",
+      "bookingId": "Réservation #",
+      "bookedOn": "Réservé le",
+      "downloadInvoice": "Télécharger la facture",
+      "assignedBeautician": "Esthéticienne assignée",
+      "beauticianAssignedDesc": "Une esthéticienne sera assignée sous peu par le responsable.",
+      "scheduledTime": "Heure prévue",
+      "location": "Lieu",
+      "orderSummary": "Résumé de la commande",
+      "totalAmount": "Montant total",
+      "salonDetails": "Détails du salon",
+      "customerDetails": "Détails du client",
+      "markServiceCompleted": "Marquer le service comme terminé",
+      "completionWarning": "Veuillez cliquer ici UNIQUEMENT après que l'esthéticienne ait terminé le service.",
+      "liveTracking": "Suivi en direct",
+      "steps": {
+        "paymentSuccess": "Paiement réussi",
+        "beauticianAssigned": "Esthéticienne assignée",
+        "serviceCompleted": "Service terminé",
+        "beauticianAssignedSmall": "Esthéticienne assignée",
+        "bookingConfirmed": "Réservation confirmée",
+        "inProgress": "En cours"
+      },
+      "generatingInvoice": "Génération de la facture...",
+      "invoiceReady": "Facture prête ! Téléchargement...",
+      "failedToGenerateInvoice": "Échec de la génération de la facture",
+      "errorDownloadingInvoice": "Erreur lors du téléchargement de la facture",
+      "confirmCompletion": "Êtes-vous sûr de vouloir marquer ce service comme terminé ? Cela finalisera la réservation.",
+      "updatingStatus": "Mise à jour du statut de la réservation...",
+      "serviceMarkedCompleted": "Service marqué comme terminé !",
+      "failedToUpdateStatus": "Échec de la mise à jour du statut",
+      "failedToLoadDetails": "Échec du chargement des détails de la réservation"
+    }
   },
   "profile": {
     "title": "Mon Profil",
@@ -384,7 +429,11 @@
     "cancel": "Annuler",
     "saving": "Enregistrement...",
     "profileUpdated": "Profil mis à jour avec succès !",
-    "updateFailed": "Échec de la mise à jour du profil. Veuillez réessayer."
+    "updateFailed": "Échec de la mise à jour du profil. Veuillez réessayer.",
+    "contactInfo": "Informations de contact",
+    "preferences": "Préférences",
+    "success": "Profil mis à jour avec succès !",
+    "error": "Échec de la mise à jour du profil. Veuillez réessayer."
   },
   "atHome": {
     "intro": {
@@ -573,7 +622,11 @@
     "social": {
       "title": "Suivez-Nous"
     },
-    "copyright": "© 2025 Home Bonzenga. Tous droits réservés."
+    "copyright": "© 2025 Home Bonzenga. Tous droits réservés.",
+    "brand": {
+      "subtitle": "Services de beauté premium",
+      "name": "HOME BONZENGA"
+    }
   },
   "language": {
     "english": "Anglais",
@@ -878,35 +931,6 @@
     "searchServices": "Rechercher des Services"
   },
   "manager": {
-    "pending": {
-      "pageTitle": "Candidatures vendeurs en attente",
-      "pageSubtitle": "Examinez et approuvez les candidatures des vendeurs",
-      "statusCount": "{{count}} en attente",
-      "statusPending": "En attente d'approbation",
-      "searchPlaceholder": "Rechercher par nom de boutique, propriétaire ou ville...",
-      "approve": "Approuver",
-      "reject": "Refuser",
-      "loadSuccess": "Chargement de {{count}} vendeur(s) en attente",
-      "loadError": "Échec du chargement des vendeurs en attente. Assurez-vous que le serveur est en cours d'exécution.",
-      "toastApproveSuccess": "Vendeur approuvé avec succès ! E-mail envoyé.",
-      "toastRejectSuccess": "Vendeur refusé avec succès. E-mail envoyé.",
-      "toastApproveDescription": "Le vendeur peut maintenant accéder à son tableau de bord.",
-      "toastRejectDescription": "Un e-mail de refus a été envoyé au vendeur.",
-      "toastApproveError": "Échec de l'approbation du vendeur. Veuillez réessayer.",
-      "toastRejectError": "Échec du refus du vendeur. Veuillez réessayer.",
-      "rejectDialogTitle": "Refuser la candidature",
-      "rejectDialogDescription": "Voulez-vous vraiment refuser cette candidature ? Un e-mail sera envoyé au vendeur.",
-      "rejectionReasonLabel": "Motif du refus (optionnel)",
-      "rejectionReasonPlaceholder": "ex. La candidature ne correspond pas à nos critères actuels...",
-      "rejectionReasonHint": "Ce motif sera inclus dans l'e-mail de refus envoyé au vendeur.",
-      "confirmRejection": "Confirmer le refus",
-      "processing": "Traitement...",
-      "emptyTitle": "Aucune candidature en attente",
-      "emptyFiltered": "Aucun vendeur ne correspond à vos filtres.",
-      "emptyDefault": "Toutes les candidatures ont été examinées."
-    }
-  },
-  "manager": {
     "dashboard": {
       "title": "Tableau de Bord Manager",
       "welcome": "Bon retour, {{name}} ! Gérez les affectations et surveillez les opérations.",
@@ -940,6 +964,33 @@
       "review_applications": "Examiner les demandes",
       "all_vendors": "Tous les Vendeurs",
       "manage_vendors": "Gérer les vendeurs"
+    },
+    "pending": {
+      "pageTitle": "Demandes de prestataires en attente",
+      "pageSubtitle": "Examiner et approuver les demandes d'inscription des prestataires",
+      "statusCount": "{{count}} en attente",
+      "statusPending": "En attente d'approbation",
+      "searchPlaceholder": "Rechercher par nom de salon, nom du propriétaire ou ville...",
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "loadSuccess": "{{count}} prestataire(s) en attente chargé(s)",
+      "loadError": "Échec du chargement des prestataires en attente. Veuillez vérifier que le serveur backend fonctionne.",
+      "toastApproveSuccess": "Prestataire approuvé avec succès ! Notification par e-mail envoyée.",
+      "toastRejectSuccess": "Prestataire rejeté avec succès. Notification par e-mail envoyée.",
+      "toastApproveDescription": "Le prestataire peut maintenant accéder à son tableau de bord.",
+      "toastRejectDescription": "E-mail de rejet envoyé au prestataire.",
+      "toastApproveError": "Échec de l'approbation du prestataire. Veuillez réessayer.",
+      "toastRejectError": "Échec du rejet du prestataire. Veuillez réessayer.",
+      "rejectDialogTitle": "Rejeter la demande du prestataire",
+      "rejectDialogDescription": "Êtes-vous sûr de vouloir rejeter cette demande de prestataire ? Le prestataire recevra une notification par e-mail.",
+      "rejectionReasonLabel": "Motif du rejet (facultatif)",
+      "rejectionReasonPlaceholder": "ex. : La demande ne répond pas à nos exigences actuelles...",
+      "rejectionReasonHint": "Ce motif sera inclus dans l'e-mail de rejet envoyé au prestataire.",
+      "confirmRejection": "Confirmer le rejet",
+      "processing": "Traitement en cours...",
+      "emptyTitle": "Aucune demande en attente",
+      "emptyFiltered": "Aucun prestataire ne correspond à vos critères de recherche.",
+      "emptyDefault": "Toutes les demandes de prestataires ont été examinées."
     }
   },
   "admin": {
@@ -995,5 +1046,106 @@
         "manage": "Gérer Produits Principaux"
       }
     }
+  },
+  "aboutPage": {
+    "heroTitle": "À Propos de Nous",
+    "heroSubtitle": "Découvrez notre histoire, notre mission et l'équipe derrière nos services de beauté.",
+    "getStarted": "Commencer",
+    "storyTitle": "Notre Histoire",
+    "storyText": "Fondée avec une passion pour la beauté et la commodité, notre entreprise met en relation les clients avec des esthéticiennes certifiées et des salons de premier choix. Nous visons à rendre les expériences de beauté premium accessibles, sûres et agréables pour tous.",
+    "valuesTitle": "Nos Valeurs & Réalisations",
+    "valuesSubtitle": "Nous sommes fiers de nos réalisations et des valeurs qui guident notre équipe.",
+    "milestones": {
+      "team": {
+        "title": "Notre Équipe",
+        "description": "Une équipe passionnée d'esthéticiennes certifiées et de professionnels engagés à offrir des services de beauté de premier ordre."
+      },
+      "mission": {
+        "title": "Notre Mission",
+        "description": "Rendre les services de beauté premium accessibles et pratiques pour tous, à tout moment, n'importe où."
+      },
+      "achievements": {
+        "title": "Nos Réalisations",
+        "description": "Plus de 10 000 clients satisfaits, des partenariats avec des salons de premier choix et de nombreux prix de l'industrie."
+      },
+      "vision": {
+        "title": "Notre Vision",
+        "description": "Étendre nos services à l'échelle nationale tout en maintenant la qualité, la sécurité et la satisfaction des clients."
+      }
+    },
+    "ctaTitle": "Rejoignez-nous Aujourd'hui",
+    "ctaText": "Découvrez les meilleurs services de beauté avec notre équipe certifiée, à domicile ou dans des salons de premier choix.",
+    "ctaButton": "Réserver un Service"
+  },
+  "cookiePolicyPage": {
+    "title": "Politique relative aux Cookies",
+    "subtitle": "Transparence sur la façon dont nous utilisons les cookies et les technologies de suivi pour améliorer votre expérience sur HOME BONZENGA.",
+    "managePreferences": "Gérer les préférences de cookies",
+    "intro": "Cette politique relative aux cookies explique comment HOME BONZENGA (« nous », « notre ») utilise des cookies et des technologies similaires pour vous reconnaître lorsque vous visitez notre site web. Elle explique ce que sont ces technologies et pourquoi nous les utilisons, ainsi que vos droits pour contrôler leur utilisation.",
+    "whatAreCookies": {
+      "title": "Que sont les Cookies ?",
+      "p1": "Les cookies sont de petits fichiers de données placés sur votre ordinateur ou appareil mobile lorsque vous visitez un site web. Les cookies sont largement utilisés par les propriétaires de sites web afin de faire fonctionner leurs sites, ou de les faire fonctionner plus efficacement, ainsi que pour fournir des informations de rapport.",
+      "p2": "Les cookies placés par le propriétaire du site web (dans ce cas, HOME BONZENGA) sont appelés « cookies propriétaires ». Les cookies placés par des parties autres que le propriétaire du site sont appelés « cookies tiers ». Les cookies tiers permettent de fournir des fonctionnalités tierces sur ou via le site web (par exemple, la publicité, le contenu interactif et l'analyse)."
+    },
+    "types": {
+      "title": "Types de Cookies que Nous Utilisons",
+      "necessary": {
+        "title": "Cookies Strictement Nécessaires",
+        "description": "Ces cookies sont essentiels pour naviguer sur le site web et utiliser ses fonctionnalités, telles que l'accès aux zones sécurisées du site. Sans ces cookies, des services tels que les paniers d'achat ou la facturation électronique ne peuvent pas être fournis."
+      },
+      "functional": {
+        "title": "Cookies Fonctionnels",
+        "description": "Ces cookies permettent au site web de se souvenir des choix que vous faites (comme votre nom d'utilisateur, votre langue ou votre région) et de fournir des fonctionnalités améliorées et plus personnelles."
+      },
+      "analytics": {
+        "title": "Cookies d'Analyse",
+        "description": "Ces cookies collectent des informations sur la façon dont vous utilisez un site web, comme les pages que vous avez visitées et les liens sur lesquels vous avez cliqué. Aucune de ces informations ne peut être utilisée pour vous identifier. Elles sont toutes agrégées et donc anonymisées."
+      },
+      "marketing": {
+        "title": "Cookies Marketing",
+        "description": "Ces cookies suivent votre activité en ligne pour aider les annonceurs à diffuser des publicités plus pertinentes ou à limiter le nombre de fois où vous voyez une publicité. Ces cookies peuvent partager ces informations avec d'autres organisations ou annonceurs."
+      }
+    },
+    "howToControl": {
+      "title": "Comment Contrôler les Cookies",
+      "p1": "Vous avez le droit de décider d'accepter ou de refuser les cookies. Vous pouvez exercer vos droits en matière de cookies en définissant vos préférences dans le Gestionnaire de Consentement aux Cookies. Celui-ci vous permet de sélectionner les catégories de cookies que vous acceptez ou refusez. Les cookies essentiels ne peuvent pas être refusés car ils sont strictement nécessaires pour vous fournir des services.",
+      "p2": "Le Gestionnaire de Consentement aux Cookies se trouve dans la bannière de notification et sur notre site web. Si vous choisissez de refuser les cookies, vous pouvez toujours utiliser notre site web, bien que votre accès à certaines fonctionnalités et zones de notre site puisse être limité.",
+      "openSettings": "Ouvrir les Paramètres des Cookies"
+    },
+    "contact": {
+      "title": "Des questions sur cette politique ?",
+      "text": "Si vous avez des questions concernant notre utilisation des cookies ou d'autres technologies, veuillez nous envoyer un e-mail."
+    }
+  },
+  "contactPage": {
+    "heroTitle": "Contactez-nous",
+    "heroSubtitle": "Des questions ? Nous sommes là pour vous aider. Contactez-nous à tout moment !",
+    "methodsTitle": "Comment Nous Joindre",
+    "methodsSubtitle": "Choisissez la meilleure méthode pour contacter notre équipe",
+    "methods": {
+      "location": {
+        "title": "HOME BONZENGA (HBZ)",
+        "description": "Notre Emplacement"
+      },
+      "email": {
+        "title": "Support par E-mail",
+        "description": "Contactez-nous par e-mail"
+      },
+      "phone": {
+        "title": "Support Téléphonique",
+        "description": "Parlez avec notre équipe"
+      }
+    },
+    "formTitle": "Envoyez-nous un Message",
+    "namePlaceholder": "Votre Nom",
+    "emailPlaceholder": "Votre E-mail",
+    "messagePlaceholder": "Votre Message",
+    "sending": "Envoi en cours...",
+    "sendMessage": "Envoyer le Message",
+    "successToast": "Votre message a été envoyé. Nous vous répondrons bientôt.",
+    "errorToast": "Échec de l'envoi de votre message. Veuillez réessayer plus tard.",
+    "ctaTitle": "Besoin d'une Assistance Immédiate ?",
+    "ctaText": "Appelez notre équipe de support pour une aide instantanée.",
+    "ctaButton": "Contacter le Support"
   }
 }

@@ -1046,5 +1046,106 @@
         "manage": "Manage Master Products"
       }
     }
+  },
+  "aboutPage": {
+    "heroTitle": "About Us",
+    "heroSubtitle": "Learn more about our story, mission, and the team behind our beauty services.",
+    "getStarted": "Get Started",
+    "storyTitle": "Our Story",
+    "storyText": "Founded with a passion for beauty and convenience, our company connects customers with certified beauticians and top-rated salons. We aim to make premium beauty experiences accessible, safe, and enjoyable for everyone.",
+    "valuesTitle": "Our Values & Achievements",
+    "valuesSubtitle": "We are proud of our milestones and the values that guide our team.",
+    "milestones": {
+      "team": {
+        "title": "Our Team",
+        "description": "A passionate team of certified beauticians and professionals committed to delivering top-notch beauty services."
+      },
+      "mission": {
+        "title": "Our Mission",
+        "description": "To make premium beauty services accessible and convenient for everyone, anytime, anywhere."
+      },
+      "achievements": {
+        "title": "Our Achievements",
+        "description": "Over 10,000 satisfied customers, partnerships with top-rated salons, and numerous industry awards."
+      },
+      "vision": {
+        "title": "Our Vision",
+        "description": "Expanding our services nationwide while maintaining quality, safety, and customer satisfaction."
+      }
+    },
+    "ctaTitle": "Join Us Today",
+    "ctaText": "Experience the best beauty services with our certified team, whether at home or in top-rated salons.",
+    "ctaButton": "Book a Service"
+  },
+  "cookiePolicyPage": {
+    "title": "Cookie Policy",
+    "subtitle": "Transparency about how we use cookies and tracking technologies to improve your experience on HOME BONZENGA.",
+    "managePreferences": "Manage Cookie Preferences",
+    "intro": "This Cookie Policy explains how HOME BONZENGA (\"we\", \"us\", and \"our\") uses cookies and similar technologies to recognize you when you visit our website. It explains what these technologies are and why we use them, as well as your rights to control our use of them.",
+    "whatAreCookies": {
+      "title": "What are Cookies?",
+      "p1": "Cookies are small data files that are placed on your computer or mobile device when you visit a website. Cookies are widely used by website owners in order to make their websites work, or to work more efficiently, as well as to provide reporting information.",
+      "p2": "Cookies set by the website owner (in this case, HOME BONZENGA) are called \"first-party cookies\". Cookies set by parties other than the website owner are called \"third-party cookies\". Third-party cookies enable third-party features or functionality to be provided on or through the website (e.g., advertising, interactive content, and analytics)."
+    },
+    "types": {
+      "title": "Types of Cookies We Use",
+      "necessary": {
+        "title": "Strictly Necessary Cookies",
+        "description": "These cookies are essential for you to browse the website and use its features, such as accessing secure areas of the site. Without these cookies, services like shopping baskets or e-billing cannot be provided."
+      },
+      "functional": {
+        "title": "Functional Cookies",
+        "description": "These cookies allow the website to remember choices you make (such as your username, language, or the region you are in) and provide enhanced, more personal features."
+      },
+      "analytics": {
+        "title": "Analytics Cookies",
+        "description": "These cookies collect information about how you use a website, like which pages you visited and which links you clicked on. None of this information can be used to identify you. It is all aggregated and, therefore, anonymized."
+      },
+      "marketing": {
+        "title": "Marketing Cookies",
+        "description": "These cookies track your online activity to help advertisers deliver more relevant advertising or to limit how many times you see an ad. These cookies can share that information with other organizations or advertisers."
+      }
+    },
+    "howToControl": {
+      "title": "How to Control Cookies",
+      "p1": "You have the right to decide whether to accept or reject cookies. You can exercise your cookie rights by setting your preferences in the Cookie Consent Manager. The Cookie Consent Manager allows you to select which categories of cookies you accept or reject. Essential cookies cannot be rejected as they are strictly necessary to provide you with services.",
+      "p2": "The Cookie Consent Manager can be found in the notification banner and on our website. If you choose to reject cookies, you may still use our website though your access to some functionality and areas of our website may be restricted.",
+      "openSettings": "Open Cookie Settings"
+    },
+    "contact": {
+      "title": "Questions about this policy?",
+      "text": "If you have any questions about our use of cookies or other technologies, please email us."
+    }
+  },
+  "contactPage": {
+    "heroTitle": "Contact Us",
+    "heroSubtitle": "Have questions? We're here to help. Reach out to us anytime!",
+    "methodsTitle": "How to Reach Us",
+    "methodsSubtitle": "Choose the best method to get in touch with our team",
+    "methods": {
+      "location": {
+        "title": "HOME BONZENGA (HBZ)",
+        "description": "Our Location"
+      },
+      "email": {
+        "title": "Email Support",
+        "description": "Contact us via email"
+      },
+      "phone": {
+        "title": "Phone Support",
+        "description": "Speak with our team"
+      }
+    },
+    "formTitle": "Send Us a Message",
+    "namePlaceholder": "Your Name",
+    "emailPlaceholder": "Your Email",
+    "messagePlaceholder": "Your Message",
+    "sending": "Sending...",
+    "sendMessage": "Send Message",
+    "successToast": "Your message has been sent. We'll get back to you soon.",
+    "errorToast": "Failed to send your message. Please try again later.",
+    "ctaTitle": "Need Immediate Assistance?",
+    "ctaText": "Call our support team for instant help.",
+    "ctaButton": "Contact Support"
   }
 }

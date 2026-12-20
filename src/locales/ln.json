@@ -27,12 +27,22 @@
   "errors": {
     "failedToLoad": "Kokanga ya ba données ekweyi",
     "selectService": "Pona mosala moko na nsuka moke",
-    "somethingWentWrong": "Likambo moko ebongani te"
+    "somethingWentWrong": "Likambo moko ebongani te",
+    "generic": "Likambo moko ekweyi. Meka lisusu.",
+    "network": "Likama ya réseau. Tala connexion na yo.",
+    "unauthorized": "Ozali na ndingisa te ya kosala likambo oyo.",
+    "notFound": "Eloko oyo ozali koluka emonani te.",
+    "validation": "Tala malamu ba makambo oyo otie mpe meka lisusu.",
+    "server": "Likama ya serveur. Meka lisusu na nsima."
   },
   "success": {
     "addedToCart": "{{item}} ebakisami na panier",
     "removedFromCart": "Elongwami na panier",
-    "updated": "Ebongolami malamu"
+    "updated": "Ebongolami malamu",
+    "generic": "Likambo esili malamu!",
+    "saved": "Bobongisi ebombami malamu!",
+    "deleted": "Eloko elongolami malamu!",
+    "created": "Eloko esalemi malamu!"
   },
   "booking": {
     "selectedServices": "Misala oyo Eponami",
@@ -70,7 +80,8 @@
     "myBookings": "Mikolo na ngai ya kokutana",
     "manageBookings": "Kotambwisa Mikolo ya Kokutana",
     "adminPanel": "Esika ya Admin",
-    "getStarted": "Kobanda"
+    "getStarted": "Kobanda",
+    "manageAccount": "Kobongisa Compte"
   },
   "nav": {
     "home": "Ndako",
@@ -365,7 +376,41 @@
     "noMatchingBookings": "Mokolo ya kokutana moko te ekokani na ba filtres na yo. Meka kobongola ba critères na yo.",
     "noBookingsYet": "Obongisi mokolo ya kokutana moko te naino. Banda na kobongisa mosala ya kitoko!",
     "bookService": "Kobongisa Mosala",
-    "salonBookingUnavailable": "Makambo ya mokolo ya kokutana ya salon ezali te sikoyo."
+    "salonBookingUnavailable": "Makambo ya mokolo ya kokutana ya salon ezali te sikoyo.",
+    "details": {
+      "backToBookings": "Kozonga na ba Réservations",
+      "bookingId": "Réservation #",
+      "bookedOn": "Esalemaki na",
+      "downloadInvoice": "Kokita Facture",
+      "assignedBeautician": "Mwasi ya kitoko apesami",
+      "beauticianAssignedDesc": "Mwasi ya kitoko akopesama kala mingi te na manager.",
+      "scheduledTime": "Ngonga ekatama",
+      "location": "Esika",
+      "orderSummary": "Mwa ebongiseli ya commande",
+      "totalAmount": "Mbongo nyonso",
+      "salonDetails": "Ba détails ya Salon",
+      "customerDetails": "Ba détails ya client",
+      "markServiceCompleted": "Kolakisa ete service esili",
+      "completionWarning": "Finela wana kaka sima ya mwasi ya kitoko kosilisa mosala.",
+      "liveTracking": "Bolandi na ntango oyo",
+      "steps": {
+        "paymentSuccess": "Paiement esili malamu",
+        "beauticianAssigned": "Mwasi ya kitoko apesami",
+        "serviceCompleted": "Service esili",
+        "beauticianAssignedSmall": "Mwasi ya kitoko apesami",
+        "bookingConfirmed": "Réservation endimami",
+        "inProgress": "Ezali kokoma"
+      },
+      "generatingInvoice": "Kosala facture...",
+      "invoiceReady": "Facture esili! Kokita...",
+      "failedToGenerateInvoice": "Kosala facture elongaki te",
+      "errorDownloadingInvoice": "Likama na kokita facture",
+      "confirmCompletion": "Ozali na ya solo ete olingi kolakisa service oyo lokola esili? Yango ekosilisa réservation.",
+      "updatingStatus": "Kobongisa statut ya réservation...",
+      "serviceMarkedCompleted": "Service elakisami lokola esili!",
+      "failedToUpdateStatus": "Kobongisa statut elongaki te",
+      "failedToLoadDetails": "Kozwa ba détails ya réservation elongaki te"
+    }
   },
   "profile": {
     "title": "Profil na Ngai",
@@ -384,7 +429,11 @@
     "cancel": "Kotika",
     "saving": "Ezali kobomba...",
     "profileUpdated": "Profil ebongolami malamu!",
-    "updateFailed": "Kobongola profil ekweyi. Komeka lisusu."
+    "updateFailed": "Kobongola profil ekweyi. Komeka lisusu.",
+    "contactInfo": "Ba Informations ya kokutana",
+    "preferences": "Bolingi",
+    "success": "Profile ebongisami malamu!",
+    "error": "Kobongisa profile elongaki te. Meka lisusu."
   },
   "atHome": {
     "intro": {
@@ -573,7 +622,11 @@
     "social": {
       "title": "Kolanda Biso"
     },
-    "copyright": "© 2025 Home Bonzenga. Makoki nyonso ebatelami."
+    "copyright": "© 2025 Home Bonzenga. Makoki nyonso ebatelami.",
+    "brand": {
+      "subtitle": "Ba Services ya Kitoko ya Likolo",
+      "name": "HOME BONZENGA"
+    }
   },
   "language": {
     "english": "Anglais",
@@ -993,5 +1046,106 @@
         "manage": "Bongisa Biloko Minene"
       }
     }
+  },
+  "aboutPage": {
+    "heroTitle": "Mpo na Biso",
+    "heroSubtitle": "Yeba lisusu lisolo na biso, mokano na biso, mpe ekipe oyo ezali sima ya ba services na biso ya kitoko.",
+    "getStarted": "Kobanda",
+    "storyTitle": "Lisolo na Biso",
+    "storyText": "Esimbami na bolingo mpo na kitoko mpe bopesi mabaku, société na biso ekangisaka ba clients na ba mwasi ya kitoko ba certifié mpe ba salon ya malamu mingi. Tolingi kopesa ba expérience ya kitoko ya likolo na ndenge ya pete, ya libateli, mpe ya esengo mpo na bato nyonso.",
+    "valuesTitle": "Ba Valeurs & Misala na Biso",
+    "valuesSubtitle": "Tozali na lolendo ya misala na biso mpe ba valeurs oyo ezali kokamba ekipe na biso.",
+    "milestones": {
+      "team": {
+        "title": "Ekipe na Biso",
+        "description": "Ekipe moko ya molende ya ba mwasi ya kitoko ba certifié mpe ba professionnel oyo bamipesi mpo na kopesa ba services ya kitoko ya malamu mingi."
+      },
+      "mission": {
+        "title": "Mokano na Biso",
+        "description": "Kopesa ba services ya kitoko ya likolo na ndenge ya kokoka mpe ya pete mpo na bato nyonso, ntango nyonso, esika nyonso."
+      },
+      "achievements": {
+        "title": "Misala na Biso",
+        "description": "Koleka ba clients 10,000 oyo basepeli, bo partenaire na ba salon ya malamu mingi, mpe ba prix ebele ya industrie."
+      },
+      "vision": {
+        "title": "Vision na Biso",
+        "description": "Kopanza ba services na biso na ekolo mobimba na kobatela qualité, libateli, mpe esengo ya ba clients."
+      }
+    },
+    "ctaTitle": "Sangana na Biso Lelo",
+    "ctaText": "Zwa ba services ya kitoko ya malamu koleka elongo na ekipe na biso ba certifié, ezala na ndako to na ba salon ya malamu mingi.",
+    "ctaButton": "Ko réserver Service"
+  },
+  "cookiePolicyPage": {
+    "title": "Politique ya ba Cookies",
+    "subtitle": "Bosolo mpo na ndenge tozali kosalela ba cookies mpe ba technologie ya bolandi mpo na kobongisa expérience na yo na HOME BONZENGA.",
+    "managePreferences": "Kobongisa ba Préférences ya Cookies",
+    "intro": "Politique oyo ya ba cookies elimbolaka ndenge HOME BONZENGA (\"biso\", \"na biso\") esalelaka ba cookies mpe ba technologie ya ndenge moko mpo na koyeba yo tango oyo oyei na site na biso. Elimbolaka nini ba technologie wana ezali mpe ntina tosalelaka yango, elongo na ba droit na yo mpo na kokamba bosaleli na yango.",
+    "whatAreCookies": {
+      "title": "Ba Cookies Ezali Nini?",
+      "p1": "Ba cookies ezali ba fichier ya mike oyo etiami na ordinateur to téléphone na yo tango ozali kotala site moko. Ba propriétaire ya ba site basalelaka ba cookies mingi mpo na kosala ete ba site na bango esala malamu, to esala malamu koleka, mpe mpo na kopesa ba rapport.",
+      "p2": "Ba cookies oyo propriétaire ya site (awa, HOME BONZENGA) atiaka ebengami \"cookies ya liboso\". Ba cookies oyo batu misusu batiaka ebengami \"cookies ya mibale\". Ba cookies ya mibale epesaka nzela na ba fonctionnalité ya misusu na kati to na nzela ya site (lokola publicité, contenu, mpe analyse)."
+    },
+    "types": {
+      "title": "Ba Ndenge ya Cookies Tosalelaka",
+      "necessary": {
+        "title": "Ba Cookies ya Bosembo Mpenza",
+        "description": "Ba cookies oyo ezali na tina mpo na kotambola na site mpe kosalela ba fonctionnalité na yango, lokola kokota na ba esika ya libateli ya site. Soki ba cookies oyo ezali te, ba services lokola panier ya kosomba to facture ya électronique ekoki kopesama te."
+      },
+      "functional": {
+        "title": "Ba Cookies ya Fonctionnalité",
+        "description": "Ba cookies oyo epesaka nzela na site kokanisa maponami na yo (lokola nkombo na yo, monoko, to région na yo) mpe kopesa ba fonctionnalité ya malamu koleka mpe ya moto na moto."
+      },
+      "analytics": {
+        "title": "Ba Cookies ya Analyse",
+        "description": "Ba cookies oyo ekongolaka ba makambo na ndenge osalelaka site, lokola ba page oyo otali mpe ba lien oyo ofineli. Ata moko ya ba makambo wana ekoki kosalelama te mpo na koyeba yo. Nyonso esangisami mpe ebombami na kozanga nkombo."
+      },
+      "marketing": {
+        "title": "Ba Cookies ya Marketing",
+        "description": "Ba cookies oyo elandaka boyokani na yo na internet mpo na kosalisa ba annonceur kopesa publicité ya malamu koleka to kokanga mbala boni omoni publicité moko. Ba cookies oyo ekoki kokabola makambo wana na ba organisation to ba annonceur misusu."
+      }
+    },
+    "howToControl": {
+      "title": "Ndenge ya Kokamba ba Cookies",
+      "p1": "Ozali na droit ya kopona soki olingi kondima to koboya ba cookies. Okoki kosalela ba droit na yo na kotia ba préférence na yo na kati ya Gestionnaire ya Consentement ya Cookies. Yango epesaka nzela na yo kopona ba catégorie ya cookies oyo olingi kondima to koboya. Ba cookies ya bosembo mpenza ekoki koboyama te mpo ezali na tina mingi mpo na kopesa yo ba services.",
+      "p2": "Gestionnaire ya Consentement ya Cookies ezali komonana na banner ya notification mpe na site na biso. Soki opona koboya ba cookies, okoki kaka kosalela site na biso atako nzela na yo na ba fonctionnalité to ba esika mosusu ekoki kozala na bokangami.",
+      "openSettings": "Kofungola ba Paramètre ya Cookies"
+    },
+    "contact": {
+      "title": "Mituna na ntina ya politique oyo?",
+      "text": "Soki ozali na mituna na ntina ya bosaleli na biso ya cookies to ba technologie misusu, tindela biso email."
+    }
+  },
+  "contactPage": {
+    "heroTitle": "Kokutana na Biso",
+    "heroSubtitle": "Ozali na mituna? Tozali awa mpo na kosalisa yo. Kutana na biso ntango nyonso!",
+    "methodsTitle": "Ndenge ya Kokutana na Biso",
+    "methodsSubtitle": "Pona ndenge ya malamu koleka mpo na kokutana na ekipe na biso",
+    "methods": {
+      "location": {
+        "title": "HOME BONZENGA (HBZ)",
+        "description": "Esika na Biso"
+      },
+      "email": {
+        "title": "Lisungi na Email",
+        "description": "Kutana na biso na email"
+      },
+      "phone": {
+        "title": "Lisungi na Téléphone",
+        "description": "Solola na ekipe na biso"
+      }
+    },
+    "formTitle": "Tindela Biso Message",
+    "namePlaceholder": "Nkombo na Yo",
+    "emailPlaceholder": "Email na Yo",
+    "messagePlaceholder": "Message na Yo",
+    "sending": "Ezali kotindama...",
+    "sendMessage": "Kotinda Message",
+    "successToast": "Message na yo etindami. Tokozongisela yo eyano kala mingi te.",
+    "errorToast": "Kotinda message na yo elongaki te. Meka lisusu na nsima.",
+    "ctaTitle": "Olingi Lisungi Noki?",
+    "ctaText": "Benga ekipe na biso ya lisungi mpo na lisalisi ya noki.",
+    "ctaButton": "Kokutana na Lisungi"
   }
 }
