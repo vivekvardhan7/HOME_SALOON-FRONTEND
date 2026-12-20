@@ -47,6 +47,14 @@ interface FinanceEntity {
         paid: number;
         balance: number;
     };
+    lifetime: {
+        total_services: number;
+        gross: number;
+        commission: number;
+        net_payable: number;
+        paid: number;
+        balance: number;
+    };
     subscription: {
         status: 'PAID' | 'UNPAID';
         amount: number;
@@ -297,13 +305,14 @@ export default function AdminFinancePage() {
                         <th className="p-3 text-right">Net Payable</th>
                         <th className="p-3 text-right">Paid</th>
                         <th className="p-3 text-right">Balance</th>
+                        <th className="p-3 text-right border-l" title="Total owed across all months, not just the one selected above">Lifetime Balance</th>
                         <th className="p-3 text-center">Sub ($10)</th>
                         <th className="p-3 text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody className="divide-y">
                     {entities.length === 0 ? (
-                        <tr><td colSpan={10} className="p-4 text-center text-muted-foreground">No data. Click "Generate Statements".</td></tr>
+                        <tr><td colSpan={11} className="p-4 text-center text-muted-foreground">No data. Click "Generate Statements".</td></tr>
                     ) : entities.map((e) => (
                         <tr key={e.id} className={!e.status.is_active ? "bg-red-50" : ""}>
                             <td className="p-3 font-medium">
@@ -323,6 +332,7 @@ export default function AdminFinancePage() {
                             <td className="p-3 text-right font-bold">${e.financials.net_payable.toFixed(2)}</td>
                             <td className="p-3 text-right text-green-600">${e.financials.paid.toFixed(2)}</td>
                             <td className="p-3 text-right font-bold text-orange-600">${e.financials.balance.toFixed(2)}</td>
+                            <td className="p-3 text-right font-bold text-orange-700 border-l">${e.lifetime.balance.toFixed(2)}</td>
                             <td className="p-3 text-center">
                                 {e.subscription.status === 'PAID' ? (
                                     <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">PAID</Badge>
