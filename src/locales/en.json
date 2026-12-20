@@ -1252,5 +1252,21 @@
       }
     },
     "backButton": "Back to At-Home Services"
+  },
+  "atHomeSelectionPage": {
+    "title": "Select Your Services",
+    "subtitle": "Customise your at-home beauty experience by selecting the services and optional products you need.",
+    "servicesOnly": "Services Only",
+    "servicesAndProducts": "Services + Products",
+    "loading": "Curating available options...",
+    "availableServices": "Available Services",
+    "duration": "Duration",
+    "price": "Price",
+    "selectService": "Select Service",
+    "availableProducts": "Available Products",
+    "bookingPreview": "Booking Preview",
+    "selected": "Selected",
+    "proceed": "Proceed",
+    "loadError": "Failed to load selection items"
   }
 }

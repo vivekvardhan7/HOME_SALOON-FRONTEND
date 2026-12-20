@@ -1252,5 +1252,21 @@
       }
     },
     "backButton": "Kozonga na ba Services ya Ndako"
+  },
+  "atHomeSelectionPage": {
+    "title": "Pona ba Services na Yo",
+    "subtitle": "Bongisa expérience na yo ya kitoko na ndako na kopona ba services mpe ba produits ya option oyo osengeli na yango.",
+    "servicesOnly": "Kaka ba Services",
+    "servicesAndProducts": "Ba Services + Ba Produits",
+    "loading": "Ezali kopona ba options oyo ezali...",
+    "availableServices": "Ba Services oyo Ezali",
+    "duration": "Ntango",
+    "price": "Talo",
+    "selectService": "Pona Service",
+    "availableProducts": "Ba Produits oyo Ezali",
+    "bookingPreview": "Botali ya Réservation",
+    "selected": "Eponami",
+    "proceed": "Kokoba",
+    "loadError": "Kozwa ba éléments ya sélection elongaki te"
   }
 }

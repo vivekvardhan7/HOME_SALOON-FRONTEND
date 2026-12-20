@@ -1252,5 +1252,21 @@
       }
     },
     "backButton": "Retour aux Services à Domicile"
+  },
+  "atHomeSelectionPage": {
+    "title": "Sélectionnez Vos Services",
+    "subtitle": "Personnalisez votre expérience de beauté à domicile en sélectionnant les services et produits optionnels dont vous avez besoin.",
+    "servicesOnly": "Services Uniquement",
+    "servicesAndProducts": "Services + Produits",
+    "loading": "Sélection des options disponibles...",
+    "availableServices": "Services Disponibles",
+    "duration": "Durée",
+    "price": "Prix",
+    "selectService": "Sélectionner le Service",
+    "availableProducts": "Produits Disponibles",
+    "bookingPreview": "Aperçu de la Réservation",
+    "selected": "Sélectionné(s)",
+    "proceed": "Continuer",
+    "loadError": "Échec du chargement des éléments de sélection"
   }
 }

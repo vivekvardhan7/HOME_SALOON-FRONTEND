@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -36,6 +37,7 @@ interface Product {
 }
 
 const AtHomeSelectionPage = () => {
+    const { t } = useTranslation();
     const [viewType, setViewType] = useState<'services' | 'both'>('services');
     const [services, setServices] = useState<Service[]>([]);
     const [products, setProducts] = useState<Product[]>([]);
@@ -61,7 +63,7 @@ const AtHomeSelectionPage = () => {
             }
         } catch (error) {
             console.error('Error fetching data:', error);
-            toast.error('Failed to load selection items');
+            toast.error(t('atHomeSelectionPage.loadError'));
         } finally {
             setLoading(false);
         }
@@ -71,9 +73,9 @@ const AtHomeSelectionPage = () => {
         <DashboardLayout>
             <div className="container mx-auto py-8 px-4">
                 <div className="text-center mb-10">
-                    <h1 className="text-4xl font-serif font-bold text-[#4e342e] mb-4">Select Your Services</h1>
+                    <h1 className="text-4xl font-serif font-bold text-[#4e342e] mb-4">{t('atHomeSelectionPage.title')}</h1>
                     <p className="text-[#6d4c41] max-w-xl mx-auto">
-                        Customise your at-home beauty experience by selecting the services and optional products you need.
+                        {t('atHomeSelectionPage.subtitle')}
                     </p>
                 </div>
 
@@ -88,7 +90,7 @@ const AtHomeSelectionPage = () => {
                                 }`}
                         >
                             <Scissors className="w-4 h-4" />
-                            Services Only
+                            {t('atHomeSelectionPage.servicesOnly')}
                         </button>
                         <button
                             onClick={() => setViewType('both')}
@@ -98,7 +100,7 @@ const AtHomeSelectionPage = () => {
                                 }`}
                         >
                             <Package className="w-4 h-4" />
-                            Services + Products
+                            {t('atHomeSelectionPage.servicesAndProducts')}
                         </button>
                     </div>
                 </div>
@@ -106,7 +108,7 @@ const AtHomeSelectionPage = () => {
                 {loading ? (
                     <div className="flex flex-col items-center justify-center py-20 gap-4">
                         <Loader2 className="w-10 h-10 animate-spin text-[#4e342e]" />
-                        <p className="text-[#6d4c41] font-medium animate-pulse">Curating available options...</p>
+                        <p className="text-[#6d4c41] font-medium animate-pulse">{t('atHomeSelectionPage.loading')}</p>
                     </div>
                 ) : (
                     <div className="space-y-12">
@@ -116,7 +118,7 @@ const AtHomeSelectionPage = () => {
                                 <div className="p-2 bg-[#4e342e] rounded-lg">
                                     <Scissors className="w-5 h-5 text-white" />
                                 </div>
-                                <h2 className="text-2xl font-serif font-bold text-[#4e342e]">Available Services</h2>
+                                <h2 className="text-2xl font-serif font-bold text-[#4e342e]">{t('atHomeSelectionPage.availableServices')}</h2>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {services.map(s => (
@@ -139,13 +141,13 @@ const AtHomeSelectionPage = () => {
 
                                             <div className="flex items-center justify-between mt-auto">
                                                 <div className="flex flex-col">
-                                                    <span className="text-xs text-[#8d6e63] font-bold uppercase tracking-wider">Duration</span>
+                                                    <span className="text-xs text-[#8d6e63] font-bold uppercase tracking-wider">{t('atHomeSelectionPage.duration')}</span>
                                                     <span className="flex items-center gap-1 text-[#4e342e] font-serif font-bold">
                                                         <Clock className="w-4 h-4" /> {s.duration_minutes}m
                                                     </span>
                                                 </div>
                                                 <div className="text-right">
-                                                    <span className="text-xs text-[#8d6e63] font-bold uppercase tracking-wider">Price</span>
+                                                    <span className="text-xs text-[#8d6e63] font-bold uppercase tracking-wider">{t('atHomeSelectionPage.price')}</span>
                                                     <p className="text-xl font-serif font-bold text-[#4e342e]">
                                                         ${s.price.toLocaleString()}
                                                     </p>
@@ -153,7 +155,7 @@ const AtHomeSelectionPage = () => {
                                             </div>
 
                                             <Button variant="outline" className="w-full mt-6 border-[#4e342e] text-[#4e342e] hover:bg-[#4e342e] hover:text-white cursor-not-allowed" disabled>
-                                                <Plus className="w-4 h-4 mr-2" /> Select Service
+                                                <Plus className="w-4 h-4 mr-2" /> {t('atHomeSelectionPage.selectService')}
                                             </Button>
                                         </CardContent>
                                     </Card>
@@ -168,7 +170,7 @@ const AtHomeSelectionPage = () => {
                                     <div className="p-2 bg-[#6d4c41] rounded-lg">
                                         <Package className="w-5 h-5 text-white" />
                                     </div>
-                                    <h2 className="text-2xl font-serif font-bold text-[#4e342e]">Available Products</h2>
+                                    <h2 className="text-2xl font-serif font-bold text-[#4e342e]">{t('atHomeSelectionPage.availableProducts')}</h2>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                                     {products.map(p => (
@@ -203,10 +205,10 @@ const AtHomeSelectionPage = () => {
                     <Card className="bg-[#4e342e] text-white overflow-hidden shadow-2xl border-none rounded-2xl">
                         <CardContent className="p-4 flex items-center justify-between">
                             <div>
-                                <p className="text-xs text-[#f8d7da] font-medium uppercase tracking-[3px]">Booking Preview</p>
+                                <p className="text-xs text-[#f8d7da] font-medium uppercase tracking-[3px]">{t('atHomeSelectionPage.bookingPreview')}</p>
                                 <div className="flex items-center gap-4 mt-1">
                                     <div className="flex items-center gap-1 text-sm font-bold opacity-50">
-                                        <Scissors className="w-4 h-4" /> 0 Selected
+                                        <Scissors className="w-4 h-4" /> 0 {t('atHomeSelectionPage.selected')}
                                     </div>
                                     <div className="h-4 w-px bg-white/20" />
                                     <div className="text-lg font-serif">$0.00</div>
@@ -217,7 +219,7 @@ const AtHomeSelectionPage = () => {
                                 className="bg-white text-[#4e342e] hover:bg-[#f8d7da] transition-colors rounded-xl font-bold px-8 cursor-not-allowed"
                                 disabled
                             >
-                                Proceed
+                                {t('atHomeSelectionPage.proceed')}
                                 <ArrowRight className="ml-2 w-5 h-5" />
                             </Button>
                         </CardContent>
