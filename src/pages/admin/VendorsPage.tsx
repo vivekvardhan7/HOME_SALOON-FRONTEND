@@ -59,6 +59,10 @@ interface Vendor {
     averageRating: number;
     totalReviews: number;
   };
+  // true for a signed-up application that has no `vendor` row yet — approving
+  // it goes through the pending-application endpoints (keyed by user id),
+  // not the regular vendor-status endpoint (keyed by vendor id).
+  isPendingApplication?: boolean;
 }
 
 const VendorsPage = () => {
@@ -99,22 +103,57 @@ const VendorsPage = () => {
       // Import adminApi dynamically
       const { adminApi } = await import('@/lib/adminApi');
 
-      const result = await adminApi.getAllVendors();
+      const [vendorsResult, pendingResult] = await Promise.all([
+        adminApi.getAllVendors(),
+        adminApi.getPendingVendors(),
+      ]);
 
-      if (!result.success) {
-        console.error('❌ Admin API returned error:', result.message);
-        throw new Error(result.message || 'Failed to load vendors');
+      if (!vendorsResult.success) {
+        console.error('❌ Admin API returned error:', vendorsResult.message);
+        throw new Error(vendorsResult.message || 'Failed to load vendors');
       }
 
-      if (!result.data || !result.data.vendors) {
-        console.warn('⚠️ No vendors in API response');
-        setVendors([]);
-        setLoading(false);
-        return;
+      const approvedVendors: Vendor[] = vendorsResult.data?.vendors || [];
+
+      if (!pendingResult.success) {
+        console.warn('⚠️ Could not load pending vendor applications:', pendingResult.message);
       }
 
-      setVendors(result.data.vendors);
-      console.log('✅ Vendors loaded successfully:', result.data.vendors.length);
+      // Pending applications (from `users`, no `vendor` row yet) — map them
+      // into the same shape so they render in the same list, with zeroed
+      // stats since there's no vendor record to compute them from.
+      const pendingApplications: Vendor[] = (pendingResult.data?.vendors || []).map((app: any) => ({
+        id: app.id, // this is the USER id, not a vendor id
+        shopname: app.shopName || 'New Shop',
+        description: app.description || '',
+        businessType: 'salon',
+        address: app.address || '',
+        city: app.city || '',
+        state: app.state || '',
+        zipCode: app.zipCode || '',
+        status: 'PENDING',
+        isVerified: false,
+        user: {
+          firstName: app.user?.firstName || '',
+          lastName: app.user?.lastName || '',
+          email: app.user?.email || '',
+          phone: app.user?.phone || '',
+        },
+        createdAt: app.createdAt,
+        stats: {
+          totalBookings: 0,
+          completedBookings: 0,
+          totalRevenue: 0,
+          averageRating: 0,
+          totalReviews: 0,
+        },
+        isPendingApplication: true,
+      }));
+
+      setVendors([...pendingApplications, ...approvedVendors]);
+      console.log(
+        `✅ Vendors loaded: ${approvedVendors.length} existing, ${pendingApplications.length} pending applications`
+      );
     } catch (error: any) {
       console.error('❌ Error fetching vendors:', error);
       toast.error(`Failed to load vendors: ${error.message || 'Unknown error'}`);
@@ -140,6 +179,28 @@ const VendorsPage = () => {
     } catch (error: any) {
       console.error(`Error updating vendor status:`, error);
       toast.error(`Failed to ${newStatus.toLowerCase()} vendor: ${error.message || 'Unknown error'}`);
+    }
+  };
+
+  // Pending applications have no `vendor` row yet, so they go through a
+  // different pair of endpoints (keyed by user id) than updateVendorStatus.
+  const handleApplicationAction = async (userId: string, action: 'approve' | 'reject') => {
+    try {
+      const { adminApi } = await import('@/lib/adminApi');
+
+      const result = action === 'approve'
+        ? await adminApi.approveVendorApplication(userId)
+        : await adminApi.rejectVendorApplication(userId, 'Application does not meet our current requirements.');
+
+      if (!result.success) {
+        throw new Error(result.message || `Failed to ${action} application`);
+      }
+
+      toast.success(`Vendor application ${action === 'approve' ? 'approved' : 'rejected'} successfully!`);
+      fetchVendors(); // Refresh data
+    } catch (error: any) {
+      console.error(`Error ${action}ing vendor application:`, error);
+      toast.error(`Failed to ${action} application: ${error.message || 'Unknown error'}`);
     }
   };
 
@@ -415,7 +476,9 @@ const VendorsPage = () => {
                               <>
                                 <Button
                                   size="sm"
-                                  onClick={() => updateVendorStatus(vendor.id, 'APPROVED')}
+                                  onClick={() => vendor.isPendingApplication
+                                    ? handleApplicationAction(vendor.id, 'approve')
+                                    : updateVendorStatus(vendor.id, 'APPROVED')}
                                   className="bg-green-600 hover:bg-green-700 text-white"
                                 >
                                   <CheckCircle className="w-3 h-3 mr-1" />
@@ -424,7 +487,9 @@ const VendorsPage = () => {
                                 <Button
                                   size="sm"
                                   variant="outline"
-                                  onClick={() => updateVendorStatus(vendor.id, 'REJECTED')}
+                                  onClick={() => vendor.isPendingApplication
+                                    ? handleApplicationAction(vendor.id, 'reject')
+                                    : updateVendorStatus(vendor.id, 'REJECTED')}
                                   className="border-red-500 text-red-500 hover:bg-red-500 hover:text-white"
                                 >
                                   <X className="w-3 h-3 mr-1" />
@@ -456,6 +521,10 @@ const VendorsPage = () => {
                               </Button>
                             )}
 
+                            {/* Pending applications have no vendor row yet, so
+                                there's nothing for view/delete to operate on
+                                (vendor.id here is the user id, not a vendor id). */}
+                            {!vendor.isPendingApplication && (
                             <Button
                               size="sm"
                               variant="outline"
@@ -464,7 +533,9 @@ const VendorsPage = () => {
                             >
                               <Eye className="w-3 h-3" />
                             </Button>
+                            )}
 
+                            {!vendor.isPendingApplication && (
                             <Button
                               size="sm"
                               variant="outline"
@@ -473,6 +544,7 @@ const VendorsPage = () => {
                             >
                               <Trash2 className="w-3 h-3" />
                             </Button>
+                            )}
                           </div>
                         </div>
                       </div>
