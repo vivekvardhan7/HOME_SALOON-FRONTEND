@@ -1207,5 +1207,50 @@
         "description": "Zwa ba résultat ya salon ya professionnel na libateli ya ndako na yo."
       }
     }
+  },
+  "selectServiceOption": {
+    "badge": "PONA BOLINGI NA YO",
+    "heroTitle": "Olingi service na yo ezala ndenge nini?",
+    "heroSubtitle": "Pona soki olingi mwasi ya kitoko amemela yo ba produits ya professionnel to osalela oyo ya yo moko",
+    "withProducts": {
+      "title": "Na ba Produits",
+      "description": "Mwasi ya kitoko na biso amemaka ba produits mpe bisaleli nyonso ya professionnel oyo esengeli",
+      "features": {
+        "0": "Ba produits ya professionnel ezali na kati",
+        "1": "Ba matériaux ya qualité ya likolo",
+        "2": "Esengeli te kosomba eloko",
+        "3": "Forfait ya service mobimba"
+      },
+      "price": "Talo ya likolo"
+    },
+    "withoutProducts": {
+      "title": "Kozanga ba Produits",
+      "description": "Sala na ba produits na yo moko nzokande mwasi ya kitoko na biso apesaka expertise ya professionnel",
+      "features": {
+        "0": "Sala na ba produits na yo moko",
+        "1": "Expertise ya professionnel",
+        "2": "Option ya talo ya mwa moke",
+        "3": "Memela ba marque oyo olingaka"
+      },
+      "price": "Talo ya mwa moke"
+    },
+    "chooseButton": "Pona {{title}}",
+    "whyTitle": "Mpo Nini Kopona Home Bonzenga?",
+    "whySubtitle": "Service ya professionnel na ba choix ya pete oyo ekokani na ba besoin na yo",
+    "why": {
+      "verified": {
+        "title": "Ba Professionnel ba Vérifié",
+        "description": "Ba mwasi ya kitoko nyonso batalami malamu mpe bazali certifié"
+      },
+      "scheduling": {
+        "title": "Programme ya Pete",
+        "description": "Réserve na ntango oyo ekoki na yo na disponibilité ya solo"
+      },
+      "quality": {
+        "title": "Qualité Endimami",
+        "description": "Service endimami na manager na assurance ya qualité"
+      }
+    },
+    "backButton": "Kozonga na ba Services ya Ndako"
   }
 }

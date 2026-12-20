@@ -1207,5 +1207,50 @@
         "description": "Profitez de résultats de salon professionnels en toute sécurité chez vous."
       }
     }
+  },
+  "selectServiceOption": {
+    "badge": "CHOISISSEZ VOTRE PRÉFÉRENCE",
+    "heroTitle": "Comment souhaitez-vous votre service ?",
+    "heroSubtitle": "Choisissez si vous souhaitez que notre esthéticienne apporte des produits professionnels ou utilisiez les vôtres",
+    "withProducts": {
+      "title": "Avec Produits",
+      "description": "Notre esthéticienne apporte tous les produits et outils professionnels nécessaires",
+      "features": {
+        "0": "Produits professionnels inclus",
+        "1": "Matériaux de qualité premium",
+        "2": "Aucun achat nécessaire",
+        "3": "Forfait de service complet"
+      },
+      "price": "Coût plus élevé"
+    },
+    "withoutProducts": {
+      "title": "Sans Produits",
+      "description": "Utilisez vos propres produits pendant que notre esthéticienne fournit son expertise professionnelle",
+      "features": {
+        "0": "Utilisez vos propres produits",
+        "1": "Expertise professionnelle",
+        "2": "Option économique",
+        "3": "Apportez vos marques préférées"
+      },
+      "price": "Coût plus bas"
+    },
+    "chooseButton": "Choisir {{title}}",
+    "whyTitle": "Pourquoi Choisir Home Bonzenga ?",
+    "whySubtitle": "Service professionnel avec des options flexibles adaptées à vos besoins",
+    "why": {
+      "verified": {
+        "title": "Professionnels Vérifiés",
+        "description": "Toutes les esthéticiennes sont vérifiées et certifiées"
+      },
+      "scheduling": {
+        "title": "Horaires Flexibles",
+        "description": "Réservez à votre convenance avec disponibilité en temps réel"
+      },
+      "quality": {
+        "title": "Qualité Garantie",
+        "description": "Service approuvé par un responsable avec assurance qualité"
+      }
+    },
+    "backButton": "Retour aux Services à Domicile"
   }
 }

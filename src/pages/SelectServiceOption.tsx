@@ -1,12 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Navigation from '@/components/Navigation';
-import { 
-  Package, 
-  Home, 
+import {
+  Package,
+  Home,
   ArrowRight,
   Sparkles,
   CheckCircle,
@@ -16,6 +17,7 @@ import {
 
 const SelectServiceOption: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
@@ -34,32 +36,32 @@ const SelectServiceOption: React.FC = () => {
   const serviceOptions = [
     {
       id: 'with-products',
-      title: 'With Products',
-      description: 'Our beautician brings all necessary professional products and tools',
+      title: t('selectServiceOption.withProducts.title'),
+      description: t('selectServiceOption.withProducts.description'),
       icon: Package,
       features: [
-        'Professional products included',
-        'Premium quality materials',
-        'No need to purchase anything',
-        'Complete service package'
+        t('selectServiceOption.withProducts.features.0'),
+        t('selectServiceOption.withProducts.features.1'),
+        t('selectServiceOption.withProducts.features.2'),
+        t('selectServiceOption.withProducts.features.3')
       ],
-      price: 'Higher cost',
+      price: t('selectServiceOption.withProducts.price'),
       route: '/customer/at-home-with-products',
       color: 'from-[#4e342e] to-[#6d4c41]',
       bgColor: 'bg-gradient-to-br from-[#f8d7da]/10 to-[#f0c8cc]/5'
     },
     {
       id: 'without-products',
-      title: 'Without Products',
-      description: 'Use your own products while our beautician provides professional expertise',
+      title: t('selectServiceOption.withoutProducts.title'),
+      description: t('selectServiceOption.withoutProducts.description'),
       icon: Home,
       features: [
-        'Use your own products',
-        'Professional expertise',
-        'Cost-effective option',
-        'Bring your preferred brands'
+        t('selectServiceOption.withoutProducts.features.0'),
+        t('selectServiceOption.withoutProducts.features.1'),
+        t('selectServiceOption.withoutProducts.features.2'),
+        t('selectServiceOption.withoutProducts.features.3')
       ],
-      price: 'Lower cost',
+      price: t('selectServiceOption.withoutProducts.price'),
       route: '/customer/at-home-services/without-products',
       color: 'from-[#6d4c41] to-[#4e342e]',
       bgColor: 'bg-gradient-to-br from-[#f0c8cc]/10 to-[#f8d7da]/5'
@@ -72,7 +74,7 @@ const SelectServiceOption: React.FC = () => {
       {/* Hero Section */}
       <section className="pt-40 pb-16 bg-gradient-to-br from-[#4e342e] to-[#3b2c26] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
+          <motion.div
             className="text-center"
             initial="initial"
             animate="animate"
@@ -81,22 +83,22 @@ const SelectServiceOption: React.FC = () => {
             <motion.div variants={fadeInUp}>
               <div className="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 mb-8 shadow-lg border border-white/30">
                 <Sparkles className="w-5 h-5 text-white mr-3" />
-                <span className="text-sm font-bold text-white uppercase tracking-wide">CHOOSE YOUR PREFERENCE</span>
+                <span className="text-sm font-bold text-white uppercase tracking-wide">{t('selectServiceOption.badge')}</span>
               </div>
             </motion.div>
 
-            <motion.h1 
+            <motion.h1
               className="text-4xl lg:text-5xl font-serif font-bold mb-6 leading-tight"
               variants={fadeInUp}
             >
-              How would you like your service?
+              {t('selectServiceOption.heroTitle')}
             </motion.h1>
 
-            <motion.p 
+            <motion.p
               className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed"
               variants={fadeInUp}
             >
-              Choose whether you'd like our beautician to bring professional products or use your own
+              {t('selectServiceOption.heroSubtitle')}
             </motion.p>
           </motion.div>
         </div>
@@ -105,7 +107,7 @@ const SelectServiceOption: React.FC = () => {
       {/* Service Options */}
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
+          <motion.div
             className="grid grid-cols-1 lg:grid-cols-2 gap-8"
             variants={stagger}
             initial="initial"
@@ -122,11 +124,11 @@ const SelectServiceOption: React.FC = () => {
                         <div className={`w-20 h-20 bg-gradient-to-br ${option.color} rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300`}>
                           <option.icon className="w-10 h-10 text-white" />
                         </div>
-                        
+
                         <h3 className="text-2xl font-serif font-bold text-[#4e342e] mb-4">
                           {option.title}
                         </h3>
-                        
+
                         <p className="text-lg text-[#6d4c41] leading-relaxed mb-6">
                           {option.description}
                         </p>
@@ -150,11 +152,11 @@ const SelectServiceOption: React.FC = () => {
                       </div>
 
                       {/* Action Button */}
-                      <Button 
+                      <Button
                         className={`w-full bg-gradient-to-r ${option.color} hover:opacity-90 text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group`}
                         onClick={() => navigate(option.route)}
                       >
-                        Choose {option.title}
+                        {t('selectServiceOption.chooseButton', { title: option.title })}
                         <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                       </Button>
                     </CardContent>
@@ -169,7 +171,7 @@ const SelectServiceOption: React.FC = () => {
       {/* Why Choose Us */}
       <section className="py-20 bg-[#fdf6f0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -177,14 +179,14 @@ const SelectServiceOption: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#4e342e] mb-6">
-              Why Choose Home Bonzenga?
+              {t('selectServiceOption.whyTitle')}
             </h2>
             <p className="text-xl text-[#6d4c41] max-w-3xl mx-auto">
-              Professional service with flexible options to suit your needs
+              {t('selectServiceOption.whySubtitle')}
             </p>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             className="grid grid-cols-1 md:grid-cols-3 gap-8"
             variants={stagger}
             initial="initial"
@@ -194,18 +196,18 @@ const SelectServiceOption: React.FC = () => {
             {[
               {
                 icon: Shield,
-                title: 'Verified Professionals',
-                description: 'All beauticians are background-checked and certified'
+                title: t('selectServiceOption.why.verified.title'),
+                description: t('selectServiceOption.why.verified.description')
               },
               {
                 icon: Clock,
-                title: 'Flexible Scheduling',
-                description: 'Book at your convenience with real-time availability'
+                title: t('selectServiceOption.why.scheduling.title'),
+                description: t('selectServiceOption.why.scheduling.description')
               },
               {
                 icon: Sparkles,
-                title: 'Quality Guaranteed',
-                description: 'Manager-approved service with quality assurance'
+                title: t('selectServiceOption.why.quality.title'),
+                description: t('selectServiceOption.why.quality.description')
               }
             ].map((feature, index) => (
               <motion.div key={index} variants={fadeInUp}>
@@ -231,12 +233,12 @@ const SelectServiceOption: React.FC = () => {
       {/* Back Button */}
       <section className="py-8 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Button 
+          <Button
             variant="outline"
             className="border-2 border-[#4e342e] text-[#4e342e] hover:bg-[#4e342e] hover:text-white px-8 py-3 rounded-xl font-semibold transition-all duration-300"
             onClick={() => navigate('/customer/at-home-services')}
           >
-            ← Back to At-Home Services
+            ← {t('selectServiceOption.backButton')}
           </Button>
         </div>
       </section>
