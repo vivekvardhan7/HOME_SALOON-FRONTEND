@@ -1147,5 +1147,65 @@
     "ctaTitle": "Besoin d'une Assistance Immédiate ?",
     "ctaText": "Appelez notre équipe de support pour une aide instantanée.",
     "ctaButton": "Contacter le Support"
+  },
+  "bookingPage": {
+    "back": "Retour",
+    "title": "Prendre Rendez-vous",
+    "subtitle": "Planifiez votre service de beauté avec notre prestataire professionnel",
+    "selectService": "Sélectionner un Service",
+    "chooseService": "Choisir un service...",
+    "selectDate": "Sélectionner une Date",
+    "selectTime": "Sélectionner une Heure",
+    "chooseTime": "Choisir une heure...",
+    "summary": "Résumé de la Réservation",
+    "service": "Service :",
+    "date": "Date :",
+    "time": "Heure :",
+    "confirmBooking": "Confirmer la Réservation"
+  },
+  "atHomeIntroPage": {
+    "badge": "SERVICES À DOMICILE PREMIUM",
+    "heroTitle1": "Le Luxe du Salon,",
+    "heroTitle2": "Directement Chez Vous",
+    "heroSubtitle": "Esthéticiennes vérifiées, avec ou sans produits — toutes gérées par notre équipe professionnelle de confiance.",
+    "bookButton": "Réserver des Services à Domicile",
+    "howItWorksBadge": "COMMENT ÇA MARCHE",
+    "howItWorksTitle": "Processus Professionnel en 4 Étapes",
+    "steps": {
+      "book": {
+        "title": "L'Utilisateur Réserve un Service",
+        "description": "Choisissez votre catégorie de service et décidez si vous avez besoin de produits apportés par notre styliste."
+      },
+      "quality": {
+        "title": "Contrôle de Qualité",
+        "description": "Notre responsable examine votre demande et les exigences du service pour le contrôle qualité."
+      },
+      "assignment": {
+        "title": "Attribution Intelligente",
+        "description": "Notre responsable assigne la meilleure esthéticienne certifiée selon vos besoins spécifiques."
+      },
+      "delivery": {
+        "title": "Livraison à Domicile",
+        "description": "Prestation de service professionnelle à votre porte - sécurisée, hygiénique et fiable."
+      }
+    },
+    "trust": {
+      "verified": {
+        "title": "Professionnels Vérifiés",
+        "description": "Toutes nos esthéticiennes sont certifiées professionnellement et vérifiées."
+      },
+      "quality": {
+        "title": "Qualité Gérée",
+        "description": "Chaque service est supervisé par notre équipe de gestion pour garantir la fiabilité."
+      },
+      "flexible": {
+        "title": "Options Flexibles",
+        "description": "Réservez des services avec produits ou apportez vos propres marques préférées."
+      },
+      "comfort": {
+        "title": "Confort à Domicile",
+        "description": "Profitez de résultats de salon professionnels en toute sécurité chez vous."
+      }
+    }
   }
 }

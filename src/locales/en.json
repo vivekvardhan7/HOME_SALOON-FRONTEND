@@ -1147,5 +1147,65 @@
     "ctaTitle": "Need Immediate Assistance?",
     "ctaText": "Call our support team for instant help.",
     "ctaButton": "Contact Support"
+  },
+  "bookingPage": {
+    "back": "Back",
+    "title": "Book Appointment",
+    "subtitle": "Schedule your beauty service with our professional vendor",
+    "selectService": "Select Service",
+    "chooseService": "Choose a service...",
+    "selectDate": "Select Date",
+    "selectTime": "Select Time",
+    "chooseTime": "Choose a time...",
+    "summary": "Booking Summary",
+    "service": "Service:",
+    "date": "Date:",
+    "time": "Time:",
+    "confirmBooking": "Confirm Booking"
+  },
+  "atHomeIntroPage": {
+    "badge": "PREMIUM AT-HOME SERVICES",
+    "heroTitle1": "Salon Luxury,",
+    "heroTitle2": "Right at Your Home",
+    "heroSubtitle": "Verified beauticians, with or without products — all managed by our trusted professional team.",
+    "bookButton": "Book At-Home Services",
+    "howItWorksBadge": "HOW IT WORKS",
+    "howItWorksTitle": "Professional 4-Step Process",
+    "steps": {
+      "book": {
+        "title": "User Books Service",
+        "description": "Choose your service category and decide whether you need products brought by our stylist."
+      },
+      "quality": {
+        "title": "Quality Check",
+        "description": "Our professional manager reviews your request and service requirements for quality control."
+      },
+      "assignment": {
+        "title": "Smart Assignment",
+        "description": "Our manager assigns the best certified beautician based on your specific needs."
+      },
+      "delivery": {
+        "title": "Home Delivery",
+        "description": "Professional service delivery at your doorstep - secure, hygienic, and reliable."
+      }
+    },
+    "trust": {
+      "verified": {
+        "title": "Verified Professionals",
+        "description": "All beauticians are professionally certified and background-verified."
+      },
+      "quality": {
+        "title": "Quality Managed",
+        "description": "Every service is supervised by our management team for reliability."
+      },
+      "flexible": {
+        "title": "Flexible Options",
+        "description": "Book services with products or bring your own brand favorites."
+      },
+      "comfort": {
+        "title": "Home Comfort",
+        "description": "Experience professional salon results in the safety of your home."
+      }
+    }
   }
 }

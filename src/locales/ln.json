@@ -1147,5 +1147,65 @@
     "ctaTitle": "Olingi Lisungi Noki?",
     "ctaText": "Benga ekipe na biso ya lisungi mpo na lisalisi ya noki.",
     "ctaButton": "Kokutana na Lisungi"
+  },
+  "bookingPage": {
+    "back": "Kozonga",
+    "title": "Ko réserver Rendez-vous",
+    "subtitle": "Beta programme ya service na yo ya kitoko na mosali na biso ya professionnel",
+    "selectService": "Pona Service",
+    "chooseService": "Pona service...",
+    "selectDate": "Pona Date",
+    "selectTime": "Pona Ngonga",
+    "chooseTime": "Pona ngonga...",
+    "summary": "Mwa ebongiseli ya Réservation",
+    "service": "Service :",
+    "date": "Date :",
+    "time": "Ngonga :",
+    "confirmBooking": "Kondima Réservation"
+  },
+  "atHomeIntroPage": {
+    "badge": "BA SERVICES YA NDAKO YA LIKOLO",
+    "heroTitle1": "Kitoko ya Salon,",
+    "heroTitle2": "Kaka na Ndako na Yo",
+    "heroSubtitle": "Ba mwasi ya kitoko ba vérifié, na produits to kozanga yango — nyonso ekambami na ekipe na biso ya professionnel oyo bato batielaka confiance.",
+    "bookButton": "Ko réserver ba Services ya Ndako",
+    "howItWorksBadge": "NDENGE EZALI KOSALEMA",
+    "howItWorksTitle": "Processus ya Professionnel na Ba Étape 4",
+    "steps": {
+      "book": {
+        "title": "Mosaleli a réserve Service",
+        "description": "Pona catégorie ya service na yo mpe kata soki olingi ete styliste amemela yo ba produits."
+      },
+      "quality": {
+        "title": "Bokokisi ya Qualité",
+        "description": "Manager na biso ya professionnel atali demande na yo mpe ba besoin ya service mpo na contrôle ya qualité."
+      },
+      "assignment": {
+        "title": "Bokabwana ya Mayele",
+        "description": "Manager na biso apesaka mwasi ya kitoko ya malamu koleka oyo azali certifié kolanda ba besoin na yo."
+      },
+      "delivery": {
+        "title": "Komema na Ndako",
+        "description": "Komema service ya professionnel na porte na yo - na libateli, na propreté, mpe na confiance."
+      }
+    },
+    "trust": {
+      "verified": {
+        "title": "Ba Professionnel ba Vérifié",
+        "description": "Ba mwasi ya kitoko nyonso bazali certifié na ndenge ya professionnel mpe bazali vérifié."
+      },
+      "quality": {
+        "title": "Qualité Ekambami",
+        "description": "Service moko na moko ezali kokambama na ekipe na biso ya gestion mpo na confiance."
+      },
+      "flexible": {
+        "title": "Ba Choix ya Pete",
+        "description": "Réserve ba services na ba produits to memela biso ba marque oyo yo moko olingaka."
+      },
+      "comfort": {
+        "title": "Esengo ya Ndako",
+        "description": "Zwa ba résultat ya salon ya professionnel na libateli ya ndako na yo."
+      }
+    }
   }
 }
