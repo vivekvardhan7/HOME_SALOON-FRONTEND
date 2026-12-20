@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { getApiUrl } from '@/config/env';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -52,6 +53,7 @@ interface Vendor {
 }
 
 const SearchPage = () => {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedLocation, setSelectedLocation] = useState('all');
@@ -146,15 +148,15 @@ const SearchPage = () => {
   };
 
   const categories = [
-    { value: 'all', label: 'All Categories' },
-    { value: 'hair', label: 'Hair' },
-    { value: 'face', label: 'Face' },
-    { value: 'spa', label: 'Spa' },
-    { value: 'extras', label: 'Extras' }
+    { value: 'all', label: t('searchPage.categories.all') },
+    { value: 'hair', label: t('searchPage.categories.hair') },
+    { value: 'face', label: t('searchPage.categories.face') },
+    { value: 'spa', label: t('searchPage.categories.spa') },
+    { value: 'extras', label: t('searchPage.categories.extras') }
   ];
 
   const locations = [
-    { value: 'all', label: 'All Locations' },
+    { value: 'all', label: t('searchPage.locations.all') },
     { value: 'kinshasa', label: 'Kinshasa' },
     { value: 'lubumbashi', label: 'Lubumbashi' },
     { value: 'goma', label: 'Goma' },
@@ -163,17 +165,17 @@ const SearchPage = () => {
   ];
 
   const availabilityOptions = [
-    { value: 'all', label: 'All Times' },
-    { value: 'today', label: 'Today' },
-    { value: 'this-week', label: 'This Week' },
-    { value: 'custom', label: 'Custom Date' }
+    { value: 'all', label: t('searchPage.availability.all') },
+    { value: 'today', label: t('searchPage.availability.today') },
+    { value: 'this-week', label: t('searchPage.availability.thisWeek') },
+    { value: 'custom', label: t('searchPage.availability.custom') }
   ];
 
   const sortOptions = [
-    { value: 'rating', label: 'Rating' },
-    { value: 'price-low', label: 'Price: Low to High' },
-    { value: 'price-high', label: 'Price: High to Low' },
-    { value: 'nearest', label: 'Nearest' }
+    { value: 'rating', label: t('searchPage.sort.rating') },
+    { value: 'price-low', label: t('searchPage.sort.priceLow') },
+    { value: 'price-high', label: t('searchPage.sort.priceHigh') },
+    { value: 'nearest', label: t('searchPage.sort.nearest') }
   ];
 
   // Use vendors from API only - no mock data fallback
@@ -211,7 +213,7 @@ const SearchPage = () => {
       <div className="min-h-screen bg-[#fdf6f0] flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-8 h-8 animate-spin text-[#4e342e] mx-auto mb-4" />
-          <p className="text-[#4e342e]">Loading vendors...</p>
+          <p className="text-[#4e342e]">{t('searchPage.loadingVendors')}</p>
         </div>
       </div>
     );
@@ -232,14 +234,14 @@ const SearchPage = () => {
           >
             <div className="inline-flex items-center bg-[#f8d7da]/30 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
               <Sparkles className="w-4 h-4 text-[#4e342e] mr-2" />
-              <span className="text-sm font-medium text-[#4e342e]">Find Your Perfect Match</span>
+              <span className="text-sm font-medium text-[#4e342e]">{t('searchPage.badge')}</span>
             </div>
 
             <h1 className="text-3xl lg:text-4xl font-serif font-bold text-[#4e342e] mb-6 leading-tight">
-              Find Your Perfect Beauty Service
+              {t('searchPage.heroTitle')}
             </h1>
             <p className="text-xl text-[#6d4c41] max-w-3xl mx-auto font-sans leading-relaxed">
-              Discover trusted stylists and salons near you – book instantly, anytime.
+              {t('searchPage.heroSubtitle')}
             </p>
           </motion.div>
 
@@ -258,7 +260,7 @@ const SearchPage = () => {
                     <div className="relative">
                       <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#6d4c41] w-5 h-5" />
                       <Input
-                        placeholder="Search for services (e.g. haircut, manicure)"
+                        placeholder={t('searchPage.searchPlaceholder')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="pl-12 h-14 text-lg border-[#f8d7da]/50 focus:border-[#4e342e] rounded-xl font-sans"
@@ -270,7 +272,7 @@ const SearchPage = () => {
                   <div>
                     <Select value={selectedCategory} onValueChange={setSelectedCategory}>
                       <SelectTrigger className="h-14 border-[#f8d7da]/50 focus:border-[#4e342e] rounded-xl font-sans">
-                        <SelectValue placeholder="Category" />
+                        <SelectValue placeholder={t('searchPage.categoryPlaceholder')} />
                       </SelectTrigger>
                       <SelectContent>
                         {categories.map((category) => (
@@ -286,7 +288,7 @@ const SearchPage = () => {
                   <div>
                     <Select value={selectedLocation} onValueChange={setSelectedLocation}>
                       <SelectTrigger className="h-14 border-[#f8d7da]/50 focus:border-[#4e342e] rounded-xl font-sans">
-                        <SelectValue placeholder="Location" />
+                        <SelectValue placeholder={t('searchPage.locationPlaceholder')} />
                       </SelectTrigger>
                       <SelectContent>
                         {locations.map((location) => (
@@ -302,7 +304,7 @@ const SearchPage = () => {
                 <div className="flex justify-center mt-6">
                   <Button className="bg-[#4e342e] hover:bg-[#3b2c26] text-white px-12 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
                     <Search className="w-5 h-5 mr-2" />
-                    Search Services
+                    {t('searchPage.searchButton')}
                   </Button>
                 </div>
               </CardContent>
@@ -317,11 +319,11 @@ const SearchPage = () => {
           <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
             {/* Filters */}
             <div className="flex flex-wrap gap-4 items-center">
-              <span className="text-sm font-semibold text-[#4e342e] font-sans">Filters:</span>
+              <span className="text-sm font-semibold text-[#4e342e] font-sans">{t('searchPage.filtersLabel')}</span>
 
               {/* Price Range */}
               <div className="flex items-center space-x-3">
-                <span className="text-sm text-[#6d4c41] font-sans">Price: ${priceRange[0]} - ${priceRange[1]}</span>
+                <span className="text-sm text-[#6d4c41] font-sans">{t('searchPage.priceLabel', { min: priceRange[0], max: priceRange[1] })}</span>
                 <div className="w-32">
                   <Slider
                     value={priceRange}
@@ -338,7 +340,7 @@ const SearchPage = () => {
               <Select value={availability} onValueChange={setAvailability}>
                 <SelectTrigger className="w-40 h-10 border-[#f8d7da]/50">
                   <Clock className="w-4 h-4 mr-2 text-[#6d4c41]" />
-                  <SelectValue placeholder="Availability" />
+                  <SelectValue placeholder={t('searchPage.availabilityPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
                   {availabilityOptions.map((option) => (
@@ -352,7 +354,7 @@ const SearchPage = () => {
 
             {/* Sort Options */}
             <div className="flex items-center space-x-4">
-              <span className="text-sm font-semibold text-[#4e342e] font-sans">Sort by:</span>
+              <span className="text-sm font-semibold text-[#4e342e] font-sans">{t('searchPage.sortByLabel')}</span>
               <Select value={sortBy} onValueChange={setSortBy}>
                 <SelectTrigger className="w-48 h-10 border-[#f8d7da]/50">
                   <SelectValue />
@@ -375,7 +377,7 @@ const SearchPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-2xl font-serif font-bold text-[#4e342e]">
-              Available Services ({sortedVendors.length})
+              {t('searchPage.availableServicesCount', { count: sortedVendors.length })}
             </h2>
           </div>
 
@@ -402,9 +404,9 @@ const SearchPage = () => {
                       <div className="absolute top-4 left-4">
                         <Badge className={`${vendor.serviceType === 'at-home' ? 'bg-green-500' : 'bg-blue-500'} text-white font-medium`}>
                           {vendor.serviceType === 'at-home' ? (
-                            <><Home className="w-3 h-3 mr-1" />At-Home</>
+                            <><Home className="w-3 h-3 mr-1" />{t('searchPage.atHome')}</>
                           ) : (
-                            <><Building className="w-3 h-3 mr-1" />Salon</>
+                            <><Building className="w-3 h-3 mr-1" />{t('searchPage.salon')}</>
                           )}
                         </Badge>
                       </div>
@@ -414,7 +416,7 @@ const SearchPage = () => {
                         <div className="absolute top-4 right-4">
                           <Badge className="bg-[#4e342e] text-white">
                             <Shield className="w-3 h-3 mr-1" />
-                            Verified
+                            {t('searchPage.verified')}
                           </Badge>
                         </div>
                       )}
@@ -433,7 +435,7 @@ const SearchPage = () => {
                               <Star className="w-4 h-4 text-yellow-500 fill-current" />
                               <span className="font-semibold text-[#4e342e]">{vendor.rating}</span>
                             </div>
-                            <span className="text-[#6d4c41] text-sm">({vendor.reviewCount} reviews)</span>
+                            <span className="text-[#6d4c41] text-sm">{t('searchPage.reviewsCount', { count: vendor.reviewCount })}</span>
                           </div>
                           <span className="text-[#4e342e] font-bold">{vendor.priceRange}</span>
                         </div>
@@ -459,7 +461,7 @@ const SearchPage = () => {
                             ))}
                             {vendor.services.length > 2 && (
                               <Badge variant="outline" className="text-xs border-[#f8d7da] text-[#6d4c41]">
-                                +{vendor.services.length - 2} more
+                                {t('searchPage.moreServices', { count: vendor.services.length - 2 })}
                               </Badge>
                             )}
                           </div>
@@ -469,7 +471,7 @@ const SearchPage = () => {
                         <Link to={`/customer/book/${vendor.id}`}>
                           <Button className="w-full bg-[#4e342e] hover:bg-[#3b2c26] text-white py-3 rounded-xl font-semibold transition-all duration-300 group">
                             <Calendar className="w-4 h-4 mr-2" />
-                            Book Appointment
+                            {t('searchPage.bookAppointment')}
                             <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                           </Button>
                         </Link>
@@ -488,9 +490,9 @@ const SearchPage = () => {
               <Card className="border-2 border-dashed border-[#f8d7da] bg-white/50">
                 <CardContent className="p-12 text-center">
                   <Search className="w-16 h-16 text-[#6d4c41] mx-auto mb-4" />
-                  <h3 className="text-2xl font-serif font-bold text-[#4e342e] mb-2">No services found</h3>
+                  <h3 className="text-2xl font-serif font-bold text-[#4e342e] mb-2">{t('searchPage.noServicesFound')}</h3>
                   <p className="text-[#6d4c41] mb-6 font-sans">
-                    Try adjusting your search criteria or filters to find more options
+                    {t('searchPage.noServicesHint')}
                   </p>
                   <Button
                     variant="outline"
@@ -503,7 +505,7 @@ const SearchPage = () => {
                     }}
                     className="border-[#4e342e] text-[#4e342e] hover:bg-[#4e342e] hover:text-white"
                   >
-                    Clear All Filters
+                    {t('searchPage.clearFilters')}
                   </Button>
                 </CardContent>
               </Card>
@@ -523,10 +525,10 @@ const SearchPage = () => {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#4e342e] mb-6">
-              Why Book with Bonzenga?
+              {t('searchPage.whyTitle')}
             </h2>
             <p className="text-xl text-[#6d4c41] max-w-3xl mx-auto font-sans">
-              Your trusted partner for professional beauty services across Congo
+              {t('searchPage.whySubtitle')}
             </p>
           </motion.div>
 
@@ -540,18 +542,18 @@ const SearchPage = () => {
             {[
               {
                 icon: Shield,
-                title: 'Verified Stylists & Salons',
-                description: 'All professionals are thoroughly vetted and certified for quality assurance.'
+                title: t('searchPage.why.verified.title'),
+                description: t('searchPage.why.verified.description')
               },
               {
                 icon: CreditCard,
-                title: 'Easy Rescheduling & Secure Payments',
-                description: 'Flexible booking changes and safe, encrypted payment processing.'
+                title: t('searchPage.why.rescheduling.title'),
+                description: t('searchPage.why.rescheduling.description')
               },
               {
                 icon: MapPin,
-                title: 'Available Across Congo',
-                description: 'Find trusted beauty professionals in major cities throughout DR Congo.'
+                title: t('searchPage.why.coverage.title'),
+                description: t('searchPage.why.coverage.description')
               }
             ].map((feature, index) => (
               <motion.div key={index} variants={fadeInUp}>

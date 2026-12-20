@@ -1268,5 +1268,67 @@
     "selected": "Sélectionné(s)",
     "proceed": "Continuer",
     "loadError": "Échec du chargement des éléments de sélection"
+  },
+  "searchPage": {
+    "badge": "Trouvez Votre Correspondance Parfaite",
+    "heroTitle": "Trouvez Votre Service de Beauté Idéal",
+    "heroSubtitle": "Découvrez des stylistes et salons de confiance près de chez vous – réservez instantanément, à tout moment.",
+    "searchPlaceholder": "Rechercher des services (ex. coupe de cheveux, manucure)",
+    "categoryPlaceholder": "Catégorie",
+    "locationPlaceholder": "Emplacement",
+    "searchButton": "Rechercher des Services",
+    "categories": {
+      "all": "Toutes les Catégories",
+      "hair": "Cheveux",
+      "face": "Visage",
+      "spa": "Spa",
+      "extras": "Extras"
+    },
+    "locations": {
+      "all": "Tous les Emplacements"
+    },
+    "availability": {
+      "all": "Tous les Horaires",
+      "today": "Aujourd'hui",
+      "thisWeek": "Cette Semaine",
+      "custom": "Date Personnalisée"
+    },
+    "availabilityPlaceholder": "Disponibilité",
+    "sort": {
+      "rating": "Note",
+      "priceLow": "Prix : Croissant",
+      "priceHigh": "Prix : Décroissant",
+      "nearest": "Le Plus Proche"
+    },
+    "filtersLabel": "Filtres :",
+    "priceLabel": "Prix : ${{min}} - ${{max}}",
+    "sortByLabel": "Trier par :",
+    "loadingVendors": "Chargement des prestataires...",
+    "availableServicesCount": "Services Disponibles ({{count}})",
+    "atHome": "À Domicile",
+    "salon": "Salon",
+    "verified": "Vérifié",
+    "reviewsCount": "({{count}} avis)",
+    "moreServices": "+{{count}} de plus",
+    "bookAppointment": "Prendre Rendez-vous",
+    "noServicesFound": "Aucun service trouvé",
+    "noServicesHint": "Essayez d'ajuster vos critères de recherche ou vos filtres pour trouver plus d'options",
+    "clearFilters": "Effacer Tous les Filtres",
+    "whyTitle": "Pourquoi Réserver avec Bonzenga ?",
+    "whySubtitle": "Votre partenaire de confiance pour des services de beauté professionnels à travers le Congo",
+    "why": {
+      "verified": {
+        "title": "Stylistes & Salons Vérifiés",
+        "description": "Tous les professionnels sont soigneusement vérifiés et certifiés pour garantir la qualité."
+      },
+      "rescheduling": {
+        "title": "Reprogrammation Facile & Paiements Sécurisés",
+        "description": "Changements de réservation flexibles et traitement des paiements sûr et chiffré."
+      },
+      "coverage": {
+        "title": "Disponible dans tout le Congo",
+        "description": "Trouvez des professionnels de la beauté de confiance dans les principales villes de la RD Congo."
+      }
+    }
   }
 }

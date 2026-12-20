@@ -1268,5 +1268,67 @@
     "selected": "Eponami",
     "proceed": "Kokoba",
     "loadError": "Kozwa ba éléments ya sélection elongaki te"
+  },
+  "searchPage": {
+    "badge": "Zwa Oyo Ekoki na Yo",
+    "heroTitle": "Zwa Service ya Kitoko ya Malamu Mpenza mpo na Yo",
+    "heroSubtitle": "Zwa ba styliste mpe ba salon oyo batu batielaka confiance pene na yo – réserve na mbala moko, ntango nyonso.",
+    "searchPlaceholder": "Luka ba services (lokola coupe ya suki, manucure)",
+    "categoryPlaceholder": "Catégorie",
+    "locationPlaceholder": "Esika",
+    "searchButton": "Koluka ba Services",
+    "categories": {
+      "all": "Ba Catégorie Nyonso",
+      "hair": "Suki",
+      "face": "Elongi",
+      "spa": "Spa",
+      "extras": "Misusu"
+    },
+    "locations": {
+      "all": "Ba Esika Nyonso"
+    },
+    "availability": {
+      "all": "Ba Ngonga Nyonso",
+      "today": "Lelo",
+      "thisWeek": "Poso Oyo",
+      "custom": "Date ya Yo Moko"
+    },
+    "availabilityPlaceholder": "Disponibilité",
+    "sort": {
+      "rating": "Rating",
+      "priceLow": "Talo: Ya Moke Na Monene",
+      "priceHigh": "Talo: Ya Monene Na Moke",
+      "nearest": "Ya Pene Koleka"
+    },
+    "filtersLabel": "Ba Filtre :",
+    "priceLabel": "Talo : ${{min}} - ${{max}}",
+    "sortByLabel": "Bongisa na :",
+    "loadingVendors": "Ezali kozwa ba prestataire...",
+    "availableServicesCount": "Ba Services oyo Ezali ({{count}})",
+    "atHome": "Na Ndako",
+    "salon": "Salon",
+    "verified": "Evérifié",
+    "reviewsCount": "(ba avis {{count}})",
+    "moreServices": "+{{count}} mosusu",
+    "bookAppointment": "Ko réserver Rendez-vous",
+    "noServicesFound": "Emonani service te",
+    "noServicesHint": "Meka kobongisa ba critère to ba filtre na yo mpo na kozwa ba options mosusu",
+    "clearFilters": "Longola ba Filtre Nyonso",
+    "whyTitle": "Mpo Nini Ko réserver na Bonzenga?",
+    "whySubtitle": "Partenaire na yo ya confiance mpo na ba services ya kitoko ya professionnel na Congo mobimba",
+    "why": {
+      "verified": {
+        "title": "Ba Styliste & Ba Salon ba Vérifié",
+        "description": "Ba professionnel nyonso batalami malamu mpe bazali certifié mpo na kondima qualité."
+      },
+      "rescheduling": {
+        "title": "Kobongola Ngonga ya Pete & Ba Paiement ya Libateli",
+        "description": "Mbongwana ya réservation ya pete mpe kosala paiement na libateli."
+      },
+      "coverage": {
+        "title": "Ezali na Congo Mobimba",
+        "description": "Zwa ba professionnel ya kitoko batielami confiance na ba ville ya minene ya RD Congo."
+      }
+    }
   }
 }

@@ -1268,5 +1268,67 @@
     "selected": "Selected",
     "proceed": "Proceed",
     "loadError": "Failed to load selection items"
+  },
+  "searchPage": {
+    "badge": "Find Your Perfect Match",
+    "heroTitle": "Find Your Perfect Beauty Service",
+    "heroSubtitle": "Discover trusted stylists and salons near you – book instantly, anytime.",
+    "searchPlaceholder": "Search for services (e.g. haircut, manicure)",
+    "categoryPlaceholder": "Category",
+    "locationPlaceholder": "Location",
+    "searchButton": "Search Services",
+    "categories": {
+      "all": "All Categories",
+      "hair": "Hair",
+      "face": "Face",
+      "spa": "Spa",
+      "extras": "Extras"
+    },
+    "locations": {
+      "all": "All Locations"
+    },
+    "availability": {
+      "all": "All Times",
+      "today": "Today",
+      "thisWeek": "This Week",
+      "custom": "Custom Date"
+    },
+    "availabilityPlaceholder": "Availability",
+    "sort": {
+      "rating": "Rating",
+      "priceLow": "Price: Low to High",
+      "priceHigh": "Price: High to Low",
+      "nearest": "Nearest"
+    },
+    "filtersLabel": "Filters:",
+    "priceLabel": "Price: ${{min}} - ${{max}}",
+    "sortByLabel": "Sort by:",
+    "loadingVendors": "Loading vendors...",
+    "availableServicesCount": "Available Services ({{count}})",
+    "atHome": "At-Home",
+    "salon": "Salon",
+    "verified": "Verified",
+    "reviewsCount": "({{count}} reviews)",
+    "moreServices": "+{{count}} more",
+    "bookAppointment": "Book Appointment",
+    "noServicesFound": "No services found",
+    "noServicesHint": "Try adjusting your search criteria or filters to find more options",
+    "clearFilters": "Clear All Filters",
+    "whyTitle": "Why Book with Bonzenga?",
+    "whySubtitle": "Your trusted partner for professional beauty services across Congo",
+    "why": {
+      "verified": {
+        "title": "Verified Stylists & Salons",
+        "description": "All professionals are thoroughly vetted and certified for quality assurance."
+      },
+      "rescheduling": {
+        "title": "Easy Rescheduling & Secure Payments",
+        "description": "Flexible booking changes and safe, encrypted payment processing."
+      },
+      "coverage": {
+        "title": "Available Across Congo",
+        "description": "Find trusted beauty professionals in major cities throughout DR Congo."
+      }
+    }
   }
 }
