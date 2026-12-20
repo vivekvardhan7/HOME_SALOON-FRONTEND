@@ -599,7 +599,15 @@ export const SupabaseAuthProvider = ({ children }: { children: React.ReactNode }
       console.log('👤 Auth User ID:', data.user?.id);
       console.log('🛠 Metadata for Trigger:', data.user?.user_metadata);
 
-      // 3. HANDLE REDIRECT
+      // 3. Notify vendor by email that their application was received
+      // (same mail system as customer emails — non-blocking, never fails signup)
+      api.post('/auth/vendor-application-received', {
+        email: trimmedEmail,
+        firstName,
+        shopName: payload.shopName.trim()
+      }).catch((err) => console.warn('Failed to send application received email:', err));
+
+      // 4. HANDLE REDIRECT
       if (data.user && !data.session) {
         toast.success("Vendor application submitted! Please verify your email to continue.");
         navigate('/vendor/pending-approval');

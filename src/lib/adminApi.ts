@@ -171,6 +171,32 @@ export const adminApi = {
   },
 
   /**
+   * Get vendor applications awaiting approval (signed up, no vendor row yet)
+   */
+  async getPendingVendors() {
+    return apiRequest<{ vendors: any[] }>('/admin/vendors/pending');
+  },
+
+  /**
+   * Approve a pending vendor application (creates their vendor row)
+   */
+  async approveVendorApplication(userId: string) {
+    return apiRequest<any>(`/admin/vendors/${userId}/approve`, {
+      method: 'PATCH',
+    });
+  },
+
+  /**
+   * Reject a pending vendor application
+   */
+  async rejectVendorApplication(userId: string, reason?: string) {
+    return apiRequest<any>(`/admin/vendors/${userId}/reject`, {
+      method: 'PATCH',
+      body: JSON.stringify({ reason }),
+    });
+  },
+
+  /**
    * Get all users
    */
   async getAllUsers() {
