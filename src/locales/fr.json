@@ -1330,5 +1330,34 @@
         "description": "Trouvez des professionnels de la beauté de confiance dans les principales villes de la RD Congo."
       }
     }
+  },
+  "vendorDetailsPage": {
+    "loading": "Chargement des détails du prestataire...",
+    "notFoundTitle": "Prestataire introuvable",
+    "notFoundText": "Le salon que vous recherchez n'existe pas.",
+    "backToSalons": "Retour aux Salons",
+    "verifiedVendor": "Prestataire Vérifié",
+    "openNow": "Ouvert Maintenant",
+    "closed": "Fermé",
+    "reviewsCount": "({{count}} avis)",
+    "noRatingsYet": "Pas encore d'avis",
+    "locationNA": "Emplacement N/A",
+    "aboutTitle": "À propos de {{name}}",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "email": "Email",
+    "nextAvailable": "Prochaine Disponibilité",
+    "afterBookingTitle": "Que se passe-t-il après la réservation ?",
+    "afterBookingText": "Votre rendez-vous est enregistré instantanément dans le tableau de bord de ce prestataire. Il peut confirmer, assigner du personnel et se préparer pour votre visite.",
+    "servicesTitle": "Services",
+    "noServicesTitle": "Aucun service pour l'instant",
+    "noServicesText": "Ce prestataire n'a répertorié aucun service.",
+    "minutes": "{{count}} min",
+    "add": "Ajouter",
+    "bookingSummary": "Résumé de la Réservation",
+    "noItemsSelected": "Aucun article sélectionné",
+    "qty": "Qté : {{count}}",
+    "total": "Total",
+    "proceedToBooking": "Continuer la Réservation"
   }
 }

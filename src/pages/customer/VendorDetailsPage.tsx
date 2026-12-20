@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { api } from '@/lib/api'; // Added import
 import { Button } from '@/components/ui/button';
@@ -83,6 +84,7 @@ interface Product {
 }
 
 const VendorDetailsPage = () => {
+    const { t } = useTranslation();
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
     const [vendor, setVendor] = useState<Vendor | null>(null);
@@ -241,7 +243,7 @@ const VendorDetailsPage = () => {
                 <div className="pt-20 flex items-center justify-center min-h-[60vh]">
                     <div className="text-center">
                         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#4e342e] mx-auto mb-4"></div>
-                        <p className="text-[#6d4c41]">Loading vendor details...</p>
+                        <p className="text-[#6d4c41]">{t('vendorDetailsPage.loading')}</p>
                     </div>
                 </div>
             </div>
@@ -255,12 +257,12 @@ const VendorDetailsPage = () => {
                 <div className="pt-20 flex items-center justify-center min-h-[60vh]">
                     <div className="text-center">
                         <Building className="w-16 h-16 text-[#6d4c41] opacity-50 mx-auto mb-4" />
-                        <h2 className="text-2xl font-semibold text-[#4e342e] mb-2">Vendor not found</h2>
-                        <p className="text-[#6d4c41] mb-6">The salon you're looking for doesn't exist.</p>
+                        <h2 className="text-2xl font-semibold text-[#4e342e] mb-2">{t('vendorDetailsPage.notFoundTitle')}</h2>
+                        <p className="text-[#6d4c41] mb-6">{t('vendorDetailsPage.notFoundText')}</p>
                         <Link to="/salon-visit">
                             <Button variant="outline" className="border-[#4e342e] text-[#4e342e] hover:bg-[#4e342e] hover:text-white">
                                 <ArrowLeft className="w-4 h-4 mr-2" />
-                                Back to Salons
+                                {t('vendorDetailsPage.backToSalons')}
                             </Button>
                         </Link>
                     </div>
@@ -293,7 +295,7 @@ const VendorDetailsPage = () => {
                             <Link to="/salon-visit">
                                 <Button variant="outline" size="sm" className="border-white/40 bg-black/20 text-white hover:bg-white hover:text-[#4e342e] backdrop-blur-sm transition-all border-0">
                                     <ArrowLeft className="w-4 h-4 mr-2" />
-                                    Back to Salons
+                                    {t('vendorDetailsPage.backToSalons')}
                                 </Button>
                             </Link>
                             <div className="hidden md:flex items-center gap-2">
@@ -310,7 +312,7 @@ const VendorDetailsPage = () => {
                             </h1>
                             <div className="flex items-center gap-2 text-white/90">
                                 <MapPin className="w-4 h-4" />
-                                <span className="text-lg">{vendor.city || 'Location N/A'}</span>
+                                <span className="text-lg">{vendor.city || t('vendorDetailsPage.locationNA')}</span>
                             </div>
                         </div>
 
@@ -320,10 +322,10 @@ const VendorDetailsPage = () => {
                                 <div className="flex gap-2">
                                     <Badge variant="secondary" className="bg-white/90 text-[#4e342e] font-medium backdrop-blur-md">
                                         <CheckCircle className="w-3 h-3 mr-1 text-[#4e342e]" />
-                                        Verified Vendor
+                                        {t('vendorDetailsPage.verifiedVendor')}
                                     </Badge>
                                     <div className={"px-2.5 py-0.5 rounded-full text-xs font-semibold flex items-center gap-1 " + (vendor.isOpen ? 'bg-emerald-500/80 text-white' : 'bg-red-500/80 text-white')}>
-                                        {vendor.isOpen ? 'Open Now' : 'Closed'}
+                                        {vendor.isOpen ? t('vendorDetailsPage.openNow') : t('vendorDetailsPage.closed')}
                                     </div>
                                 </div>
 
@@ -331,11 +333,11 @@ const VendorDetailsPage = () => {
                                     {vendor.rating ? (
                                         <span className="flex items-center gap-1.5 bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm border border-white/10">
                                             <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                                            {vendor.rating} <span className="opacity-70 font-normal">({vendor.reviewCount} reviews)</span>
+                                            {vendor.rating} <span className="opacity-70 font-normal">{t('vendorDetailsPage.reviewsCount', { count: vendor.reviewCount })}</span>
                                         </span>
                                     ) : (
                                         <span className="flex items-center gap-1.5 bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm text-white/70 italic border border-white/10">
-                                            No ratings yet
+                                            {t('vendorDetailsPage.noRatingsYet')}
                                         </span>
                                     )}
                                 </div>
@@ -355,7 +357,7 @@ const VendorDetailsPage = () => {
                             <Card className="border-0 bg-white shadow-xl mb-8 overflow-hidden rounded-xl">
                                 <CardContent className="p-8">
                                     <div className="mb-6">
-                                        <h2 className="text-xl font-serif font-bold text-[#4e342e] mb-3">About {vendor.name}</h2>
+                                        <h2 className="text-xl font-serif font-bold text-[#4e342e] mb-3">{t('vendorDetailsPage.aboutTitle', { name: vendor.name })}</h2>
                                         <p className="text-[#6d4c41] leading-relaxed text-[15px]">{vendor.description}</p>
                                     </div>
 
@@ -365,7 +367,7 @@ const VendorDetailsPage = () => {
                                                 <MapPin className="w-5 h-5 text-[#8d6e63]" />
                                             </div>
                                             <div>
-                                                <p className="font-semibold text-[#4e342e] text-sm">Address</p>
+                                                <p className="font-semibold text-[#4e342e] text-sm">{t('vendorDetailsPage.address')}</p>
                                                 <p className="text-[#6d4c41] text-sm mt-0.5">{vendor.address}</p>
                                             </div>
                                         </div>
@@ -374,7 +376,7 @@ const VendorDetailsPage = () => {
                                                 <Phone className="w-5 h-5 text-[#8d6e63]" />
                                             </div>
                                             <div>
-                                                <p className="font-semibold text-[#4e342e] text-sm">Phone</p>
+                                                <p className="font-semibold text-[#4e342e] text-sm">{t('vendorDetailsPage.phone')}</p>
                                                 <p className="text-[#6d4c41] text-sm mt-0.5">{vendor.phone}</p>
                                             </div>
                                         </div>
@@ -383,7 +385,7 @@ const VendorDetailsPage = () => {
                                                 <Mail className="w-5 h-5 text-[#8d6e63]" />
                                             </div>
                                             <div>
-                                                <p className="font-semibold text-[#4e342e] text-sm">Email</p>
+                                                <p className="font-semibold text-[#4e342e] text-sm">{t('vendorDetailsPage.email')}</p>
                                                 <p className="text-[#6d4c41] text-sm mt-0.5">{vendor.email}</p>
                                             </div>
                                         </div>
@@ -392,7 +394,7 @@ const VendorDetailsPage = () => {
                                                 <Clock className="w-5 h-5 text-[#8d6e63]" />
                                             </div>
                                             <div>
-                                                <p className="font-semibold text-[#4e342e] text-sm">Next Available</p>
+                                                <p className="font-semibold text-[#4e342e] text-sm">{t('vendorDetailsPage.nextAvailable')}</p>
                                                 <p className="text-[#6d4c41] text-sm mt-0.5">{vendor.nextAvailableSlot}</p>
                                             </div>
                                         </div>
@@ -403,8 +405,8 @@ const VendorDetailsPage = () => {
                                             <CheckCircle className="w-4 h-4 text-orange-700" />
                                         </div>
                                         <div>
-                                            <p className="font-semibold text-[#4e342e] mb-1">What happens after you book?</p>
-                                            <p className="text-sm text-[#6d4c41] leading-relaxed">Your appointment is saved to this vendor’s booking dashboard instantly. They can confirm, assign staff, and prepare for your visit.</p>
+                                            <p className="font-semibold text-[#4e342e] mb-1">{t('vendorDetailsPage.afterBookingTitle')}</p>
+                                            <p className="text-sm text-[#6d4c41] leading-relaxed">{t('vendorDetailsPage.afterBookingText')}</p>
                                         </div>
                                     </div>
                                 </CardContent>
@@ -415,15 +417,15 @@ const VendorDetailsPage = () => {
                         <div className="mt-10">
                             <h2 className="text-2xl font-serif font-bold text-[#4e342e] mb-6 flex items-center">
                                 <Scissors className="w-5 h-5 mr-2" />
-                                Services
+                                {t('vendorDetailsPage.servicesTitle')}
                             </h2>
                             {services.length === 0 ? (
                                 <div className="text-center py-12 bg-white rounded-xl border border-dashed border-[#d7ccc8]">
                                     <div className="bg-[#efebe9] p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                                         <Scissors className="w-8 h-8 text-[#8d6e63]" />
                                     </div>
-                                    <h3 className="text-lg font-medium text-[#4e342e] mb-1">No services yet</h3>
-                                    <p className="text-[#8d6e63]">This vendor hasn't listed any services.</p>
+                                    <h3 className="text-lg font-medium text-[#4e342e] mb-1">{t('vendorDetailsPage.noServicesTitle')}</h3>
+                                    <p className="text-[#8d6e63]">{t('vendorDetailsPage.noServicesText')}</p>
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -443,7 +445,7 @@ const VendorDetailsPage = () => {
                                                 <div className="flex items-center justify-between mt-auto pt-2 border-t border-gray-50">
                                                     <div className="flex items-center text-xs text-[#8d6e63] font-medium">
                                                         <Clock className="w-3 h-3 mr-1" />
-                                                        {service.duration} min
+                                                        {t('vendorDetailsPage.minutes', { count: service.duration })}
                                                     </div>
                                                     <Button
                                                         size="sm"
@@ -451,7 +453,7 @@ const VendorDetailsPage = () => {
                                                         className="h-8 px-3 bg-[#4e342e] hover:bg-[#6d4c41] text-white text-xs rounded-full"
                                                     >
                                                         <Plus className="w-3 h-3 mr-1" />
-                                                        Add
+                                                        {t('vendorDetailsPage.add')}
                                                     </Button>
                                                 </div>
                                             </CardContent>
@@ -469,19 +471,19 @@ const VendorDetailsPage = () => {
                                 <CardHeader className="bg-[#fcfbf9] border-b border-[#efebe9] pb-4">
                                     <CardTitle className="text-[#4e342e] flex items-center text-lg">
                                         <ShoppingCart className="w-5 h-5 mr-3 text-[#8d6e63]" />
-                                        Booking Summary
+                                        {t('vendorDetailsPage.bookingSummary')}
                                     </CardTitle>
                                 </CardHeader>
                                 <CardContent>
                                     {selectedServices.length === 0 && Object.keys(selectedProducts).length === 0 ? (
-                                        <p className="text-[#6d4c41] text-center py-8">No items selected</p>
+                                        <p className="text-[#6d4c41] text-center py-8">{t('vendorDetailsPage.noItemsSelected')}</p>
                                     ) : (
                                         <div className="space-y-4">
                                             {selectedServices.map((service) => (
                                                 <div key={service.id} className="flex justify-between items-center p-3 bg-[#f8d7da] bg-opacity-20 rounded-lg">
                                                     <div>
                                                         <p className="font-medium text-[#4e342e]">{service.name}</p>
-                                                        <p className="text-sm text-[#6d4c41]">{service.duration} min</p>
+                                                        <p className="text-sm text-[#6d4c41]">{t('vendorDetailsPage.minutes', { count: service.duration })}</p>
                                                     </div>
                                                     <div className="flex items-center space-x-2">
                                                         <span className="font-semibold text-[#4e342e]">$ {service.price}</span>
@@ -504,7 +506,7 @@ const VendorDetailsPage = () => {
                                                     <div key={productId} className="flex justify-between items-center p-3 bg-[#f8d7da] bg-opacity-20 rounded-lg">
                                                         <div>
                                                             <p className="font-medium text-[#4e342e]">{product.name}</p>
-                                                            <p className="text-sm text-[#6d4c41]">Qty: {quantity}</p>
+                                                            <p className="text-sm text-[#6d4c41]">{t('vendorDetailsPage.qty', { count: quantity })}</p>
                                                         </div>
                                                         <div className="flex items-center space-x-2">
                                                             <span className="font-semibold text-[#4e342e]">$ {product.price * quantity}</span>
@@ -523,14 +525,14 @@ const VendorDetailsPage = () => {
 
                                             <div className="border-t pt-4">
                                                 <div className="flex justify-between items-center text-lg font-bold text-[#4e342e]">
-                                                    <span>Total</span>
+                                                    <span>{t('vendorDetailsPage.total')}</span>
                                                     <span>$ {getTotalPrice()}</span>
                                                 </div>
                                             </div>
 
                                             <Button className="w-full bg-[#4e342e] hover:bg-[#6d4c41] text-white py-3" onClick={proceedToCheckout}>
                                                 <Calendar className="w-4 h-4 mr-2" />
-                                                Proceed to Booking
+                                                {t('vendorDetailsPage.proceedToBooking')}
                                             </Button>
                                         </div>
                                     )}

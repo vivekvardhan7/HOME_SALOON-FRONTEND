@@ -1330,5 +1330,34 @@
         "description": "Zwa ba professionnel ya kitoko batielami confiance na ba ville ya minene ya RD Congo."
       }
     }
+  },
+  "vendorDetailsPage": {
+    "loading": "Ezali kozwa ba détails ya prestataire...",
+    "notFoundTitle": "Prestataire amonani te",
+    "notFoundText": "Salon oyo ozali koluka ezali te.",
+    "backToSalons": "Zonga na ba Salon",
+    "verifiedVendor": "Prestataire Evérifié",
+    "openNow": "Efungwami Sikoyo",
+    "closed": "Ekangami",
+    "reviewsCount": "(ba avis {{count}})",
+    "noRatingsYet": "Avis ezali nanu te",
+    "locationNA": "Esika N/A",
+    "aboutTitle": "Mpo na {{name}}",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "email": "Email",
+    "nextAvailable": "Disponibilité Oyo Elandi",
+    "afterBookingTitle": "Nini esalemaka soki osali réservation?",
+    "afterBookingText": "Rendez-vous na yo ebombami na mbala moko na dashboard ya prestataire oyo. Bakoki kondima, kopesa mosala na mosali, mpe komibongisa mpo na kopesa yo mbote.",
+    "servicesTitle": "Ba Services",
+    "noServicesTitle": "Service ezali nanu te",
+    "noServicesText": "Prestataire oyo atii nanu service te.",
+    "minutes": "{{count}} min",
+    "add": "Bakisa",
+    "bookingSummary": "Muhutsari ya Réservation",
+    "noItemsSelected": "Eloko moko eponami te",
+    "qty": "Motango: {{count}}",
+    "total": "Mobimba",
+    "proceedToBooking": "Kokoba na Réservation"
   }
 }

@@ -1330,5 +1330,34 @@
         "description": "Find trusted beauty professionals in major cities throughout DR Congo."
       }
     }
+  },
+  "vendorDetailsPage": {
+    "loading": "Loading vendor details...",
+    "notFoundTitle": "Vendor not found",
+    "notFoundText": "The salon you're looking for doesn't exist.",
+    "backToSalons": "Back to Salons",
+    "verifiedVendor": "Verified Vendor",
+    "openNow": "Open Now",
+    "closed": "Closed",
+    "reviewsCount": "({{count}} reviews)",
+    "noRatingsYet": "No ratings yet",
+    "locationNA": "Location N/A",
+    "aboutTitle": "About {{name}}",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "nextAvailable": "Next Available",
+    "afterBookingTitle": "What happens after you book?",
+    "afterBookingText": "Your appointment is saved to this vendor's booking dashboard instantly. They can confirm, assign staff, and prepare for your visit.",
+    "servicesTitle": "Services",
+    "noServicesTitle": "No services yet",
+    "noServicesText": "This vendor hasn't listed any services.",
+    "minutes": "{{count}} min",
+    "add": "Add",
+    "bookingSummary": "Booking Summary",
+    "noItemsSelected": "No items selected",
+    "qty": "Qty: {{count}}",
+    "total": "Total",
+    "proceedToBooking": "Proceed to Booking"
   }
 }
