@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
@@ -24,6 +25,7 @@ interface ServiceCategory {
 import { fetchCatalogServices } from '@/lib/catalogApi';
 
 const WithoutProductsBooking: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [serviceCategories, setServiceCategories] = useState<ServiceCategory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -95,7 +97,7 @@ const WithoutProductsBooking: React.FC = () => {
     return (
       <div className="flex items-center justify-center gap-2 mt-8">
         <Button variant="outline" className="border-[#6d4c41] text-[#6d4c41]" disabled={page === 1} onClick={() => onChange(page - 1)}>
-          Previous
+          {t('withoutProductsPage.previous')}
         </Button>
         {pages.map((p) => (
           <button
@@ -107,7 +109,7 @@ const WithoutProductsBooking: React.FC = () => {
           </button>
         ))}
         <Button variant="outline" className="border-[#6d4c41] text-[#6d4c41]" disabled={page === total} onClick={() => onChange(page + 1)}>
-          Next
+          {t('withoutProductsPage.next')}
         </Button>
       </div>
     );
@@ -118,7 +120,7 @@ const WithoutProductsBooking: React.FC = () => {
     return (
       <div className="min-h-screen bg-[#fdf6f0] flex items-center justify-center">
         <div className="text-center">
-          <div className="text-[#4e342e] text-xl">Loading services...</div>
+          <div className="text-[#4e342e] text-xl">{t('withoutProductsPage.loadingServices')}</div>
         </div>
       </div>
     );
@@ -139,7 +141,7 @@ const WithoutProductsBooking: React.FC = () => {
             <motion.div variants={fadeInUp}>
               <div className="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 mb-8 shadow-lg border border-white/30">
                 <Home className="w-5 h-5 text-white mr-3" />
-                <span className="text-sm font-bold text-white uppercase tracking-wide">WITHOUT PRODUCTS</span>
+                <span className="text-sm font-bold text-white uppercase tracking-wide">{t('withoutProductsPage.badge')}</span>
               </div>
             </motion.div>
 
@@ -147,14 +149,14 @@ const WithoutProductsBooking: React.FC = () => {
               className="text-4xl lg:text-5xl font-serif font-bold mb-6 leading-tight"
               variants={fadeInUp}
             >
-              Services Using Your Products
+              {t('withoutProductsPage.heroTitle')}
             </motion.h1>
 
             <motion.p
               className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed"
               variants={fadeInUp}
             >
-              Professional expertise using your own products - cost-effective and personalized
+              {t('withoutProductsPage.heroSubtitle')}
             </motion.p>
           </motion.div>
         </div>
@@ -171,10 +173,10 @@ const WithoutProductsBooking: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#4e342e] mb-6">
-              Available Services
+              {t('withoutProductsPage.availableServicesTitle')}
             </h2>
             <p className="text-xl text-[#6d4c41] max-w-3xl mx-auto">
-              Professional beauty services using your own products
+              {t('withoutProductsPage.availableServicesSubtitle')}
             </p>
           </motion.div>
 
@@ -188,7 +190,7 @@ const WithoutProductsBooking: React.FC = () => {
                     <div className="flex items-center justify-between mb-4">
                       <Badge className="bg-[#6d4c41] text-white px-3 py-1 rounded-full">
                         <Home className="w-4 h-4 mr-1 inline" />
-                        Your Products
+                        {t('withoutProductsPage.yourProductsBadge')}
                       </Badge>
                       <span className="text-sm text-[#6d4c41]">{service.category}</span>
                     </div>
@@ -198,13 +200,13 @@ const WithoutProductsBooking: React.FC = () => {
                     </h3>
 
                     <p className="text-[#6d4c41] mb-4">
-                      Professional {service.name.toLowerCase()} service using your own products
+                      {t('withoutProductsPage.serviceDescription', { service: service.name.toLowerCase() })}
                     </p>
 
                     <div className="flex items-center mb-4">
                       <div className="flex items-center text-[#6d4c41]">
                         <Clock className="w-5 h-5 mr-2" />
-                        <span className="font-medium">Duration varies</span>
+                        <span className="font-medium">{t('withoutProductsPage.durationVaries')}</span>
                       </div>
                     </div>
 
@@ -219,7 +221,7 @@ const WithoutProductsBooking: React.FC = () => {
                         }
                       })}
                     >
-                      Book This Service
+                      {t('withoutProductsPage.bookService')}
                       <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </CardContent>
@@ -242,10 +244,10 @@ const WithoutProductsBooking: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#4e342e] mb-6">
-              Why Choose Services Without Products?
+              {t('withoutProductsPage.whyChooseTitle')}
             </h2>
             <p className="text-xl text-[#6d4c41] max-w-3xl mx-auto">
-              Use your favorite products while getting professional expertise
+              {t('withoutProductsPage.whyChooseSubtitle')}
             </p>
           </motion.div>
 
@@ -259,18 +261,18 @@ const WithoutProductsBooking: React.FC = () => {
             {[
               {
                 icon: DollarSign,
-                title: 'Cost Effective',
-                description: 'Save money by using your own products'
+                title: t('withoutProductsPage.benefits.costEffective.title'),
+                description: t('withoutProductsPage.benefits.costEffective.description')
               },
               {
                 icon: Star,
-                title: 'Your Preferred Brands',
-                description: 'Use products you know and trust'
+                title: t('withoutProductsPage.benefits.yourBrands.title'),
+                description: t('withoutProductsPage.benefits.yourBrands.description')
               },
               {
                 icon: Home,
-                title: 'Personalized Service',
-                description: 'Tailored to your specific product preferences'
+                title: t('withoutProductsPage.benefits.personalized.title'),
+                description: t('withoutProductsPage.benefits.personalized.description')
               }
             ].map((benefit, index) => (
               <motion.div key={index} variants={fadeInUp}>
@@ -304,10 +306,10 @@ const WithoutProductsBooking: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#4e342e] mb-6">
-              Preparation Tips
+              {t('withoutProductsPage.prepTitle')}
             </h2>
             <p className="text-xl text-[#6d4c41] max-w-3xl mx-auto">
-              How to prepare for your service using your own products
+              {t('withoutProductsPage.prepSubtitle')}
             </p>
           </motion.div>
 
@@ -321,23 +323,23 @@ const WithoutProductsBooking: React.FC = () => {
             {[
               {
                 icon: Package,
-                title: 'Gather Products',
-                description: 'Have all your products ready and easily accessible'
+                title: t('withoutProductsPage.tips.gatherProducts.title'),
+                description: t('withoutProductsPage.tips.gatherProducts.description')
               },
               {
                 icon: Home,
-                title: 'Prepare Space',
-                description: 'Set up a clean, well-lit area for the service'
+                title: t('withoutProductsPage.tips.prepareSpace.title'),
+                description: t('withoutProductsPage.tips.prepareSpace.description')
               },
               {
                 icon: Clock,
-                title: 'Plan Timing',
-                description: 'Allow extra time for product preparation'
+                title: t('withoutProductsPage.tips.planTiming.title'),
+                description: t('withoutProductsPage.tips.planTiming.description')
               },
               {
                 icon: Star,
-                title: 'Communicate',
-                description: 'Let your beautician know about any product preferences'
+                title: t('withoutProductsPage.tips.communicate.title'),
+                description: t('withoutProductsPage.tips.communicate.description')
               }
             ].map((tip, index) => (
               <motion.div key={index} variants={fadeInUp}>
@@ -369,7 +371,7 @@ const WithoutProductsBooking: React.FC = () => {
             onClick={() => navigate('/customer/at-home-services/select-option')}
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Service Options
+            {t('withoutProductsPage.backButton')}
           </Button>
         </div>
       </section>

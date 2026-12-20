@@ -1359,5 +1359,56 @@
     "qty": "Qty: {{count}}",
     "total": "Total",
     "proceedToBooking": "Proceed to Booking"
+  },
+  "withoutProductsPage": {
+    "badge": "WITHOUT PRODUCTS",
+    "heroTitle": "Services Using Your Products",
+    "heroSubtitle": "Professional expertise using your own products - cost-effective and personalized",
+    "loadingServices": "Loading services...",
+    "availableServicesTitle": "Available Services",
+    "availableServicesSubtitle": "Professional beauty services using your own products",
+    "yourProductsBadge": "Your Products",
+    "serviceDescription": "Professional {{service}} service using your own products",
+    "durationVaries": "Duration varies",
+    "bookService": "Book This Service",
+    "previous": "Previous",
+    "next": "Next",
+    "whyChooseTitle": "Why Choose Services Without Products?",
+    "whyChooseSubtitle": "Use your favorite products while getting professional expertise",
+    "benefits": {
+      "costEffective": {
+        "title": "Cost Effective",
+        "description": "Save money by using your own products"
+      },
+      "yourBrands": {
+        "title": "Your Preferred Brands",
+        "description": "Use products you know and trust"
+      },
+      "personalized": {
+        "title": "Personalized Service",
+        "description": "Tailored to your specific product preferences"
+      }
+    },
+    "prepTitle": "Preparation Tips",
+    "prepSubtitle": "How to prepare for your service using your own products",
+    "tips": {
+      "gatherProducts": {
+        "title": "Gather Products",
+        "description": "Have all your products ready and easily accessible"
+      },
+      "prepareSpace": {
+        "title": "Prepare Space",
+        "description": "Set up a clean, well-lit area for the service"
+      },
+      "planTiming": {
+        "title": "Plan Timing",
+        "description": "Allow extra time for product preparation"
+      },
+      "communicate": {
+        "title": "Communicate",
+        "description": "Let your beautician know about any product preferences"
+      }
+    },
+    "backButton": "Back to Service Options"
   }
 }

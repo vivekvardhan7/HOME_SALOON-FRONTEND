@@ -1359,5 +1359,56 @@
     "qty": "Qté : {{count}}",
     "total": "Total",
     "proceedToBooking": "Continuer la Réservation"
+  },
+  "withoutProductsPage": {
+    "badge": "SANS PRODUITS",
+    "heroTitle": "Services avec Vos Propres Produits",
+    "heroSubtitle": "Expertise professionnelle avec vos propres produits - économique et personnalisé",
+    "loadingServices": "Chargement des services...",
+    "availableServicesTitle": "Services Disponibles",
+    "availableServicesSubtitle": "Services de beauté professionnels avec vos propres produits",
+    "yourProductsBadge": "Vos Produits",
+    "serviceDescription": "Service professionnel de {{service}} avec vos propres produits",
+    "durationVaries": "Durée variable",
+    "bookService": "Réserver ce Service",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "whyChooseTitle": "Pourquoi Choisir les Services Sans Produits ?",
+    "whyChooseSubtitle": "Utilisez vos produits préférés tout en bénéficiant d'une expertise professionnelle",
+    "benefits": {
+      "costEffective": {
+        "title": "Économique",
+        "description": "Économisez de l'argent en utilisant vos propres produits"
+      },
+      "yourBrands": {
+        "title": "Vos Marques Préférées",
+        "description": "Utilisez des produits que vous connaissez et en qui vous avez confiance"
+      },
+      "personalized": {
+        "title": "Service Personnalisé",
+        "description": "Adapté à vos préférences spécifiques en matière de produits"
+      }
+    },
+    "prepTitle": "Conseils de Préparation",
+    "prepSubtitle": "Comment préparer votre service avec vos propres produits",
+    "tips": {
+      "gatherProducts": {
+        "title": "Rassemblez les Produits",
+        "description": "Ayez tous vos produits prêts et facilement accessibles"
+      },
+      "prepareSpace": {
+        "title": "Préparez l'Espace",
+        "description": "Préparez un espace propre et bien éclairé pour le service"
+      },
+      "planTiming": {
+        "title": "Planifiez le Temps",
+        "description": "Prévoyez du temps supplémentaire pour la préparation des produits"
+      },
+      "communicate": {
+        "title": "Communiquez",
+        "description": "Informez votre esthéticienne de vos préférences en matière de produits"
+      }
+    },
+    "backButton": "Retour aux Options de Service"
   }
 }

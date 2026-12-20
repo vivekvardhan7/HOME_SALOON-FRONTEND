@@ -1359,5 +1359,56 @@
     "qty": "Motango: {{count}}",
     "total": "Mobimba",
     "proceedToBooking": "Kokoba na Réservation"
+  },
+  "withoutProductsPage": {
+    "badge": "KOZANGA BA PRODUITS",
+    "heroTitle": "Ba Services na ba Produits na Yo Moko",
+    "heroSubtitle": "Expertise ya professionnel na ba produits na yo moko - talo ya moke mpe ya yo moko",
+    "loadingServices": "Ezali kozwa ba services...",
+    "availableServicesTitle": "Ba Services oyo Ezali",
+    "availableServicesSubtitle": "Ba services ya kitoko ya professionnel na ba produits na yo moko",
+    "yourProductsBadge": "Ba Produits na Yo",
+    "serviceDescription": "Service ya professionnel ya {{service}} na ba produits na yo moko",
+    "durationVaries": "Ntango ekobongwana",
+    "bookService": "Ko réserver Service Oyo",
+    "previous": "Oyo Ezalaki",
+    "next": "Oyo Elandi",
+    "whyChooseTitle": "Mpo Nini Kopona Ba Services Kozanga Ba Produits?",
+    "whyChooseSubtitle": "Salela ba produits oyo osepelaka na yango nzela moko na kozwa expertise ya professionnel",
+    "benefits": {
+      "costEffective": {
+        "title": "Talo ya Moke",
+        "description": "Bomba mbongo na kosalela ba produits na yo moko"
+      },
+      "yourBrands": {
+        "title": "Ba Marque oyo Osepelaka na Yango",
+        "description": "Salela ba produits oyo oyebi mpe otielaka confiance"
+      },
+      "personalized": {
+        "title": "Service ya Yo Moko",
+        "description": "Ebongisami mpo na ba préférence na yo ya ba produits"
+      }
+    },
+    "prepTitle": "Ba Conseil ya Bomibongisi",
+    "prepSubtitle": "Ndenge ya komibongisa mpo na service na yo na ba produits na yo moko",
+    "tips": {
+      "gatherProducts": {
+        "title": "Sangisa Ba Produits",
+        "description": "Zala na ba produits na yo nyonso pene na yo"
+      },
+      "prepareSpace": {
+        "title": "Bongisa Esika",
+        "description": "Bongisa esika ya pɛto mpe ya pole mpo na service"
+      },
+      "planTiming": {
+        "title": "Bongisa Ntango",
+        "description": "Pesa ntango mosusu mpo na bomibongisi ya ba produits"
+      },
+      "communicate": {
+        "title": "Yebisa",
+        "description": "Yebisa mosali na yo ya kitoko ba préférence na yo ya ba produits"
+      }
+    },
+    "backButton": "Zonga na ba Option ya Service"
   }
 }
