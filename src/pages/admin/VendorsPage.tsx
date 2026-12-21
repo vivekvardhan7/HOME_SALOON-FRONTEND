@@ -42,6 +42,7 @@ interface Vendor {
   city: string;
   state: string;
   zipCode: string;
+  shopImageUrl?: string | null;
   status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'SUSPENDED';
   isVerified: boolean;
   user: {
@@ -131,6 +132,7 @@ const VendorsPage = () => {
         city: app.city || '',
         state: app.state || '',
         zipCode: app.zipCode || '',
+        shopImageUrl: app.shopImageUrl || null,
         status: 'PENDING',
         isVerified: false,
         user: {
@@ -386,12 +388,23 @@ const VendorsPage = () => {
                         {/* Vendor Info */}
                         <div className="flex-1">
                           <div className="flex items-start space-x-4">
-                            <div className="w-16 h-16 bg-gradient-to-br from-[#4e342e] to-[#6d4c41] rounded-lg flex items-center justify-center">
-                              <Building className="w-8 h-8 text-white" />
-                            </div>
+                            {vendor.shopImageUrl ? (
+                              <img
+                                src={vendor.shopImageUrl}
+                                alt={vendor.shopname}
+                                className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
+                              />
+                            ) : (
+                              <div className="w-16 h-16 bg-gradient-to-br from-[#4e342e] to-[#6d4c41] rounded-lg flex items-center justify-center flex-shrink-0">
+                                <Building className="w-8 h-8 text-white" />
+                              </div>
+                            )}
                             <div className="flex-1">
                               <div className="flex items-center space-x-3 mb-2">
                                 <h3 className="text-xl font-semibold text-[#4e342e]">{vendor.shopname}</h3>
+                                {vendor.status === 'PENDING' && !vendor.shopImageUrl && (
+                                  <Badge className="bg-red-100 text-red-800 text-xs">No shop photo yet</Badge>
+                                )}
                                 {vendor.isVerified && (
                                   <Badge className="bg-blue-100 text-blue-800 text-xs">
                                     <Shield className="w-3 h-3 mr-1" />

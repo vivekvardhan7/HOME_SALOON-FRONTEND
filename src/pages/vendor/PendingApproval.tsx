@@ -1,10 +1,134 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSupabaseAuth } from '@/contexts/SupabaseAuthContext';
+import { api } from '@/lib/api';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertCircle, Clock, Mail, Phone, User, Building, MapPin } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { AlertCircle, Camera, CheckCircle2, Clock, Loader2, Mail, Phone, User, Building, MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+
+// Mandatory before approveVendorHandler (backend) will approve this vendor —
+// see backend/src/routes/vendor.ts's GET/POST /:vendorId/shop-image.
+const ShopImageUpload = ({ vendorUserId }: { vendorUserId: string }) => {
+  const { t } = useTranslation();
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await api.get<any>(`/vendor/${vendorUserId}/shop-image`);
+        if (!cancelled) setImageUrl(res?.data?.data?.imageUrl || null);
+      } catch (err) {
+        console.error('Failed to fetch shop image status:', err);
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [vendorUserId]);
+
+  const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error('Image must be smaller than 10MB');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    setIsUploading(true);
+    try {
+      const res = await api.post<any>(`/vendor/${vendorUserId}/shop-image`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      setImageUrl(res?.data?.data?.imageUrl || null);
+      toast.success('Shop photo uploaded');
+    } catch (err) {
+      console.error('Shop image upload failed:', err);
+      toast.error('Failed to upload shop photo. Please try again.');
+    } finally {
+      setIsUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  return (
+    <Card className="border-0 shadow-xl bg-white mb-6">
+      <CardHeader>
+        <CardTitle className="flex items-center space-x-2">
+          <Camera className="w-5 h-5 text-[#4e342e]" />
+          <span>Shop Photo</span>
+          <Badge className="bg-red-500 text-white text-xs">Required</Badge>
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        {isLoading ? (
+          <Loader2 className="w-5 h-5 animate-spin text-[#4e342e]" />
+        ) : (
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt="Shop"
+                className="w-28 h-28 object-cover rounded-xl border border-[#f5e6d3]"
+              />
+            ) : (
+              <div className="w-28 h-28 rounded-xl border-2 border-dashed border-[#f5e6d3] flex items-center justify-center text-[#6d4c41]">
+                <Camera className="w-8 h-8" />
+              </div>
+            )}
+            <div className="flex-1">
+              {imageUrl ? (
+                <p className="text-sm text-green-700 font-medium flex items-center gap-1 mb-2">
+                  <CheckCircle2 className="w-4 h-4" /> Shop photo uploaded
+                </p>
+              ) : (
+                <p className="text-sm text-[#6d4c41] mb-2">
+                  Add a clear photo of your shop front or interior. We can&apos;t approve your
+                  application until this is uploaded.
+                </p>
+              )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleFileSelected}
+                className="hidden"
+                id="shop-image-input"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                disabled={isUploading}
+                onClick={() => fileInputRef.current?.click()}
+                className="border-[#4e342e] text-[#4e342e] hover:bg-[#4e342e] hover:text-white"
+              >
+                {isUploading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Uploading...
+                  </>
+                ) : imageUrl ? (
+                  'Replace photo'
+                ) : (
+                  'Upload photo'
+                )}
+              </Button>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
 
 const PendingApproval = () => {
   const { user, vendor } = useSupabaseAuth();
@@ -112,6 +236,8 @@ const PendingApproval = () => {
               </div>
             </CardContent>
           </Card>
+
+          {isPending && user?.id && <ShopImageUpload vendorUserId={user.id} />}
 
           {/* What Happens Next */}
           <Card className="border-0 shadow-xl bg-white mb-6">
